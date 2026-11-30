@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
+import { getStaticHindiTranslation } from "@/lib/translation/hindi-dictionary";
 
 const SARVAM_TRANSLATE_URL = "https://api.sarvam.ai/translate";
 const MAX_MAYURA_INPUT_LENGTH = 950;
@@ -142,6 +143,9 @@ export async function translateToHindi(
   options: TranslateOptions = {}
 ): Promise<string> {
   if (!text?.trim()) return text;
+
+  const staticTranslation = getStaticHindiTranslation(text);
+  if (staticTranslation) return staticTranslation;
 
   // Never call the external translation API while Next.js is prerendering.
   // Static generation must be deterministic and must not exhaust API quotas.
