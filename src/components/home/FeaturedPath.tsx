@@ -21,15 +21,15 @@ export interface FeaturedPathData {
 }
 
 /** Figma 124:910 — Featured Learning Path. Stage items link to each step's course page (dev notes §5). */
-export function FeaturedPath({ path }: { path: FeaturedPathData }) {
+export function FeaturedPath({ path, copy }: { path: FeaturedPathData; copy?: { title: string; lead: string; explore: string } }) {
   return (
     <section className={styles.section} aria-labelledby="featured-path-title">
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.head}>
           <h2 id="featured-path-title" className={styles.title}>
-            Featured Learning Path
+            {copy?.title ?? "Featured Learning Path"}
           </h2>
-          <p className={styles.lead}>Dive deep into a curated learning sequence designed for transformative growth.</p>
+          <p className={styles.lead}>{copy?.lead ?? "Dive deep into a curated learning sequence designed for transformative growth."}</p>
         </div>
 
         <div className={styles.card}>
@@ -81,7 +81,7 @@ export function FeaturedPath({ path }: { path: FeaturedPathData }) {
 
           <div className={styles.cta}>
             <ButtonLink href={path.href} className={styles.ctaBtn}>
-              Explore {path.title}
+              {copy?.explore ?? "Explore"} {path.title}
             </ButtonLink>
           </div>
         </div>
