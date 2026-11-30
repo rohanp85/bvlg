@@ -23,6 +23,7 @@ import styles from "./Header.module.css";
 import { useHindiTranslations } from "@/hooks/useHindiTranslations";
 
 const HEADER_COPY = ["Knowledge Streams", "Open search", "Login", "Become a member", "Close menu", "Open menu", "Explore"] as const;
+const PRIMARY_NAV_COPY = PRIMARY_NAV.map((item) => item.label);
 
 const OPEN_DELAY = 150;
 const CLOSE_DELAY = 300;
@@ -115,6 +116,7 @@ export function Header() {
   const isHindi = pathname === "/hi" || pathname.startsWith("/hi/");
   const localizeHref = (href: string) => isHindi ? `/hi${href === "/" ? "" : href}` : href;
   const copy = useHindiTranslations(HEADER_COPY);
+  const primaryNavCopy = useHindiTranslations(PRIMARY_NAV_COPY);
 
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -351,7 +353,7 @@ export function Header() {
                 }`}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >
-                {item.label}
+                {primaryNavCopy[PRIMARY_NAV.indexOf(item)] ?? item.label}
               </Link>
             ))}
           </nav>
