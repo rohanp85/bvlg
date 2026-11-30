@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { headers } from "next/headers";
 
 import {
   CourseCatalog,
@@ -14,6 +15,7 @@ import {
   getCatalogue,
   getCourseCategories,
 } from "@/lib/lms";
+import { translateContentToHindi } from "@/lib/translation/content";
 
 export const metadata: Metadata = {
   title: "All courses",
@@ -26,13 +28,23 @@ export const metadata: Metadata = {
 
 /** Figma "Courses – All Courses page" (1:36). */
 export default async function CoursesPage() {
+  const locale = (await headers()).get("x-bv-locale");
+  const isHindi = locale === "hi";
+
   const [
-    { courses, asOf, popularityKnown },
-    categories,
+    { courses: sourceCourses, asOf, popularityKnown },
+    sourceCategories,
   ] = await Promise.all([
     getCatalogue(),
     getCourseCategories(),
   ]);
+
+  const [courses, categories] = isHindi
+    ? await Promise.all([
+        translateContentToHindi(sourceCourses),
+        translateContentToHindi(sourceCategories),
+      ])
+    : [sourceCourses, sourceCategories];
 
   const sidebar = <SidebarAppCta />;
 
@@ -81,14 +93,14 @@ export default async function CoursesPage() {
       </Suspense>
 
       <HelpBand
-        title="Not sure which course is right for you?"
-        text="Answer one question about where you are in life and we'll suggest where to begin."
+        title={isHindi ? await translateContentToHindi("Not sure which course is right for you?") : "Not sure which course is right for you?"}
+        text={isHindi ? await translateContentToHindi("Answer one question about where you are in life and we'll suggest where to begin.") : "Answer one question about where you are in life and we'll suggest where to begin."}
         primary={{
-          label: "Find your path",
+          label: isHindi ? await translateContentToHindi("Find your path") : "Find your path",
           href: "/learning-paths",
         }}
         secondary={{
-          label: "Talk to us",
+          label: isHindi ? await translateContentToHindi("Talk to us") : "Talk to us",
           href: "/contact",
         }}
       />
