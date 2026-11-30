@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { headers } from "next/headers";
 
 import {
   ResourcesHubWithParams,
@@ -15,6 +16,7 @@ import { getPodcasts } from "@/lib/podcasts";
 import { getLiveSessions } from "@/lib/live-sessions";
 
 import type { CatalogCourse } from "@/lib/lms/types";
+import { translateContentToHindi } from "@/lib/translation/content";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -30,6 +32,7 @@ const byRank = (a: CatalogCourse, b: CatalogCourse) =>
 
 // All dynamic data fetching happens inside this component.
 async function ResourcesContent() {
+  const isHindi = (await headers()).get("x-bv-locale") === "hi";
   const [
     { courses },
     { posts },
@@ -113,7 +116,8 @@ async function ResourcesContent() {
       : null,
   };
 
-  return <ResourcesHubWithParams data={data} />;
+  const localizedData = isHindi ? await translateContentToHindi(data) : data;
+  return <ResourcesHubWithParams data={localizedData} />;
 }
 
 export default function ResourcesPage() {
