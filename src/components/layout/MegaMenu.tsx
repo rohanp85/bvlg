@@ -109,9 +109,11 @@ export function MegaMenu({
   streams,
   onNavigate,
   onClose,
+  isHindi = false,
 }: {
   id: string;
   streams: Stream[];
+  isHindi?: boolean;
   onNavigate: () => void;
   onClose: () => void;
 }) {
@@ -123,6 +125,7 @@ export function MegaMenu({
   );
 
   const tileRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const localizeHref = (href: string) => isHindi ? `/hi${href === "/" ? "" : href}` : href;
 
   const active =
     streams.find((stream) => stream.slug === activeSlug) ??
@@ -176,7 +179,7 @@ export function MegaMenu({
           </p>
 
           <Link
-            href="/learning-paths"
+            href={localizeHref("/learning-paths")}
             className={styles.findPath}
             onClick={onNavigate}
           >
@@ -198,7 +201,7 @@ export function MegaMenu({
                   ref={(element) => {
                     tileRefs.current[index] = element;
                   }}
-                  href={streamHref(stream.slug)}
+                  href={localizeHref(streamHref(stream.slug))}
                   className={`${styles.tile} ${
                     isActive ? styles.tileActive : ""
                   }`}
@@ -255,7 +258,7 @@ export function MegaMenu({
             )}
 
             <ButtonLink
-              href={streamHref(active.slug)}
+              href={localizeHref(streamHref(active.slug))}
               size="md"
               onClick={onNavigate}
             >
@@ -278,10 +281,10 @@ export function MegaMenu({
                 {liveCategories.map((category) => (
                   <li key={category.slug}>
                     <Link
-                      href={categoryHref(
+                      href={localizeHref(categoryHref(
                         active.slug,
                         category.slug
-                      )}
+                      ))}
                       className={styles.catRow}
                       onClick={onNavigate}
                     >
