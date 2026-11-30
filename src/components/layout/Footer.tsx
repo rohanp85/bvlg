@@ -3,6 +3,7 @@ import { FOOTER_GROUPS, SITE, SOCIAL_LINKS } from "@/content/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { NewsletterForm } from "./NewsletterForm";
 import { FooterLocalizedText } from "./FooterLocalizedText";
+import { FooterNavigation } from "./FooterNavigation";
 import styles from "./Footer.module.css";
 
 /** Figma 124:1323 "Footer" — identical on every page. */
@@ -49,22 +50,7 @@ export function Footer() {
 
         <hr className={styles.divider} />
 
-        <nav className={styles.groups} aria-label="Footer">
-          {FOOTER_GROUPS.map((g) => (
-            <div key={g.title} className={styles.group}>
-              <h2 className={styles.groupTitle}>{g.title}</h2>
-              <ul>
-                {g.links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={styles.link}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
+        <FooterNavigation />
 
         <hr className={styles.divider} />
 
