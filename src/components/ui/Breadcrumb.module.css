@@ -1,0 +1,18 @@
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--c-olive-text);
+}
+
+.link:hover {
+  color: var(--c-rust);
+  text-decoration: underline;
+}
+
+.sep {
+  padding: 0 1px;
+}

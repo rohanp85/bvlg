@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="552" height="200" viewBox="0 0 552 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="bridge-illustration" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M0 150C184 56.6667 368 56.6667 552 150" stroke="#CC7722" stroke-width="2.5"/>
+<path id="Vector_2" d="M0 162H552" stroke="#CC7722" stroke-width="2.5"/>
+<path id="Vector_3" opacity="0.55" d="M69 119.4V162" stroke="#CC7722" stroke-width="1.2"/>
+<path id="Vector_4" opacity="0.55" d="M138 97.5V162" stroke="#CC7722" stroke-width="1.2"/>
+<path id="Vector_5" opacity="0.55" d="M207 84.4V162" stroke="#CC7722" stroke-width="1.2"/>
+<path id="Vector_6" opacity="0.55" d="M276 80V162" stroke="#CC7722" stroke-width="1.2"/>
+<path id="Vector_7" opacity="0.55" d="M345 84.4V162" stroke="#CC7722" stroke-width="1.2"/>
+<path id="Vector_8" opacity="0.55" d="M414 97.5V162" stroke="#CC7722" stroke-width="1.2"/>
+<path id="Vector_9" opacity="0.55" d="M483 119.4V162" stroke="#CC7722" stroke-width="1.2"/>
+<path id="Vector_10" opacity="0.6" d="M0 178C92 172.667 184 172.667 276 178C368 183.333 460 183.333 552 178" stroke="#82B74B" stroke-width="1.5"/>
+<path id="Vector_11" opacity="0.35" d="M0 190C92 184.667 184 184.667 276 190C368 195.333 460 195.333 552 190" stroke="#82B74B" stroke-width="1.5"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="552" height="200" fill="white"/>
+</clipPath>
+</defs>
+</svg>

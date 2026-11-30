@@ -1,0 +1,52 @@
+
+/* WhatsApp Floating Button */
+
+.whatsapp-floating-btn {
+  position: fixed;
+  left: 25px;
+  bottom: 25px;
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #25d366;
+  color: #ffffff;
+
+  border-radius: 50%;
+  text-decoration: none;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+  z-index: 99999;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.whatsapp-floating-btn:hover {
+  background: #1ebe5d;
+  transform: scale(1.1);
+}
+
+.whatsapp-floating-btn svg {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 768px) {
+  .whatsapp-floating-btn {
+    left: 15px;
+    bottom: 20px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .whatsapp-floating-btn svg {
+    width: 30px;
+    height: 30px;
+  }
+}

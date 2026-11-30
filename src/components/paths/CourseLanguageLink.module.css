@@ -1,0 +1,135 @@
+.clTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 55px;
+  padding: 0.75rem 1.0rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.clPrimary {
+  background: #8e2f00;
+  color: #fff;
+}
+
+.clPrimary:hover {
+  background: #702500;
+}
+
+.clSecondary {
+  background: #fff;
+  color: #24180f;
+  border-color: #b99a70;
+}
+
+.clSecondary:hover {
+  background: #fbf3e4;
+}
+
+.clTrigger:focus-visible,
+.clClose:focus-visible,
+.clOption:focus-visible {
+  outline: 3px solid #d88b24;
+  outline-offset: 3px;
+}
+
+.clOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(27 20 13 / 48%);
+}
+
+.clDialog {
+  position: relative;
+  width: min(100%, 430px);
+  padding: 2rem;
+  border: 1px solid #ead9bd;
+  border-radius: 20px;
+  background: #fffaf0;
+  color: #21170f;
+  box-shadow: 0 22px 70px rgb(0 0 0 / 22%);
+}
+
+.clClose {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #493a2c;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.clEyebrow {
+  margin: 0 0 0.55rem;
+  color: #8e2f00;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.clDialog h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.clDescription {
+  margin: 0.7rem 0 1.4rem;
+  color: #675746;
+  line-height: 1.5;
+}
+
+.clOptions {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.clOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 54px;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e6d2b1;
+  border-radius: 12px;
+  background: #fff;
+  color: #2a1d12;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.clOption:hover {
+  border-color: #a7460b;
+  background: #fff4e2;
+}
+
+.clOption small {
+  margin-left: 0.35rem;
+  color: #7d6b58;
+  font-weight: 400;
+}
+
+@media (max-width: 480px) {
+  .clDialog {
+    padding: 1.6rem 1.2rem;
+  }
+}

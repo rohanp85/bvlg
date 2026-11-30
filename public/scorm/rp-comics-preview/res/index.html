@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Created with iSpring --><!-- 964 604 --><!--version 11.23.7.21010 --><!--type html --><!--mainFolder ./ --><!--content book -->
+<!--
+Copyright 2012 Mozilla Foundation
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Adobe CMap resources are covered by their own copyright but the same license:
+
+    Copyright 1990-2015 Adobe Systems Incorporated.
+
+See https://github.com/adobe-type-tools/cmap-resources
+-->
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+	<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+	<meta name="format-detection" content="telephone=no"/>
+	<meta name="apple-mobile-web-app-capable" content="yes"/>
+	<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+	<meta name="msapplication-tap-highlight" content="no"/>
+	<title>Rajaswala Paricharya Comic-Preview</title>
+	<link rel="stylesheet" href="data/css/viewer.css"/>
+	<script src="data/js/browsersupport.js"></script>
+	<script src="data/js/viewer.js"></script>
+	
+	<script src=lms.js></script>
+	<script>
+		var book = "eNqFVNuO4jgQ/RUr0mhfIIKmub6ZxECmQ4KS0L1oNYpMcEOmQxzZTjPZpqX9mv2w/ZKtXICdUbf2BZxT5eOqOlX1pqlYJUybaB79TuWJJhStqIijAxUFRQY/xlF7JdhrzE5aS8vonvnxn0xqkz/eNAknOPTvO61hZ6QPvrU0QdN9iXVb42/v8C1pooC8O5x1Ong2Mgfd/n2vNxr17kY9czS+63X7vVFnANQHKm0e0eSRCRnzVJsokbMKXlEpT1zstMkzTSRgcXcE9jeNmCH2H8IV9v0n1zND08K2Ow8t5xHblnnDbTwlNkQRHBjKGjLEUsUE26ETlShOIy4Ei5SOVgmjkiElCkT3NE51CO2Tdy60pGS6ESuOeMZSpA6xRFvOXyafU6xsbJCFa5vEA6JropW/gR2j4jdoGrGkBm0Xg2/1Zzm3EGxOd3G6/+evv2s39wFA+Glpq2mIDYP4vjW1bCvYhIZHcAAuT1awKMkFo6osQ6wOKPYzATSIvdIkpwpkQK+NHB8xrT2POAEkNSfAZKWSCQVpM5Tmxy2UhD9XX1EOtU0VKpvnI565G7ihQ34PgGTOy/pVHOzH/1xZeeTxpytZ2ac8l/+9Zprh1HUflth7CBcE14XGu7JaaAriHKl4kR/4BnU8TwdQsuD5b4IhqFR5rYUUzar3LvfRNlcKagVhVJ+/Jq03/HP3Khjd8xq8POiHAZ6C4ZeYTLzxr5d2tGjghbv2bviheWBpOeuA3PBj3b6lxXWCRY37YPhKU/08Y1v9vKRCP+NMlKfi/DVPGfwkxRnne/3ss0zpZxfG4uzwV/1ssqjhc9zQXQe25ZTCO1B9uk1YqXfEYRhS1YTZ+DSpGT/Zyq65RrqCKqEvFeSsl1PifamdPGJAh9mbUhtiguP3XCqU8lNtXjv4EVtAYpNwih0HJqPRbcNzFFFoX9hb1RBKxNOkqNucoie2RdCt0Nz650xWYJNGEZTl2ySWh2ZQeK4g2eckTqHpElpsafSCZJ5lXKiab0P8gHig3jXFgklYEyCh9g57VHAF62Ym+NHgWQFdddl3z3BmohzDcm/OjLsZZN5vE5OQdr8zHLQ7ZEza3eF4Nuh0x4MhuYcHY1nN7QpCsaDGe1HN7nVfCniaC+YrmPQryNJSMxxFTMp4GyexKpZ8d7G//wu7le90";
+
+		document.addEventListener("DOMContentLoaded", function() {
+			PdfViewer.checkMobileIntegration(book);
+
+			var viewerInitCallback = function(viewer) {
+								(function(viewer){
+					var lms = iSpring.pdfviewer.LMS.instance();
+					lms.start(viewer);
+				
+					window.onunload = window.onbeforeunload = function()
+					{
+						lms.closeLms();
+					};
+				})(viewer)
+
+			};
+
+			var startupApplication = function(initViewerState) {
+				var fileOpenParams = {"type":"fileName","filePath":"data\/book.pdf"};
+				PdfViewer.open(fileOpenParams, document.body, book, viewerInitCallback, initViewerState);
+			};
+
+			(function(startupFunc) {
+				if (startupFunc)
+				{
+					startupFunc(startupApplication);
+				}
+				else
+				{
+					startupApplication();
+				}
+			})(				function(startupApplication) {
+					var params = {
+						docId: "",
+						flags: 0,
+						resumeMode: "always",  
+						tincan:
+						{
+							endPoint: "",
+							auth:
+							{
+								type: "",
+								key: "",
+								login: "",
+								password: "",
+								name: "",
+								email: ""
+							},
+							i18n:{
+				}
+						},
+						scorm2004:
+						{
+							edition: ""
+						}
+					};
+				
+					var lms = iSpring.pdfviewer.LMS.create("1.2", params);
+					lms.initialize(startupApplication);
+				}
+);
+		});
+	</script>
+</head>
+<body></body>
+</html>

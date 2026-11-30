@@ -1,0 +1,258 @@
+/*
+ * Brahm Varchas design tokens.
+ * Every value below was read from the Figma file (LSwtaNTItZ5GEMg7Li9acT) via the Figma MCP.
+ * Values marked "inferred" are not in the Figma file and were derived from the dev notes.
+ */
+:root {
+  /* Colour: text */
+  --c-ink: #1a1208;
+  --c-earth: #463d2d;
+  --c-olive-text: #5c6640;
+  --c-on-dark-muted: #a89c80;
+  --c-on-dark-soft: #d9ceb4;
+
+  /* Colour: brand */
+  --c-rust: #883000; /* Primary button */
+  --c-rust-hover: #7d2c00; /* Primary darkened 8% (dev notes) */
+  --c-ochre: #cc7722; /* Accent, focus ring */
+  --c-ochre-deep: #9a5a14; /* Eyebrows, small links */
+  --c-gold-on-dark: #e8a860;
+  --c-tan: #a08a5c; /* Secondary button border */
+  --c-olive: #6f7a4d; /* Primary on dark */
+  --c-olive-hover: #667047; /* Primary on dark darkened 8% */
+  --c-leaf: #82b74b;
+  --c-red: #ff0000;
+  --c-red-deep: #c00000;
+  --c-indigo: #0c0692;
+
+  /* Colour: surfaces */
+  --c-white: #ffffff;
+  --c-night: #1a1208;
+  --c-cream: #fdf6e8; /* Secondary hover fill */
+  --c-parchment: #f5eac9;
+  --c-parchment-2: #fbf4e3;
+  --c-ivory: #fffdf5;
+  --c-ivory-2: #fdfaf3;
+  --c-tag-muted: #efe7cf;
+
+  /* Colour: lines */
+  --c-line: #e8dfc4;
+  --c-line-gold: #e8d8a0;
+
+  /* Stream accents */
+  --stream-shiksha: #ff0000;
+  --stream-swasthya: #6f7a4d;
+  --stream-dharma: #82b74b;
+  --stream-bharat: #883000;
+  --stream-shastra: #463d2d;
+  --stream-kala: #cc7722;
+
+  /* Typography */
+  --font-sans: var(--font-lato), var(--font-devanagari), system-ui, sans-serif;
+  --font-deva: var(--font-devanagari), var(--font-lato), sans-serif;
+
+  /* Radii */
+  --r-4: 4px;
+  --r-8: 8px;
+  --r-10: 10px;
+  --r-12: 12px;
+  --r-20: 20px;
+  --r-24: 24px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --sh-mega: 0 16px 40px 0 rgba(26, 20, 5, 0.16);
+  --sh-bubble: 0 8px 24px 0 rgba(26, 20, 5, 0.16);
+  --sh-avatar: 0 8px 20px 0 rgba(26, 20, 5, 0.2);
+  --sh-header-scrolled: 0 4px 16px 0 rgba(26, 20, 5, 0.08); /* inferred: "soft shadow" */
+
+  /* Layout */
+  --content-wide: 1152px;
+  --content-narrow: 1024px;
+  --content-footer: 1280px;
+  --gutter: clamp(24px, 10vw, 144px);
+  --section-y: 96px;
+  --header-h: 65px;
+
+  /* Z-index layers */
+  --z-header: 50;
+  --z-mega: 60;
+  --z-drawer: 70;
+  --z-chetan: 80;
+  --z-modal: 90;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-med: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --gutter: 40px;
+    --section-y: 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 24px;
+    --section-y: 56px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+    -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+blockquote,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-ochre);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout wrappers */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--content-wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wrap-narrow {
+  width: 100%;
+  max-width: calc(var(--content-narrow) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: var(--r-8);
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Devanagari text always uses Noto Sans Devanagari (Figma: "Noto Sans Devanagari"). */
+:lang(hi) {
+  font-family: var(--font-deva);
+}
+
+/* Visually hidden, still announced by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+
+
+/* Prevent dragging images */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Keep form fields usable if the site has them */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}

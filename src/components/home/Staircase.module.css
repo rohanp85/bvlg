@@ -1,0 +1,294 @@
+/* Figma 124:1032: bg #f5eac9, top border #e8d8a0, pt97 pb96, gap 40, staircase 1152×560 */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: calc(var(--section-y) + 1px) var(--gutter) var(--section-y);
+  background: var(--c-parchment);
+  border-top: 1px solid var(--c-line-gold);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: var(--c-ochre-deep);
+}
+
+.title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-rust);
+}
+
+.stairWrap {
+  width: 100%;
+  max-width: 1152px;
+}
+
+/* Horizontal positions are percentages of the 1152px canvas; vertical ones are px as in Figma. */
+.stair {
+  position: relative;
+  height: 560px;
+}
+
+.glow {
+  position: absolute;
+  left: 69.53%; /* 801 / 1152 */
+  top: -79px;
+  width: 420px;
+  height: 260px;
+  max-width: none;
+}
+
+.shadow {
+  position: absolute;
+  /* 1200×40 frame at (-24, 538) with the SVG bleeding -45% / -1.5% (Figma export) */
+  left: -3.646%;
+  top: 520px;
+  width: 107.29%;
+  height: 76px;
+  max-width: none;
+}
+
+.steps {
+  position: absolute;
+  inset: 0;
+}
+
+.step {
+  position: absolute;
+  bottom: 0;
+  width: 33.334%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 34px 28px 24px;
+  overflow: hidden;
+  border-radius: 0 20px 0 0;
+  box-shadow: -6px 0 20px 0 rgba(26, 20, 5, 0.1);
+}
+
+.step1 {
+  left: 0;
+  height: 214px;
+  border-top-left-radius: 20px;
+  background: linear-gradient(to bottom, #fffdf7, #f8eed6);
+}
+
+.step2 {
+  left: 33.333%;
+  height: 314px;
+  background: linear-gradient(to bottom, #efd9a4, #e3c682);
+}
+
+.step3 {
+  left: 66.666%;
+  height: 414px;
+  background: linear-gradient(to bottom, #9a3a0c, #7a2700);
+}
+
+.tread {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+}
+
+.step1 .tread {
+  background: #e9d6a8;
+}
+
+.step2 .tread {
+  background: #c9a55a;
+}
+
+.step3 .tread {
+  background: #5c1d00;
+}
+
+.stepLabel {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--c-ochre-deep);
+}
+
+.stepTitle {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.stepText {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--c-earth);
+}
+
+.step3 .stepLabel {
+  letter-spacing: 1.3px;
+  color: var(--c-parchment);
+}
+
+.step3 .stepTitle {
+  color: var(--c-white);
+}
+
+.step3 .stepText {
+  color: var(--c-parchment);
+}
+
+.bigNum {
+  position: absolute;
+  left: 197px;
+  bottom: -18px;
+  font-size: 150px;
+  line-height: 150px;
+  font-weight: 900;
+  letter-spacing: -6px;
+  white-space: nowrap;
+  opacity: 0.14;
+  color: var(--c-ochre);
+  pointer-events: none;
+}
+
+.step2 .bigNum {
+  color: var(--c-rust);
+}
+
+.step3 .bigNum {
+  color: var(--c-white);
+  opacity: 0.12;
+}
+
+.pitch {
+  position: absolute;
+  left: 0;
+  top: -24px;
+  width: 100%;
+  height: 560px;
+  max-width: none;
+}
+
+.start {
+  position: absolute;
+  left: 60px;
+  top: 300px;
+  padding: 4px 10px;
+  border: 1px solid #e2cf9f;
+  border-radius: var(--r-12);
+  background: var(--c-white);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--c-ochre-deep);
+  white-space: nowrap;
+}
+
+.summit {
+  position: absolute;
+  left: 75.52%; /* 870 / 1152 */
+  top: 15.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 24px;
+  border: 1.5px solid var(--c-ochre);
+  border-radius: 18px;
+  background: var(--c-white);
+  box-shadow: 0 6px 18px 0 rgba(26, 20, 5, 0.1);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.summitLabel {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #3f4a26;
+}
+
+.summitText {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.ground {
+  position: absolute;
+  left: -2.08%;
+  top: 559px;
+  width: 104.17%;
+  height: 3px;
+  border-radius: 2px;
+  background: #c9b78e;
+}
+
+@media (max-width: 1199px) {
+  .summit {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Mobile/tablet (dev notes §6): steps stack vertically, step 1 on top, pitch line hidden. */
+@media (max-width: 899px) {
+  .stair {
+    height: auto;
+  }
+
+  .glow,
+  .shadow,
+  .pitch,
+  .start,
+  .ground {
+    display: none;
+  }
+
+  .steps {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    position: relative;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 160px;
+    border-radius: 20px;
+  }
+
+  .summit {
+    position: static;
+    margin-top: 16px;
+    white-space: normal;
+  }
+}

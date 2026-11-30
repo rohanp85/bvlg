@@ -1,0 +1,366 @@
+/* ---------- Hero (Figma 124:2405) ---------- */
+.hero {
+  background: var(--c-cream);
+}
+
+.heroInner {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.heroCopy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.h1 {
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.h1Accent {
+  display: block;
+  color: var(--c-ochre);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-earth);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 4px;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+/* ---------- Goal chips (124:2491) ---------- */
+.goals {
+  background: var(--c-white);
+}
+
+.goalsInner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 32px;
+  padding-bottom: 8px;
+}
+
+.goalsTitle {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 10px 18px;
+  border: 1px solid var(--c-tan);
+  border-radius: 22px;
+  background: var(--c-white);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--c-ink);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.chip:hover {
+  background: var(--c-cream);
+}
+
+.chipOn,
+.chipOn:hover {
+  border-color: var(--c-rust);
+  background: var(--c-rust);
+  color: var(--c-white);
+}
+
+/* ---------- Featured (124:2506) ---------- */
+.featured {
+  background: var(--c-white);
+  padding: 32px 0 56px;
+}
+
+/* ---------- Institutions (124:2573) ---------- */
+.inst {
+  background: var(--c-parchment);
+}
+
+.instInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.instCopy {
+  display: flex;
+  max-width: 700px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.instTitle {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.instText {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-earth);
+}
+
+/* ---------- More learning paths (124:2581) ---------- */
+.all {
+  background: var(--c-white);
+}
+
+.allInner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 72px;
+}
+
+.allHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+}
+
+.allTitle {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.allNote {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--c-olive-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.empty {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--c-earth);
+}
+
+.reset {
+  color: var(--c-rust);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ---------- How a path works (124:2610) ---------- */
+.how {
+  background: var(--c-parchment);
+}
+
+.howInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.howTitle {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--c-ink);
+}
+
+.howGrid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.howCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  background: #fffdf7;
+}
+
+.howNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.howCardTitle {
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.howText {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--c-earth);
+}
+
+/* ---------- Responsive (no mobile frame in Figma: inferred) ---------- */
+@media (max-width: 1023px) {
+  .heroInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .heroArt {
+    align-self: center;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .grid {
+    gap: 20px;
+  }
+
+  .howGrid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 767px) {
+  .h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .heroActions > * {
+    flex: 1 1 100%;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    scrollbar-width: none;
+  }
+
+  .chip {
+    flex: none;
+  }
+
+  .featured {
+    padding: 24px 0 40px;
+  }
+
+  .instInner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .instTitle {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .instText {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .allTitle,
+  .howTitle {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .allInner {
+    padding-bottom: 48px;
+  }
+
+  .howInner {
+    gap: 28px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}

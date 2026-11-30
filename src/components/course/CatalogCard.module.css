@@ -1,0 +1,172 @@
+/* Figma Course Card (232:15): radius 18, 1px #e8dfc4, shadow 0 4 16 rgba(26,20,5,.06), image 150 */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-white);
+  box-shadow: 0 4px 16px 0 rgba(26, 20, 5, 0.06);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--c-ochre);
+  box-shadow: 0 8px 24px 0 rgba(26, 20, 5, 0.1);
+}
+
+.media {
+  position: relative;
+  flex: none;
+  height: 150px;
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.pills {
+  position: absolute;
+  inset: 12px 12px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.pillsEnd {
+  justify-content: flex-end;
+}
+
+.badge,
+.formatPill {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge {
+  background: var(--c-olive);
+  color: var(--c-white);
+}
+
+.formatPill {
+  background: rgba(255, 253, 247, 0.94);
+  color: var(--c-ink);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+
+.streamRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: var(--c-ochre-deep);
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.summary {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--c-olive-text);
+    display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+
+  margin: 8px 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  /* Keep card descriptions compact and consistent */
+  min-height: 0;
+  max-height: calc(1.5em * 3);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang {
+  padding: 2px 7px;
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+  background: var(--c-cream);
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--c-olive-text);
+}
+
+.langEn {
+  font-weight: 700;
+}
+
+.hindiNote {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+}
+
+.divider {
+  display: block;
+  height: 1px;
+  background: #efe6cc;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.price {
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--c-ink);
+}
+
+.priceFree {
+  color: #3f4a26;
+}
+
+.cta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-rust);
+  white-space: nowrap;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.card:hover .arrow {
+  transform: translateX(4px);
+}

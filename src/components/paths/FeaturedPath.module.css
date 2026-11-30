@@ -1,0 +1,384 @@
+
+/* Figma 124:2506 — featured learning path card */
+.card {
+  display: flex;
+  overflow: hidden;
+  background: #fffdf7;
+  border: 1px solid var(--c-line);
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(26, 20, 5, 0.08);
+}
+
+.media {
+  position: relative;
+  flex: 0 0 400px;
+  width: 400px;
+  background: var(--c-parchment);
+}
+
+.img {
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 36px 40px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metaText {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  color: var(--c-ochre-deep);
+}
+
+.title {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.text {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--c-earth);
+}
+
+.steps {
+  display: flex;
+  padding-top: 8px;
+}
+
+.step {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+}
+
+.num {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--c-tan);
+  border-radius: 50%;
+  background: var(--c-white);
+  color: var(--c-rust);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.numFirst {
+  border-color: var(--c-olive);
+  background: var(--c-olive);
+  color: var(--c-white);
+}
+
+.line {
+  flex: 1;
+  height: 2px;
+  background: #d9c7a0;
+}
+
+.label {
+  padding-right: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.price {
+  margin-top: -2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+}
+
+.priceFree {
+  font-weight: 700;
+  color: #3f4a26;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 20px;
+  margin-top: auto;
+  border-top: 1px solid #efe6cc;
+}
+
+.totalBlock {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.total {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.note {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--c-olive-text);
+}
+
+/* CTA group */
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+/* Shared CTA dimensions */
+.btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 0 24px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+/* View path — compact secondary button */
+.btnSecondary {
+  min-width: 150px;
+  border-radius: 12px;
+}
+
+/* Start free step — primary button */
+.btnPrimary {
+  min-width: 200px;
+  border-radius: 999px;
+}
+
+/* Keep keyboard navigation visible */
+.btn:focus-visible {
+  outline: 3px solid var(--c-olive);
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+  .media {
+    flex-basis: 340px;
+    width: 340px;
+  }
+
+  .body {
+    padding: 30px 28px;
+  }
+
+  .footer {
+    gap: 20px;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+
+  .btn {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .btnSecondary {
+    min-width: 135px;
+  }
+
+  .btnPrimary {
+    min-width: 180px;
+  }
+}
+
+/* Stack the card on smaller screens */
+@media (max-width: 1023px) {
+  .card {
+    flex-direction: column;
+  }
+
+  .media {
+    flex: none;
+    width: 100%;
+    height: 320px;
+  }
+
+  .body {
+    padding: 32px;
+  }
+
+  .footer {
+    align-items: center;
+  }
+}
+
+/* Mobile and narrow tablet */
+@media (max-width: 767px) {
+  .media {
+    height: 240px;
+  }
+
+  .body {
+    padding: 24px 20px;
+    gap: 14px;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  /* List the six steps vertically */
+  .steps {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 7px 0;
+  }
+
+  .head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .label {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: 0;
+  }
+
+  .price {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .line {
+    display: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
+  .actions {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+  }
+
+  .btnSecondary {
+    order: 2;
+  }
+
+  .btnPrimary {
+    order: 1;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+  .body {
+    padding: 22px 16px;
+  }
+
+  .meta {
+    align-items: flex-start;
+  }
+
+  .metaText {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+
+  .total {
+    font-size: 22px;
+  }
+
+  .step {
+    column-gap: 8px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

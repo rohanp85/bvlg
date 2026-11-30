@@ -1,0 +1,331 @@
+/* Figma 124:1268: section bg white py96, dark card radius 24, pt50 px50, gap 48 */
+.section {
+  background: var(--c-white);
+}
+
+.wrapper {
+  padding-block: var(--section-y);
+}
+
+.dark {
+  background: var(--c-night);
+}
+
+.dark .wrapper {
+  padding-top: 0;
+  padding-bottom: 85px;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 50px 50px 0;
+  overflow: hidden;
+  border-radius: var(--r-24);
+  background: var(--c-night);
+}
+
+.phoneHolder {
+  position: relative;
+  flex: none;
+  width: 170px;
+  height: 200px;
+  overflow: hidden;
+}
+
+.phone {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 150.8px;
+  height: 272.6px;
+  overflow: hidden;
+  border: 2.9px solid var(--c-ochre);
+  border-radius: 26.1px;
+  background: #2b2217;
+}
+
+/* Child offsets below are relative to the phone's padding box (Figma values minus the 2.9px border). */
+.notch {
+  position: absolute;
+  left: 47.85px;
+  top: 5.8px;
+  width: 43.5px;
+  height: 7.25px;
+  border-radius: 4.35px;
+  background: var(--c-ochre);
+}
+
+.screen {
+  position: absolute;
+  left: 5.9px;
+  top: 23.2px;
+  width: 133.4px;
+  height: 232px;
+  overflow: hidden;
+  border-radius: 17.4px;
+  background: var(--c-cream);
+}
+
+.screenImg {
+  position: absolute;
+  left: 8.7px;
+  top: 11.6px;
+  width: 116px;
+  height: 75.4px;
+  overflow: hidden;
+  border-radius: 11.6px;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.line {
+  position: absolute;
+  left: 8.7px;
+  height: 7.25px;
+  border-radius: 4.35px;
+}
+
+.l1 {
+  top: 95.7px;
+  width: 101.5px;
+  background: var(--c-ink);
+  opacity: 0.8;
+}
+
+.l2 {
+  top: 116px;
+  width: 72.5px;
+  background: var(--c-olive-text);
+  opacity: 0.4;
+}
+
+.l3 {
+  top: 133.4px;
+  width: 87px;
+  background: var(--c-olive-text);
+  opacity: 0.4;
+}
+
+.track {
+  top: 159.5px;
+  width: 116px;
+  background: var(--c-line);
+}
+
+.progress {
+  top: 159.5px;
+  width: 69.6px;
+  background: var(--c-olive);
+}
+
+.screenBtn {
+  position: absolute;
+  left: 8.7px;
+  top: 185.6px;
+  width: 116px;
+  height: 26.1px;
+  border-radius: 8.7px;
+  background: var(--c-rust);
+}
+
+.copy {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 40px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: var(--c-gold-on-dark);
+}
+
+.title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+.text {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-on-dark-soft);
+}
+
+.cta,
+.ctaBtn {
+  flex: none;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  border-radius: var(--r-8);
+  background: var(--c-olive);
+  color: var(--c-white);
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.cta:hover {
+  background: var(--c-olive-hover);
+}
+
+@media (max-width: 1023px) {
+  .banner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 32px;
+    padding: 40px 32px 0;
+  }
+
+  .copy {
+    flex-basis: calc(100% - 170px - 32px);
+    padding-bottom: 0;
+  }
+
+  .cta,
+  .ctaBtn {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .phoneHolder {
+    order: 3;
+    margin-inline: auto;
+  }
+
+  .copy {
+    flex-basis: 100%;
+  }
+}
+
+
+
+
+.downloads {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.storeBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 174px;
+  min-height: 58px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  background: #090909;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.storeBadge:hover {
+  background: #242424;
+  transform: translateY(-2px);
+}
+
+.storeBadge:focus-visible {
+  outline: 2px solid var(--c-gold-on-dark);
+  outline-offset: 3px;
+}
+
+.storeIcon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.storeCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.storeSmall {
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 400;
+}
+
+.storeName {
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.comingSoon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 174px;
+  min-height: 58px;
+  padding: 14px 24px;
+  border-radius: var(--r-8);
+  background: var(--c-olive);
+  color: var(--c-white);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 1023px) {
+  .downloads {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    padding-bottom: 32px;
+  }
+
+  .banner .copy {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .downloads {
+    order: 2;
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: 24px;
+  }
+
+  .storeBadge {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .storeName {
+    font-size: 15px;
+  }
+
+  .banner {
+    gap: 24px;
+    padding: 32px 22px 0;
+  }
+}

@@ -1,0 +1,100 @@
+/*
+ * Button sizes follow the Figma export literally (border-box, border drawn in addition to padding):
+ *   Primary            px28 py14, no border           -> 51px tall
+ *   Secondary          px29 py15, 1px #a08a5c border  -> 55px tall
+ *   Primary on dark    px28 py14, no border
+ *   Secondary on dark  px28 py14, 1px #f5eac9 border
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--r-8);
+  border: 0 solid transparent;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lg {
+  padding: 14px 28px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.md {
+  padding: 12px 22px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sm {
+  padding: 8px 16px;
+  font-size: 13px;
+  line-height: 18.57px;
+}
+
+.primary {
+  background: var(--c-rust);
+  color: var(--c-white);
+}
+
+.primary:hover {
+  background: var(--c-rust-hover);
+}
+
+.secondary {
+  background: var(--c-white);
+  border-width: 1px;
+  border-color: var(--c-tan);
+  color: var(--c-ink);
+}
+
+.secondary.lg {
+  padding: 15px 29px;
+}
+
+.secondary:hover {
+  background: var(--c-cream);
+}
+
+.primaryDark {
+  background: var(--c-olive);
+  color: var(--c-white);
+}
+
+.primaryDark:hover {
+  background: var(--c-olive-hover);
+}
+
+.secondaryDark {
+  border-width: 1px;
+  border-color: var(--c-parchment);
+  color: var(--c-parchment);
+}
+
+.secondaryDark:hover {
+  background: rgba(245, 234, 201, 0.08);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.btn:hover .arrow,
+a:hover .arrow {
+  transform: translateX(4px);
+}

@@ -1,0 +1,124 @@
+.frame {
+  flex: none;
+  width: 500px;
+  max-width: 100%;
+  container-type: inline-size;
+}
+
+/* --u = 1 Figma px at full size (500 wide), scales down with the container. */
+.canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 500 / 440;
+  overflow: hidden;
+  --u: calc(100cqw / 500);
+  background: var(--c-parchment);
+  border-radius: calc(28 * var(--u));
+}
+
+.dotted {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.example {
+  position: absolute;
+  left: calc(24 * var(--u));
+  top: calc(24 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  padding: calc(12 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: var(--c-white);
+}
+
+.exEyebrow {
+  font-size: calc(11 * var(--u));
+  line-height: 1.4545;
+  font-weight: 700;
+  letter-spacing: calc(1.2 * var(--u));
+  text-transform: uppercase;
+  color: var(--c-ochre-deep);
+}
+
+.exTitle {
+  font-size: calc(15 * var(--u));
+  line-height: 1.3333;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.exMeta {
+  font-size: calc(11 * var(--u));
+  line-height: 1.3636;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.stages {
+  display: contents;
+}
+
+.circle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(68 * var(--u));
+  height: calc(68 * var(--u));
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-white);
+  box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(26, 20, 5, 0.12);
+}
+
+.circle img {
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+}
+
+.current {
+  border: 2px solid var(--c-rust);
+  background: var(--c-cream);
+}
+
+.label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: calc(5 * var(--u)) calc(10 * var(--u)) calc(6 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: var(--c-white);
+  white-space: nowrap;
+}
+
+.hi {
+  font-size: calc(14 * var(--u));
+  line-height: 1.4286;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.en {
+  font-size: calc(11 * var(--u));
+  line-height: 1.2727;
+  font-weight: 600;
+  color: var(--c-earth);
+}
+
+.here {
+  position: absolute;
+  left: calc(20 * var(--u));
+  top: calc(288 * var(--u));
+  padding: calc(5 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-size: calc(11 * var(--u));
+  line-height: 1.2727;
+  font-weight: 700;
+  white-space: nowrap;
+}

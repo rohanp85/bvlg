@@ -1,0 +1,154 @@
+/* Figma 124:482: bg #fdf6e8, content 1152, py96, gap 80, image 520×520 */
+.section {
+  background: var(--c-cream);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding-block: 96px;
+}
+
+.copy {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7.3px;
+}
+
+.title {
+  max-width: 552px;
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.accent {
+  color: var(--c-ochre);
+}
+
+.lead {
+  max-width: 512px;
+  padding-top: 16.145px;
+  font-size: 17px;
+  line-height: 28.9px;
+  color: var(--c-earth);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 32.7px 0 40.7px;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 37.5px;
+  width: 100%;
+  margin: 0;
+  padding-top: 33px;
+  border-top: 1px solid var(--c-line);
+}
+
+.statGroup {
+  display: flex;
+  align-items: center;
+  gap: 37.5px;
+}
+
+.statDivider {
+  width: 1px;
+  height: 32px;
+  background: var(--c-line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.statValue {
+  margin: 0 0 -1px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.statLabel {
+  padding-bottom: 0.56px;
+  font-size: 13px;
+  line-height: 18.57px;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.media {
+  position: relative;
+  flex: none;
+  width: 520px;
+  height: 520px;
+}
+
+.img {
+  object-fit: cover;
+}
+
+@media (max-width: 1279px) {
+  .inner {
+    gap: 48px;
+  }
+
+  .media {
+    width: 420px;
+    height: 420px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 64px;
+  }
+
+  .media {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 1;
+    align-self: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .br {
+    display: none;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .stats {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .statGroup {
+    gap: 16px;
+  }
+
+  .statDivider {
+    display: none;
+  }
+}

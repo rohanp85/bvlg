@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1152" height="560" viewBox="0 0 1152 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pitch line (follows the stairs)">
+<path id="Vector" d="M44 336L1023.2 81" stroke="#CC7722" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 9"/>
+<path id="Vector_2" d="M44 345C48.9706 345 53 340.971 53 336C53 331.029 48.9706 327 44 327C39.0294 327 35 331.029 35 336C35 340.971 39.0294 345 44 345Z" fill="#FDF6E8" stroke="#CC7722" stroke-width="2"/>
+<path id="Vector_3" d="M428 245C432.971 245 437 240.971 437 236C437 231.029 432.971 227 428 227C423.029 227 419 231.029 419 236C419 240.971 423.029 245 428 245Z" fill="#FDF6E8" stroke="#CC7722" stroke-width="2"/>
+<path id="Vector_4" d="M812 145C816.971 145 821 140.971 821 136C821 131.029 816.971 127 812 127C807.029 127 803 131.029 803 136C803 140.971 807.029 145 812 145Z" fill="#883000" stroke="#CC7722" stroke-width="2"/>
+<g id="Group">
+<path id="Vector_5" d="M1009.82 77.2509L1025.14 80.4959L1013.35 90.7988" stroke="#CC7722" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

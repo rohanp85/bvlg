@@ -1,0 +1,117 @@
+/* Figma 124:627: bg #fffdf5, content 1024, py96, gap 40 */
+.section {
+  background: var(--c-ivory);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: var(--section-y);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 19.99px;
+}
+
+.headRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+  margin-top: -1px;
+}
+
+.lead {
+  max-width: 384px;
+  padding-left: 58.48px;
+  font-size: 15px;
+  line-height: 22.5px;
+  color: var(--c-olive-text);
+  text-align: right;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 9px 21px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-8);
+  background: var(--c-white);
+  font-size: 13px;
+  line-height: 18.57px;
+  font-weight: 500;
+  color: var(--c-ink);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.chip:hover {
+  background: var(--c-cream);
+}
+
+.chipActive,
+.chipActive:hover {
+  padding: 8px 20px;
+  border: 0;
+  background: var(--c-rust);
+  color: var(--c-white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.empty {
+  padding: 48px 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--c-olive-text);
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1023px) {
+  .br {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .headRow {
+    flex-direction: column;
+  }
+
+  .lead {
+    padding-left: 0;
+    text-align: left;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

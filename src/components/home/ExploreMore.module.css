@@ -1,0 +1,173 @@
+/* Figma 124:1191: bg white, top border, pt97 pb43, content 1152, gap 40, 4 cards gap 24 */
+.section {
+  background: var(--c-white);
+  border-top: 1px solid var(--c-line);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: calc(var(--section-y) + 1px);
+  padding-bottom: 43px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 31px;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+  margin-bottom: -9px;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 18.57px;
+  font-weight: 500;
+  color: var(--c-ochre-deep);
+}
+
+.viewAll img {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.viewAll:hover img {
+  transform: translateX(4px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-24);
+  background: var(--c-ivory-2);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--c-ochre);
+}
+
+.media {
+  position: relative;
+  display: block;
+  height: 180px;
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.tag {
+  padding: 1.5px 8px;
+  border-radius: var(--r-4);
+  font-size: 12px;
+  line-height: 16.004px;
+  font-weight: 500;
+}
+
+.knowledge,
+.essays {
+  background: var(--c-parchment);
+  color: var(--c-rust);
+}
+
+.stories {
+  background: var(--c-leaf);
+  color: var(--c-ink);
+}
+
+.updates {
+  background: var(--c-tag-muted);
+  color: var(--c-olive-text);
+}
+
+.cardTitle {
+  white-space: pre-line;
+  padding-top: 1.97px;
+  font-size: 15px;
+  line-height: 20.63px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.text {
+  white-space: pre-line;
+  font-size: 13px;
+  line-height: 21.13px;
+  color: var(--c-olive-text);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 4px;
+  font-size: 12px;
+  line-height: 16.004px;
+  font-weight: 500;
+  color: var(--c-ochre-deep);
+}
+
+.more img {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.card:hover .more img {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1023px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .head {
+    height: auto;
+    align-items: center;
+  }
+
+  .title {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .cardTitle, .text {
+    white-space: normal;
+  }
+}

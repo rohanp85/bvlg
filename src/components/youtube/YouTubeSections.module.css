@@ -1,0 +1,203 @@
+
+.youtubeSections {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-block: 56px;
+}
+
+.section {
+  width: 100%;
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #9b6b28;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: #24221f;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+.description {
+  margin: 10px 0 0;
+  color: #6e6a64;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.viewAll {
+  flex-shrink: 0;
+  color: #7c271f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.viewAll:hover,
+.cardContent h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+.videoCard,
+.shortCard {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e9e5df;
+  border-radius: 12px;
+}
+
+.thumbnailLink,
+.shortThumbnailLink {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #f0ede8;
+}
+
+.thumbnailLink {
+  aspect-ratio: 16 / 9;
+}
+
+.shortThumbnailLink {
+  aspect-ratio: 9 / 16;
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+.thumbnailLink:hover .thumbnail,
+.shortThumbnailLink:hover .thumbnail {
+  transform: scale(1.04);
+}
+
+.playIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 34px;
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(125, 32, 25, 0.94);
+  font-size: 15px;
+  transform: translate(-50%, -50%);
+}
+
+.cardContent {
+  padding: 16px;
+}
+
+.cardContent h3 {
+  margin: 0;
+  color: #292621;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.cardContent h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardContent p {
+  margin: 10px 0 0;
+  color: #79736b;
+  font-size: 12px;
+}
+
+.shortsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.emptyState {
+  padding: 24px;
+  color: #6e6a64;
+  background: #f8f6f2;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .videoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shortsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .youtubeSections {
+    gap: 48px;
+    padding-block: 36px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .videoGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .shortsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .cardContent {
+    padding: 12px;
+  }
+
+  .cardContent h3 {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbnail {
+    transition: none;
+  }
+}

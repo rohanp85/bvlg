@@ -1,0 +1,91 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { PATH_GOALS, type PathGoal } from "@/content/paths";
+import type { PathView } from "@/lib/paths";
+import { FeaturedPath } from "./FeaturedPath";
+import { PathCard } from "./PathCard";
+import styles from "./PathsPage.module.css";
+
+/**
+ * Goal chips (Figma 124:2491) filtering the featured path and the "More learning paths" grid
+ * (124:2581). Everything is server-rendered unfiltered; the chips only narrow what is shown.
+ */
+export function PathsBrowser({ views, between }: { views: PathView[]; between: ReactNode }) {
+  const [goal, setGoal] = useState<PathGoal | "all">("all");
+  const match = (v: PathView) => goal === "all" || v.path.goals.includes(goal);
+  const shown = views.filter(match);
+  const featured = shown.find((v) => v.path.featured);
+  const rest = shown.filter((v) => !v.path.featured);
+
+  const chips: Array<{ id: PathGoal | "all"; label: string }> = [{ id: "all", label: "All paths" }, ...PATH_GOALS];
+
+  return (
+    <>
+      <section id="find-my-path" className={styles.goals} aria-labelledby="goals-title">
+        <div className={`wrap ${styles.goalsInner}`}>
+          <h2 id="goals-title" className={styles.goalsTitle}>
+            What do you want to achieve?
+          </h2>
+          <div className={styles.chips} role="group" aria-label="Filter paths by goal">
+            {chips.map((c) => {
+              const on = c.id === goal;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`${styles.chip} ${on ? styles.chipOn : ""}`}
+                  aria-pressed={on}
+                  onClick={() => setGoal(c.id)}
+                >
+                  {c.label}
+                  {on && ` · ${shown.length}`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {featured && (
+        <section className={styles.featured} aria-label="Most popular path">
+          <div className="wrap">
+            <FeaturedPath view={featured} />
+          </div>
+        </section>
+      )}
+
+      {between}
+
+      <section className={styles.all} aria-labelledby="all-paths-title">
+        <div className={`wrap ${styles.allInner}`}>
+          <div className={styles.allHead}>
+            <h2 id="all-paths-title" className={styles.allTitle}>
+              More learning paths
+            </h2>
+            <p className={styles.allNote}>New paths are added as courses launch</p>
+          </div>
+          <p className="sr-only" aria-live="polite">
+            {shown.length} {shown.length === 1 ? "path" : "paths"} shown
+          </p>
+          {rest.length > 0 ? (
+            <ul className={styles.grid}>
+              {rest.map((v) => (
+                <li key={v.path.slug}>
+                  <PathCard view={v} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.empty}>
+              No other paths for this goal yet.{" "}
+              <button type="button" className={styles.reset} onClick={() => setGoal("all")}>
+                Show all paths
+              </button>
+            </p>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

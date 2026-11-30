@@ -1,0 +1,307 @@
+/* Figma 124:910: bg #fffdf5, top border, pt97 pb96, content 1152, gap 32 */
+.section {
+  background: var(--c-ivory);
+  border-top: 1px solid var(--c-line);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: calc(var(--section-y) + 1px);
+  padding-bottom: var(--section-y);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-earth);
+}
+
+.lead {
+  max-width: 576px;
+  padding-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-earth);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 48px;
+  border: 1px solid var(--c-line-gold);
+  border-radius: var(--r-24);
+  background: var(--c-white);
+  filter: drop-shadow(0 12px 16px rgba(26, 18, 8, 0.05));
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.cardIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--c-ochre-deep);
+}
+
+.pathTitle {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.pathDesc {
+  padding-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-earth);
+}
+
+/* Stats sit top-right; the description runs underneath them (Figma lets it overflow the column). */
+.cardTop {
+  position: relative;
+  align-items: flex-start;
+}
+
+.stats {
+  position: absolute;
+  right: 0;
+  top: 27px; /* vertically centred against the 104px intro column, as in Figma */
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+}
+
+.statGroup {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.statDivider {
+  width: 1px;
+  height: 48px;
+  background: var(--c-line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.statValue {
+  margin: 0 0 -1px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.statValueSmall {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22.5px;
+}
+
+.statLabel {
+  padding-bottom: 0.56px;
+  font-size: 13px;
+  line-height: 18.57px;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.stages {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.line {
+  position: absolute;
+  left: -1.23px;
+  top: 27.75px;
+  width: 878.45px;
+  height: 24.98px;
+  max-width: none;
+}
+
+.stage {
+  position: relative;
+  width: 155px;
+  flex: none;
+}
+
+.stageLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stageArt {
+  position: relative;
+  width: 110px;
+  height: 88px;
+  overflow: hidden;
+  border-radius: var(--r-10);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.stageLink:hover .stageArt {
+  transform: translateY(-2px);
+}
+
+.stageImg {
+  object-fit: cover;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-white);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.stageLink:hover .badge {
+  border-color: var(--c-ochre);
+}
+
+.badgeStart {
+  border-color: var(--c-ochre);
+  background: var(--c-ochre);
+}
+
+.badgeNum {
+  font-size: 13px;
+  line-height: 18.57px;
+  font-weight: 700;
+  color: var(--c-earth);
+}
+
+.stageText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 8px 0;
+  text-align: center;
+}
+
+.stageTextLast {
+  padding-top: 20px;
+}
+
+.kicker {
+  font-size: 12px;
+  line-height: 16.004px;
+  font-weight: 500;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.kickerStart {
+  color: var(--c-ochre-deep);
+}
+
+.stageTitle {
+  font-size: 13px;
+  line-height: 17.88px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.stageSub {
+  font-size: 12px;
+  line-height: 16.004px;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.ctaBtn {
+  filter: drop-shadow(0 8px 10px rgba(136, 48, 0, 0.15));
+}
+
+@media (max-width: 1279px) {
+  .stats {
+    position: static;
+  }
+
+  .cardTop {
+    flex-direction: column;
+  }
+
+  .stages {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .stage {
+    scroll-snap-align: start;
+  }
+
+  .line {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 24px;
+  }
+
+  .pathTitle {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .stats {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .statGroup {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,103 @@
+/* Figma 124:1136: bg #fdfaf3, top border, pt97 pb96, content 1152, gap 48, 5 cards gap 20 */
+.section {
+  background: var(--c-ivory-2);
+  border-top: 1px solid var(--c-line);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48.01px;
+  padding-top: calc(var(--section-y) + 1px);
+  padding-bottom: var(--section-y);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.title {
+  margin-bottom: 5.3px;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-24);
+  background: var(--c-cream);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--c-ochre);
+}
+
+.media {
+  position: relative;
+  display: block;
+  height: 130px;
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6.935px;
+  padding: 16px;
+}
+
+.cardTitle {
+  font-size: 13px;
+  line-height: 18.57px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.text {
+  padding-bottom: 0.815px;
+  font-size: 12px;
+  line-height: 19.505px;
+  color: var(--c-olive-text);
+}
+
+@media (max-width: 1023px) {
+  .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title {
+    margin-bottom: 0;
+  }
+
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
