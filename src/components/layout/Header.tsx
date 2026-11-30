@@ -244,10 +244,11 @@ export function Header() {
     }, CLOSE_DELAY);
   };
 
+  const routePath = isHindi ? pathname.replace(/^\\/hi/, "") || "/" : pathname;
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+    routePath === href || routePath.startsWith(`${href}/`);
 
-  const streamsActive = pathname.startsWith("/knowledge-streams");
+  const streamsActive = routePath.startsWith("/knowledge-streams");
 
   const loginHref = `/api/auth/login?returnTo=${encodeURIComponent(pathname)}`;
 
@@ -421,6 +422,7 @@ export function Header() {
             <MegaMenu
               id="mega-menu"
               streams={STREAMS}
+              isHindi={isHindi}
               onNavigate={() => closeMega()}
               onClose={() => closeMega(true)}
             />
