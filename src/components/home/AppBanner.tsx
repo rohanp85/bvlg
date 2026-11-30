@@ -8,6 +8,8 @@ export interface AppBannerProps {
   title?: string;
   text?: string;
   screen?: string;
+  eyebrow?: string;
+  comingSoon?: string;
 }
 
 export function AppBanner({
@@ -15,6 +17,8 @@ export function AppBanner({
   title = "Brahm Varchas, now in your pocket.",
   text = "Take your courses, learning paths and live sessions with you, in English or Hindi.",
   screen = "/figma/app-screen-path.png",
+  eyebrow = "BRAHM VARCHAS APP",
+  comingSoon = "Coming soon",
 }: AppBannerProps = {}) {
   const androidUrl = process.env.NEXT_PUBLIC_APP_STORE_URL_ANDROID;
   const iosUrl = process.env.NEXT_PUBLIC_APP_STORE_URL_IOS;
@@ -52,7 +56,7 @@ export function AppBanner({
           </div>
 
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>BRAHM VARCHAS APP</p>
+            <p className={styles.eyebrow}>{eyebrow}</p>
 
             <h2 id="app-banner-title" className={styles.title}>
               {title}
@@ -113,7 +117,7 @@ export function AppBanner({
             )}
 
             {!androidUrl && !iosUrl && (
-              <span className={styles.comingSoon}>Coming soon</span>
+              <span className={styles.comingSoon}>{comingSoon}</span>
             )}
           </div>
         </div>
