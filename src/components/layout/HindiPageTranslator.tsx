@@ -79,7 +79,6 @@ export function HindiPageTranslator() {
       }
 
       if (root instanceof Element) {
-        if (SKIP_TAGS.has(root.tagName)) return;
         for (const name of ATTRIBUTES) {
           const value = root.getAttribute(name);
           if (!value || !isEnglishText(value)) continue;
@@ -91,6 +90,7 @@ export function HindiPageTranslator() {
             pending.set(key, [...(pending.get(key) ?? []), root]);
           }
         }
+        if (SKIP_TAGS.has(root.tagName)) return;
       }
 
       root.childNodes.forEach(collect);
@@ -128,6 +128,9 @@ export function HindiPageTranslator() {
           result.translations.forEach((translated, index) => {
             if (typeof translated !== "string" || !translated.trim()) return;
             const [key, nodes] = entries[index];
+            if (translated.trim() === key && isEnglishText(key)) {
+              throw new Error("Sarvam returned the original English text; translation has been paused.");
+            }
             cache[key] = translated;
             for (const node of nodes) {
               if (!node.isConnected) continue;
