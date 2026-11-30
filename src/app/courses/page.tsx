@@ -112,7 +112,7 @@ async function CoursesContent() {
 /** Keep request-time locale access inside a Suspense boundary for Cache Components. */
 export default function CoursesPage() {
   return (
-    <Suspense fallback={<CourseCatalogFallback courses={[]} asOf={null} popularityKnown={false} categories={[]} />}>
+    <Suspense fallback={<CourseCatalogFallback courses={[]} asOf={0} popularityKnown={false} categories={[]} />}>
       <CoursesContent />
     </Suspense>
   );
