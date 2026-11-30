@@ -23,9 +23,7 @@ export function LanguageToggle({
     ? pathname.replace(/^\/hi/, "") || "/"
     : pathname;
 
-  const hiPath = isHindi
-    ? pathname
-    : `/hi${pathname === "/" ? "" : pathname}`;
+  const hiPath = "/hi";
 
   return (
     <div
