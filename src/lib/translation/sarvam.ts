@@ -10,7 +10,12 @@ const MAX_MAYURA_INPUT_LENGTH = 950;
 let sarvamRequestQueue: Promise<void> = Promise.resolve();
 let sarvamCooldownUntil = 0;
 async function runInSarvamQueue<T>(task: () => Promise<T>): Promise<T> {
-  const current = sarvamRequestQueue.then(task, task);
+  const run = async () => {
+    // Keep a small gap between uncached requests to avoid burst rate limits.
+    await wait(250);
+    return task();
+  };
+  const current = sarvamRequestQueue.then(run, run);
   sarvamRequestQueue = current.then(() => undefined, () => undefined);
   return current;
 }
@@ -142,7 +147,7 @@ export async function translateToHindi(
   text: string,
   options: TranslateOptions = {}
 ): Promise<string> {
-  if (!text?.trim()) return text;
+  if (!text?.trim() || /[\u0900-\u097F]/.test(text)) return text;
 
   const staticTranslation = getStaticHindiTranslation(text);
   if (staticTranslation) return staticTranslation;
