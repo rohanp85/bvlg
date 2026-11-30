@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FOOTER_GROUPS, SITE, SOCIAL_LINKS } from "@/content/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { NewsletterForm } from "./NewsletterForm";
@@ -16,6 +17,9 @@ const FOOTER_COPY = [
 
 /** Figma 124:1323 "Footer" — identical on every page. */
 export function Footer() {
+  const pathname = usePathname() ?? "/";
+  const isHindi = pathname === "/hi" || pathname.startsWith("/hi/");
+  const localizeHref = (href: string) => isHindi ? `/hi${href === "/" ? "" : href}` : href;
   const copy = useHindiTranslations(FOOTER_COPY);
   const socials = SOCIAL_LINKS.filter((s) => Boolean(s.href));
   // dev notes §4: show the Subscribe form only when the email platform (LMS) is connected.
@@ -66,7 +70,7 @@ export function Footer() {
               <ul>
                 {g.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className={styles.link}>
+                    <Link href={localizeHref(l.href)} className={styles.link}>
                       {l.label}
                     </Link>
                   </li>
