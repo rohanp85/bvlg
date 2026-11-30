@@ -9,7 +9,7 @@ import styles from "./CourseCard.module.css";
 export function CourseCard({ course, hindi = false }: { course: CourseSummary; hindi?: boolean }) {
   const stream = getStream(course.stream);
   return (
-    <Link href={`${hindi ? "/hi" : ""}/courses/${course.slug}`} className={styles.card}>
+    <Link href={`/courses/${course.slug}`} className={styles.card}>
       <div className={styles.media}>
         <Image
           src={course.image}
