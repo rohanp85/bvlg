@@ -143,6 +143,11 @@ export async function translateToHindi(
 ): Promise<string> {
   if (!text?.trim()) return text;
 
+  // Never call the external translation API while Next.js is prerendering.
+  // Static generation must be deterministic and must not exhaust API quotas.
+  // The HindiPageTranslator handles uncached page copy after the page loads.
+  if (process.env.NEXT_PHASE === "phase-production-build") return text;
+
   const sourceLanguage = options.sourceLanguage ?? "en-IN";
   const targetLanguage = options.targetLanguage ?? "hi-IN";
   const chunks = splitText(text);
