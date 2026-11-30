@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FOOTER_GROUPS, SITE, SOCIAL_LINKS } from "@/content/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { NewsletterForm } from "./NewsletterForm";
+import { FooterLocalizedText } from "./FooterLocalizedText";
 import styles from "./Footer.module.css";
 
 /** Figma 124:1323 "Footer" — identical on every page. */
@@ -27,10 +28,10 @@ export function Footer() {
           </div>
 
           <div className={styles.newsletter}>
-            <h2 className={styles.newsTitle}>Stay connected</h2>
-            <p className={styles.newsText}>Join us for new courses, knowledge resources, live sessions and occasional updates.</p>
+            <FooterLocalizedText variant="title" className={styles.newsTitle} />
+            <FooterLocalizedText variant="description" className={styles.newsText} />
            <NewsletterForm />
-            <p className={styles.newsNote}>No clutter. Just thoughtful updates from Brahm Varchas.</p>
+            <FooterLocalizedText variant="note" className={styles.newsNote} />
             {socials.length > 0 && (
               <ul className={styles.socials}>
                 {socials.map((s) => (
@@ -82,7 +83,7 @@ export function Footer() {
 
           <div className={styles.utility}>
             <LanguageToggle tone="footer" />
-            <p className={styles.copy}>Translate Knowledge → Transform Society</p>
+            <FooterLocalizedText variant="tagline" className={styles.copy} />
           </div>
         </div>
       </div>
