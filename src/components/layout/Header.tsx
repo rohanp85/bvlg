@@ -20,6 +20,9 @@ import { SearchModal } from "./SearchModal";
 import { StreamIcon } from "./StreamIcon";
 
 import styles from "./Header.module.css";
+import { useHindiTranslations } from "@/hooks/useHindiTranslations";
+
+const HEADER_COPY = ["Knowledge Streams", "Open search", "Login", "Become a member", "Close menu", "Open menu", "Explore"] as const;
 
 const OPEN_DELAY = 150;
 const CLOSE_DELAY = 300;
@@ -109,6 +112,7 @@ function MobileCategoryIcon({
 
 export function Header() {
   const pathname = usePathname() ?? "/";
+  const copy = useHindiTranslations(HEADER_COPY);
 
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -305,7 +309,7 @@ export function Header() {
                   }
                 }}
               >
-                Knowledge Streams
+                {copy[0]}
 
                 {megaOpen && (
                   <svg
@@ -354,7 +358,7 @@ export function Header() {
             <button
               type="button"
               className={styles.iconBtn}
-              aria-label="Open search"
+              aria-label={copy[1]}
               aria-expanded={searchOpen}
               onClick={openSearch}
             >
@@ -373,7 +377,7 @@ export function Header() {
               href={loginHref}
               className={`${styles.navLink} ${styles.desktopOnly}`}
             >
-              Login
+              {copy[2]}
             </a>
 
             <ButtonLink
@@ -381,13 +385,13 @@ export function Header() {
               size="sm"
               className={styles.desktopOnly}
             >
-              Become a member
+              {copy[3]}
             </ButtonLink>
 
             <button
               type="button"
               className={styles.burger}
-              aria-label={drawerOpen ? "Close menu" : "Open menu"}
+              aria-label={drawerOpen ? copy[4] : copy[5]}
               aria-expanded={drawerOpen}
               aria-controls="mobile-drawer"
               onClick={() => {
@@ -453,7 +457,7 @@ export function Header() {
                   setActiveMobileStream(null);
                 }}
               >
-                Knowledge Streams
+                {copy[0]}
 
                 <svg
                   className={`${styles.drawerChevron} ${
@@ -627,7 +631,7 @@ export function Header() {
             size="lg"
             className={styles.drawerCta}
           >
-            Become a member
+            {copy[3]}
           </ButtonLink>
         </nav>
       </div>
