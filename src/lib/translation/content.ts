@@ -18,7 +18,7 @@ export async function translateContentToHindi<T>(value: T): Promise<T> {
   async function visit(input: unknown, parentKey = ""): Promise<unknown> {
     if (typeof input === "string") {
       if (
-        /[\\u0900-\\u097F]/.test(input) ||
+        /[\u0900-\u097F]/.test(input) ||
         NEVER_TRANSLATE_KEYS.has(parentKey) ||
         /^(https?:\/\/|mailto:|tel:|\/)/i.test(input) ||
         /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(input)
