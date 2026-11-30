@@ -5,7 +5,7 @@ import { translateToHindi } from "@/lib/translation/sarvam";
 const NEVER_TRANSLATE_KEYS = new Set([
   "href", "url", "src", "slug", "id", "key", "sku", "email", "phone",
   "currency", "price", "amount", "date", "publishedAt", "videoId",
-  "format", "language", "languages", "availability", "type", "status", "stream", "slug", "tags",
+  "format", "language", "languages", "availability", "type", "status", "stream", "slug", "tags", "titleHi", "nameHi",
   "image", "artwork", "poster", "icon", "className", "target",
 ]);
 
