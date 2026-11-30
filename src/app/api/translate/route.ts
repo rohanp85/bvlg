@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { translateToHindi } from "@/lib/translation/sarvam";
 
-export const runtime = "nodejs";
 
 const MAX_ITEMS = 40;
 const MAX_LENGTH = 950;
