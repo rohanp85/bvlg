@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { PostToc } from "@/components/blog-post/PostToc";
 import { ReadingProgress } from "@/components/blog-post/ReadingProgress";
@@ -23,6 +24,7 @@ import { isRemote, languagesLabel } from "@/lib/format";
 import { getCatalogCourse } from "@/lib/lms";
 import styles from "@/components/blog-post/BlogPost.module.css";
 import { BLOG_AUTHOR } from "@/content/blog-author";
+import { translateContentToHindi } from "@/lib/translation/content";
 
 export const instant = false;
 
@@ -190,9 +192,14 @@ export default async function BlogPostPage({
   params,
 }: PageProps<"/blogs/[slug]">) {
   const { slug } = await params;
-  const post = await getBlogPost(slug);
+  const isHindi = (await headers()).get("x-bv-locale") === "hi";
+  const sourcePost = await getBlogPost(slug);
 
-  if (!post) notFound();
+  if (!sourcePost) notFound();
+
+  const post = isHindi
+    ? await translateContentToHindi(sourcePost)
+    : sourcePost;
 
   const { posts } = await getBlogPosts();
 
