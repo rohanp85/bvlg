@@ -8,27 +8,26 @@ const BENEFITS = [
 ];
 
 /** Figma 124:1287 — "Become a Brahm Varchas Member" dark band. */
-export function MemberBand() {
+export function MemberBand({ copy }: { copy?: { eyebrow: string; title: string; lead: string; benefits: Array<{ title: string; text: string }>; membership: string; knowledge: string } }) {
   return (
     <section className={styles.section} aria-labelledby="member-title">
       <div className={styles.inner}>
         <p className={styles.eyebrow}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/figma/dot-green.svg" alt="" width={8} height={8} />
-          JOIN THE JOURNEY
+          {copy?.eyebrow ?? "JOIN THE JOURNEY"}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/figma/dot-green.svg" alt="" width={8} height={8} />
         </p>
         <h2 id="member-title" className={styles.title}>
-          Become a Brahm Varchas Member
+          {copy?.title ?? "Become a Brahm Varchas Member"}
         </h2>
         <p className={styles.lead}>
-          Unlock unlimited access to courses, learning paths, and knowledge resources. Support authentic Indian Knowledge
-          Systems education.
+          {copy?.lead ?? "Unlock unlimited access to courses, learning paths, and knowledge resources. Support authentic Indian Knowledge Systems education."}
         </p>
         <ul className={styles.benefits}>
           {BENEFITS.map((b, i) => (
-            <li key={b.title} className={styles.benefitItem}>
+            <li key={copy?.benefits[i]?.title ?? b.title} className={styles.benefitItem}>
               {i > 0 && <span className={styles.divider} aria-hidden="true" />}
               <div className={styles.benefit} style={{ width: b.width }}>
                 <p className={styles.benefitTitle}>
@@ -36,17 +35,17 @@ export function MemberBand() {
                   <img src={b.icon} alt="" width={16} height={16} />
                   {b.title}
                 </p>
-                <p className={styles.benefitText}>{b.text}</p>
+                <p className={styles.benefitText}>{copy?.benefits[i]?.text ?? b.text}</p>
               </div>
             </li>
           ))}
         </ul>
         <div className={styles.actions}>
           <ButtonLink href="/membership" variant="primaryDark">
-            Explore Membership
+            {copy?.membership ?? "Explore Membership"}
           </ButtonLink>
           <ButtonLink href="/knowledge-streams" variant="secondaryDark">
-            Explore Knowledge
+            {copy?.knowledge ?? "Explore Knowledge"}
           </ButtonLink>
         </div>
       </div>
