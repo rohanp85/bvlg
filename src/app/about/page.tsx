@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Suspense } from "react";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { Beliefs } from "@/components/about/Beliefs";
@@ -38,7 +39,7 @@ const initials = (name: string) =>
     .toUpperCase();
 
 /** About Us (Figma 124:1671 "About Us – v6 (final)"). */
-export default async function AboutPage() {
+async function AboutContent() {
   const isHindi = (await headers()).get("x-bv-locale") === "hi";
   const content = isHindi ? await translateContentToHindi(ABOUT) : ABOUT;
   const { hero, who, why, how, serve, people, beliefs, curious, video } = content;
@@ -478,5 +479,14 @@ export default async function AboutPage() {
         </div>
       </section>
     </>
+  );
+}
+
+
+export default function AboutPage() {
+  return (
+    <Suspense fallback={null}>
+      <AboutContent />
+    </Suspense>
   );
 }
