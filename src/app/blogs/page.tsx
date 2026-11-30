@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 /** Blogs listing (Figma 124:5435). Posts come from the blog CMS (Sanity, phase 2). */
-export default async function BlogsPage() {
+async function BlogsContent() {
   const isHindi = (await headers()).get("x-bv-locale") === "hi";
   const { posts: all } = await getBlogPosts();
   // The listing needs card fields only; the body stays on the server.
@@ -25,6 +25,16 @@ export default async function BlogsPage() {
       }
     >
       <BlogBrowserWithParams posts={posts} />
+    </Suspense>
+  );
+}
+
+
+/** Keep request-time locale access inside Suspense with Cache Components. */
+export default function BlogsPage() {
+  return (
+    <Suspense fallback={<main aria-busy="true" aria-label="Loading blogs"><p>Loading blogs...</p></main>}>
+      <BlogsContent />
     </Suspense>
   );
 }
