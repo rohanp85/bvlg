@@ -1,0 +1,918 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowDown,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  BookOpen,
+  Building2,
+  Video,
+  Heart,
+  ExternalLink,
+} from "lucide-react";
+
+import styles from "./RajaswalaParicharya.module.css";
+import Image from "next/image";
+
+/* -------------------------------------------------------
+   LINKS
+   Replace TBC links with confirmed client URLs.
+------------------------------------------------------- */
+
+const LINKS = {
+  course: "/courses/rajaswala-paricharya",
+  comics: "https://learning.brahmvarchas.org/rp-comic-book/home", // Confirm final URL
+  workshop: "/contact", // Existing workshop request form
+  consultation: "/contact", // Confirm consultation form
+  mailingList: "/contact", // Confirm mailing-list form
+  carePath: "/learning-paths/womans-life-stages",
+  youtube:
+    "https://www.youtube.com/playlist?list=PLdEHcxSIF_h9yMDas7CX2ELgO5RCmoeEg",
+};
+
+/* -------------------------------------------------------
+   ROUTES
+------------------------------------------------------- */
+
+type RouteKey = "individual" | "institutions" | "parents";
+
+const ROUTES: {
+  id: RouteKey;
+  label: string;
+  description: string;
+  target: string;
+}[] = [
+  {
+    id: "individual",
+    label: "Individual learners",
+    description:
+      "Women seeking to understand not just period care but lifelong wellness, through the online course.",
+    target: "offering-course",
+  },
+  {
+    id: "institutions",
+    label: "Institutions and decision-makers",
+    description:
+      "Institutions, schools, colleges, universities, corporations and other organisations considering workshops or longer-term integration.",
+    target: "offering-workshops",
+  },
+  {
+    id: "parents",
+    label: "Parents and educators",
+    description:
+      "Parents and educators: a suitable resource to help girls aged 10 to 16 understand period care and emotional well-being, including the RP comics.",
+    target: "offering-comics",
+  },
+];
+
+/* -------------------------------------------------------
+   OFFERINGS
+------------------------------------------------------- */
+
+const OFFERINGS = [
+  {
+    id: "course",
+    number: "01",
+    title: "Online course",
+    badge: "START HERE",
+    audience: "For individual learners",
+    description:
+      "For women seeking to understand holistic wellness.",
+    details:
+      "A structured online learning experience introducing Rajaswala Paricharya and its application in everyday life.",
+    icon: BookOpen,
+    button: "Explore the online course",
+    href: LINKS.course,
+    featured: true,
+  },
+  {
+    id: "comics",
+    number: "02",
+    title: "RP Comics",
+    badge: "For girls aged 10 to 16",
+    audience: "Age-appropriate learning",
+    description:
+      "Age-appropriate learning, as individual copies or bulk orders.",
+    details:
+      "A resource designed to help girls understand menstrual health through age-appropriate educational storytelling.",
+    icon: BookOpen,
+    button: "See RP Comics",
+    href: LINKS.comics,
+    featured: false,
+  },
+  {
+    id: "workshops",
+    number: "03",
+    title: "Institutional workshops",
+    badge: "For institutions",
+    audience: "For schools, colleges and organisations",
+    description:
+      "For schools, colleges, universities, corporates and other organisations.",
+    details:
+      "Institutional workshops and learning engagements can be explored for schools, colleges, universities, corporates and organisations.",
+    icon: Building2,
+    button: "View workshop brochures",
+    href: LINKS.workshop,
+    featured: false,
+  },
+  {
+    id: "webinars",
+    number: "04",
+    title: "Webinars / live Q&A",
+    badge: "Open to all",
+    audience: "Live learning",
+    description:
+      "RP public webinars and live question-and-answer sessions.",
+    details:
+      "Join public webinars and live Q&A sessions to learn, listen and explore questions related to Rajaswala Paricharya.",
+    icon: Video,
+    button: "Watch on YouTube",
+    href: LINKS.youtube,
+    featured: false,
+    external: true,
+  },
+];
+
+/* -------------------------------------------------------
+   COMPONENT
+------------------------------------------------------- */
+
+export function RajaswalaParicharya() {
+  const [selectedRoute, setSelectedRoute] =
+    useState<RouteKey>("individual");
+
+  const [openOffering, setOpenOffering] = useState<string | null>(
+    null,
+  );
+
+  const [language, setLanguage] = useState<"en" | "hi">("en");
+
+  const route = ROUTES.find((item) => item.id === selectedRoute)!;
+
+  const handleRouteChange = (routeId: RouteKey) => {
+    setSelectedRoute(routeId);
+
+    const routeItem = ROUTES.find((item) => item.id === routeId);
+
+    if (!routeItem) return;
+
+    window.setTimeout(() => {
+      document
+        .getElementById(routeItem.target)
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+    }, 100);
+  };
+
+  const toggleOffering = (id: string) => {
+    setOpenOffering((current) => (current === id ? null : id));
+  };
+
+  return (
+    <main className={styles.rpPage}>
+      {/* =================================================
+          HERO
+      ================================================= */}
+
+      <section className={styles.hero}>
+        <div className={styles.container}>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroContent}>
+              <div className={styles.breadcrumb}>
+                <Link href="/">Home</Link>
+                <span>/</span>
+                <Link href="/learning-paths">Learning Paths</Link>
+                <span>/</span>
+                <span>Rajaswala Paricharya</span>
+              </div>
+
+              <div className={styles.eyebrow}>
+  <Image
+    src="/figma/stream-art-swasthya.png"
+    alt="Swasthya"
+    width={30}
+    height={30}
+    className={styles.eyebrowImage}
+  />
+
+  <span>
+    LEARNING PATH · RAJASWALA PARICHARYA (RP)
+  </span>
+</div>
+
+              <h1>
+                Holistic health for women
+                <br />
+                with Ayurveda
+              </h1>
+
+              <p className={styles.heroLead}>
+                Rajaswala Paricharya is a structured learning and
+                application program that brings the key to a woman&apos;s
+                lifelong holistic health, the Ayurvedic understanding
+                of period care, into contemporary life: through
+                individual learning, institutional workshops, expert
+                guidance and age-appropriate educational resources.
+              </p>
+
+              <div className={styles.heroHighlights}>
+                <a
+                  href="#offering-course"
+                  className={styles.heroHighlight}
+                >
+                  <strong>Individual course</strong>
+                  <small>for all women</small>
+                </a>
+
+                <a
+                  href="#offering-workshops"
+                  className={styles.heroHighlight}
+                >
+                  <strong>Institutional workshops</strong>
+                  <small>for organisations</small>
+                </a>
+
+                <a
+                  href="#offering-comics"
+                  className={styles.heroHighlight}
+                >
+                  <strong>RP Comics</strong>
+                  <small>for girls aged 10 to 16</small>
+                </a>
+              </div>
+
+              <div className={styles.heroActions}>
+                <Link
+                  href={LINKS.course}
+                  className={styles.primaryButton}
+                >
+                  Explore the online course
+                  <ArrowRight size={16} />
+                </Link>
+
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  onClick={() =>
+                    document
+                      .getElementById("route-selector")
+                      ?.scrollIntoView({
+                        behavior: "smooth",
+                      })
+                  }
+                >
+                  Choose your route
+                  <ArrowDown size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div className={styles.heroVisual}>
+              <div className={styles.heroImageFrame}>
+                <Image
+  src="/figma/rp-hero.png"
+  alt="Rajaswala Paricharya learning program"
+  width={700}
+  height={700}
+  priority
+  className={styles.heroImage}
+/>
+
+                <div className={styles.heroImageFallback}>
+                  <Heart size={42} strokeWidth={1.2} />
+                  <span>Rajaswala Paricharya</span>
+                </div>
+              </div>
+
+              <div className={styles.heroFloatingNote}>
+                <strong>Follow Rajaswala Paricharya</strong>
+                <span>
+                  Honour your cycle. Empower your journey.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          ROUTE SELECTOR
+      ================================================= */}
+
+      <section
+        className={styles.routeSection}
+        id="route-selector"
+      >
+        <div className={styles.container}>
+          <div className={styles.routeTop}>
+            <h2>Choose your route</h2>
+
+            <div
+              className={styles.routeChips}
+              role="group"
+              aria-label="Choose your learning route"
+            >
+              {ROUTES.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`${styles.routeChip} ${
+                    selectedRoute === item.id
+                      ? styles.routeChipActive
+                      : ""
+                  }`}
+                  onClick={() => handleRouteChange(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.routeMessage}>
+            <Check size={16} />
+            <span>{route.description}</span>
+          </div>
+
+          <p className={styles.routeNote}>
+            Institutions: schools, colleges, universities,
+            corporations and other organisations considering
+            workshops or longer-term integration. Parents and
+            educators: a suitable resource to help girls aged 10
+            to 16 understand period care and emotional well-being,
+            including the RP comics.
+          </p>
+        </div>
+      </section>
+
+      {/* =================================================
+          RP IN PRACTICE
+      ================================================= */}
+
+      <section className={styles.practiceSection}>
+        <div className={styles.container}>
+          <div className={styles.practiceHeader}>
+            <div>
+              <span className={`${styles.eyebrow} ${styles.practiceEyebrow}`}>
+  RP IN PRACTICE
+</span>
+
+              <h2>Rajaswala Paricharya in practice</h2>
+            </div>
+
+            <p>
+              Why the RP program matters for companies,
+              universities and schools.
+            </p>
+          </div>
+
+          <div className={styles.practiceGrid}>
+            <div className={styles.practiceStat}>
+              <strong>~20%</strong>
+              <h3>Corporate</h3>
+              <p>
+                of women in India experience severe menopausal
+                and transitional symptoms. Around 66.7% report
+                moderate symptoms and 13.3% report mild symptoms.
+              </p>
+            </div>
+
+            <div className={styles.practiceStat}>
+              <strong>Up to 54.6%</strong>
+              <h3>College / University</h3>
+              <p>
+                of university students miss at least one class
+                per menstrual cycle due to pain.
+              </p>
+            </div>
+
+            <div className={styles.practiceStat}>
+              <strong>70.2 to 80%</strong>
+              <h3>School</h3>
+              <p>
+                of school-going and adolescent girls in India
+                suffer from menstrual cramps (dysmenorrhea).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          UNDERSTANDING RP
+      ================================================= */}
+
+      <section className={styles.understandingSection}>
+        <div className={styles.container}>
+          <div className={styles.understandingHeader}>
+            <span className={styles.eyebrow}>
+              UNDERSTANDING RP
+            </span>
+
+            <div>
+              <h2>
+                Did you know that Ayurveda has a dedicated
+                shastric text for maintaining health for a woman?
+              </h2>
+
+              <p>
+                Rajaswala Paricharya is Ayurveda&apos;s guidance for
+                caring for a woman&apos;s health during her period.
+                Understanding and applying these principles can
+                help you make informed choices about period care,
+                support your lifelong well-being, and avoid
+                unnecessary treatments and expenses where
+                possible.
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.understandingFlow}>
+            {/* CARD 1 */}
+
+            <article className={styles.shastraCard}>
+              <div className={styles.cardEyebrow}>
+                1 · THE SHASTRA
+              </div>
+
+              <div className={styles.shastraBooks}>
+                <div className={styles.book}>
+                  <span>Charak</span>
+                  <span>Samhita</span>
+                  <small>चरक संहिता</small>
+                </div>
+
+                <div className={styles.book}>
+                  <span>Bhav</span>
+                  <span>Prakash</span>
+                  <small>भाव प्रकाश</small>
+                </div>
+
+                <div className={styles.book}>
+                  <span>Sushrut</span>
+                  <span>Samhita</span>
+                  <small>सुश्रुत संहिता</small>
+                </div>
+              </div>
+
+              <p className={styles.shastraFootnote}>
+                Three source texts, from RP course Unit 1, LM1
+              </p>
+            </article>
+
+            {/* CARD 2 */}
+
+            <article className={styles.crampsCard}>
+              <div className={styles.cardEyebrow}>
+                2 · PAINFUL PERIODS
+              </div>
+
+              
+
+              <div className={styles.crampsGif}>
+                <img
+                  src="/figma/rp-cramps-01.gif"
+                  alt="Understanding menstrual cramps"
+                />
+              </div>
+            </article>
+
+            {/* CARD 3 */}
+
+            <article className={styles.courseCard}>
+              <a href={LINKS.course}>
+                <div className={styles.courseCardImage}>
+                  <img
+                    src="/figma/rp-cou.png"
+                    alt="Rajaswala Paricharya online course"
+                  />
+                </div>
+
+                <div className={styles.courseCardContent}>
+                  <div className={styles.cardEyebrow}>
+                    3 · THE COURSE
+                  </div>
+
+                  <h3>Rajaswala Paricharya</h3>
+
+                  <p>online course</p>
+
+                
+                </div>
+              </a>
+            </article>
+
+            {/* CARD 4 */}
+
+            <article className={styles.healthyCard}>
+              <div className={styles.cardEyebrow}>
+                4 · A HEALTHY PERIOD
+              </div>
+
+              <h3>Three signs of a healthy period</h3>
+
+              <ul>
+                <li>
+                  <Check size={14} />
+                  <span>
+                    Healthy menstrual blood is like lac dye
+                    or rabbit blood
+                  </span>
+                </li>
+
+                <li>
+                  <Check size={14} />
+                  <span>
+                    No cramps or discomfort in the body during
+                    periods
+                  </span>
+                </li>
+
+                <li>
+                  <Check size={14} />
+                  <span>
+                    The body feels light and energetic when
+                    periods end
+                  </span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div className={styles.understandingCTA}>
+            <Link
+              href={LINKS.course}
+              className={styles.primaryButton}
+            >
+              Explore the online course
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          PROGRAM OFFERINGS
+      ================================================= */}
+
+      <section className={styles.programSection}>
+        <div className={styles.container}>
+          <div className={styles.programHeader}>
+            <span className={styles.eyebrow}>
+              THE RP PROGRAM
+            </span>
+
+            <h2>One program, multiple ways to engage</h2>
+
+            <p>
+              Four offerings to learn and apply Rajaswala
+              Paricharya: online course, RP Comics, institutional
+              workshops and webinars and live Q&A.
+            </p>
+          </div>
+
+          <div className={styles.offeringsGrid}>
+            {OFFERINGS.map((item) => {
+              const Icon = item.icon;
+              const isOpen = openOffering === item.id;
+
+              const offeringId = `offering-${item.id}`;
+
+              return (
+                <article
+                  key={item.id}
+                  id={offeringId}
+                  className={`${styles.offeringCard} ${
+                    item.featured
+                      ? styles.offeringFeatured
+                      : ""
+                  } ${
+                    isOpen ? styles.offeringOpen : ""
+                  }`}
+                >
+                  <div className={styles.offeringTop}>
+                    <div className={styles.offeringIcon}>
+                      <Icon size={18} />
+                    </div>
+
+                    <span className={styles.offeringNumber}>
+                      {item.number}
+                    </span>
+                  </div>
+
+                  <span className={styles.offeringBadge}>
+                    {item.badge}
+                  </span>
+
+                  <h3>{item.title}</h3>
+
+                  <span className={styles.offeringAudience}>
+                    {item.audience}
+                  </span>
+
+                  <p className={styles.offeringDescription}>
+                    {item.description}
+                  </p>
+
+                  <button
+                    type="button"
+                    className={styles.detailsToggle}
+                    onClick={() => toggleOffering(item.id)}
+                    aria-expanded={isOpen}
+                  >
+                    <span>View details</span>
+
+                    {isOpen ? (
+                      <ChevronUp size={15} />
+                    ) : (
+                      <ChevronDown size={15} />
+                    )}
+                  </button>
+
+                  {isOpen && (
+                    <div className={styles.offeringDetails}>
+                      <p>{item.details}</p>
+                    </div>
+                  )}
+
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.offeringButton}
+                    >
+                      {item.button}
+                      <ExternalLink size={13} />
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className={styles.offeringButton}
+                    >
+                      {item.button}
+                      <ArrowRight size={13} />
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          {/* ADDITIONAL OPTIONS */}
+
+          <div className={styles.additionalOptions}>
+            <div className={styles.additionalIntro}>
+              <span className={styles.eyebrow}>
+                ADDITIONAL OPTIONS
+              </span>
+
+              <h3>For deeper, longer-term engagement</h3>
+            </div>
+
+            <div className={styles.additionalCard}>
+              <h4>
+                Institutional curriculum / ERP integration
+              </h4>
+
+              <p>
+                Integration requirements to be provided
+              </p>
+
+              <Link href={LINKS.workshop}>
+                Enquire
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+
+            <div className={styles.additionalCard}>
+              <h4>Expert consultation</h4>
+
+              <p>
+                With Dr Pooja Makadia / Sanskruti Arya
+                Gurukulam.
+              </p>
+
+              <Link href={LINKS.consultation}>
+                Request a consultation
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          RP COMICS
+      ================================================= */}
+
+      <section className={styles.comicsSection}>
+        <div className={styles.container}>
+          <div className={styles.comicsGrid}>
+            <div className={styles.comicsPreview}>
+  <iframe
+    src="/scorm/rp-comics-preview/res/index.html"
+    title="Rajaswala Paricharya Comic Preview"
+    className={styles.flipbookFrame}
+    allowFullScreen
+    loading="lazy"
+  />
+
+  {/* <div className={styles.comicsFloatingNote}>
+    <strong>Preview the RP Comics flipbook</strong>
+    <span>
+      Explore the digital comic preview.
+    </span>
+  </div> */}
+</div>
+
+            <div className={styles.comicsContent}>
+              <span className={styles.eyebrow}>
+                RP COMICS · FOR GIRLS AGED 10 TO 16
+              </span>
+
+              <h2>Age-appropriate learning</h2>
+
+              <ul className={styles.comicsBenefits}>
+                <li>
+                  <Check size={16} />
+                  <span>
+                    One product for individual copies, for
+                    parents and families.
+                  </span>
+                </li>
+
+                <li>
+                  <Check size={16} />
+                  <span>
+                    Bulk orders for schools and institutions.
+                  </span>
+                </li>
+
+                <li>
+                  <Check size={16} />
+                  <span>
+                    Preview the comic, then pre-order through
+                    the digital flipbook.
+                  </span>
+                </li>
+              </ul>
+
+              <Link
+                href={LINKS.comics}
+                className={styles.primaryButton}
+              >
+                Visit the RP Comics page
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          FINAL CTA
+      ================================================= */}
+
+      <section className={styles.finalCTA}>
+        <div className={styles.container}>
+          <h2>Ready to take the next step?</h2>
+
+          <p>Choose your next step.</p>
+
+          <div className={styles.finalCTAButtons}>
+            <Link
+              href={LINKS.workshop}
+              className={styles.finalPrimary}
+            >
+              Request an institutional workshop
+            </Link>
+
+            <Link
+              href={LINKS.course}
+              className={styles.finalSecondary}
+            >
+              Explore the online course
+            </Link>
+
+            <Link
+              href={LINKS.mailingList}
+              className={styles.finalSecondary}
+            >
+              Join the RP mailing list
+            </Link>
+          </div>
+
+          <Link
+            href={LINKS.comics}
+            className={styles.parentsLink}
+          >
+            Parents and educators: explore RP Comics
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+      </section>
+
+      {/* =================================================
+          CARE FOR YOURSELF
+      ================================================= */}
+
+      <section className={styles.careSection}>
+        <div className={styles.container}>
+          <h2>Care for yourself</h2>
+
+          <div className={styles.carePathCard}>
+            <Link
+              href={LINKS.carePath}
+              className={styles.carePathImage}
+            >
+              <img
+                src="/figma/about-collage-2.png"
+                alt="Care for my health learning path"
+              />
+            </Link>
+
+            <div className={styles.carePathContent}>
+              <div className={styles.carePathMeta}>
+                <span className={styles.carePathIcons}>
+  <img
+    src="/figma/stream-art-swasthya.png"
+    alt="Health"
+  />
+  <img
+    src="/figma/stream-art-dharma.png"
+    alt="Ayurveda"
+  />
+</span>
+
+                <span>
+                  HEALTH | AYURVEDA + VIRTUE | CIVILISATION
+                  · 3 STEPS · ENGLISH & HINDI
+                </span>
+              </div>
+
+              <h3>Care for my health</h3>
+
+              <p>
+                Care for your body and your child through
+                each stage: menstruation, pregnancy and
+                early motherhood.
+              </p>
+
+              <div className={styles.careSteps}>
+                <div className={styles.careStep}>
+                  <span className={styles.stepNumber}>1</span>
+
+                  <span>Rajaswala Paricharya</span>
+
+                  <small>E-Learning · ₹251</small>
+                </div>
+
+                <div className={styles.careStep}>
+                  <span className={styles.stepNumber}>2</span>
+
+                  <span>
+                    Vedic Garbha Vigyan [Encyclopedia]
+                  </span>
+
+                  <small>E-book · ₹251</small>
+                </div>
+
+                <div className={styles.careStep}>
+                  <span className={styles.stepNumber}>3</span>
+
+                  <span>
+                    Holistic Parenting – 0 to 5 years
+                  </span>
+
+                  <small>E-Learning · ₹551</small>
+                </div>
+              </div>
+
+              <div className={styles.carePathFooter}>
+                <div>
+                  <strong>₹1,053</strong>
+                  <small>Total of all three steps</small>
+                </div>
+
+                <Link
+                  href={LINKS.carePath}
+                  className={styles.carePathButton}
+                >
+                  View path
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

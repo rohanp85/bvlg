@@ -1,0 +1,680 @@
+
+/**
+ * Builds the course page view model from LMS catalogue data plus optional CMS copy.
+ * Templates: E-book pages use the E-book template; everything else uses the
+ * E-learning template (live sessions are a variant of it).
+ *
+ * Instructor / Author profiles are loaded dynamically from Vacademy.
+ */
+
+import {
+  COURSE_DETAILS,
+  type CourseDetailContent,
+} from "@/content/course-details";
+
+import { CATEGORIES } from "@/content/categories";
+import { findSeriesForCourse } from "@/content/series";
+import { getStream } from "@/content/streams";
+import { coursePrice, isFree } from "@/lib/format";
+
+import {
+  htmlToItems,
+  htmlToParagraphs,
+  htmlToText,
+  textToParagraphs,
+} from "@/lib/lms/html";
+
+import type { LmsCourseDetail } from "@/lib/lms";
+import type {
+  CatalogCourse,
+  CatalogFormat,
+} from "@/lib/lms/types";
+
+export type CourseTemplate = "e-learning" | "e-book";
+
+export interface Fact {
+  label: string;
+  value: string;
+}
+
+export interface Lesson {
+  title: string;
+  type: string;
+  minutes?: number;
+  previewUrl?: string;
+}
+
+/**
+ * Dynamic instructor / author profile from Vacademy.
+ */
+export interface InstructorProfile {
+  name: string;
+  subtitle?: string;
+  bio?: string;
+  image?: string;
+}
+
+export interface CourseTab {
+  id: string;
+  label: string;
+  paragraphs?: string[];
+
+  /** Sanitised LMS HTML, used for rich-text course descriptions. */
+  html?: string;
+
+  /** Language panel: text with an inline Devanagari name. */
+  languageText?: {
+    before: string;
+    hindi?: string;
+    after?: string;
+  };
+
+  lessons?: Lesson[];
+  lessonsNote?: string;
+  checklist?: string[];
+  faq?: Array<{ q: string; a: string }>;
+
+  /** Dynamic profiles from Vacademy. */
+  instructors?: InstructorProfile[];
+}
+
+export interface CourseView {
+  course: CatalogCourse;
+  template: CourseTemplate;
+  streamLabel: string;
+  formatName: string;
+  subtitle: string;
+  heroImage: string;
+  heroIsCover: boolean;
+  previewVideoUrl?: string;
+
+  /** previewVideoUrl is a YouTube / Vimeo player URL (iframe). */
+  previewIsEmbed: boolean;
+
+  facts: Fact[];
+  price: string;
+  free: boolean;
+  priceNote?: string;
+  ctaLabel: string;
+  includesTitle: string;
+  includes: Fact[];
+
+  series: null | {
+    name: string;
+    steps: Array<{
+      number: number;
+      label: string;
+      href: string | null;
+      current: boolean;
+    }>;
+  };
+
+  next: null | {
+    title: string;
+    meta: string;
+    href: string;
+  };
+
+  tabs: CourseTab[];
+  aboutTitle: string;
+  related: CatalogCourse[];
+}
+
+const FORMAT_NAMES: Record<CatalogFormat, string> = {
+  "e-learning": "Interactive E-learning",
+  "e-books": "E-book",
+  "live-sessions": "Live session",
+  video: "Video",
+  "short-film-animation": "Short film / Animation",
+  "articles-essays": "Article / essay",
+  merchandise: "Merchandise",
+  "audio-book": "Audio Book",
+};
+
+/** Short format word used in the Next in the series section. */
+const FORMAT_SHORT: Record<CatalogFormat, string> = {
+  ...FORMAT_NAMES,
+  "e-learning": "E-Learning",
+};
+
+function languageOf(course: CatalogCourse): string {
+  // Each language edition is its own course unit.
+  return course.languages[0] === "hi" ? "Hindi" : "English";
+}
+
+/** Ignore DEFAULT placeholders when displaying subject/module labels. */
+const realName = (n: string | null) =>
+  n && n.trim().toUpperCase() !== "DEFAULT" ? n : null;
+
+/**
+ * Converts duration in minutes into a readable format.
+ *
+ * Examples:
+ * 45  -> 45m
+ * 60  -> 1h
+ * 90  -> 1h 30m
+ * 120 -> 2h
+ */
+function formatDuration(minutes?: number | null): string | undefined {
+  if (
+    typeof minutes !== "number" ||
+    !Number.isFinite(minutes) ||
+    minutes <= 0
+  ) {
+    return undefined;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+
+  if (hours && remainingMinutes) {
+    return `${hours}h ${remainingMinutes}m`;
+  }
+
+  if (hours) {
+    return `${hours}h`;
+  }
+
+  return `${remainingMinutes}m`;
+}
+
+/**
+ * Creates instructor / author profiles from Vacademy.
+ *
+ * Priority:
+ * 1. Vacademy authors (complete profile information).
+ * 2. Vacademy instructors (name and profile image fallback).
+ *
+ * CMS instructor information is intentionally not used here.
+ */
+function getVacademyInstructorProfiles(
+  lms: LmsCourseDetail | null,
+): InstructorProfile[] {
+  if (!lms) {
+    return [];
+  }
+
+  const authors = lms.detail.authors ?? [];
+  const instructors = lms.detail.instructors ?? [];
+
+  const profiles: InstructorProfile[] = authors.length
+    ? authors.map((author) => ({
+        name: author.name,
+        subtitle: author.subtitle ?? undefined,
+        bio: htmlToText(author.bio_html ?? "") || undefined,
+        image: author.image_url ?? undefined,
+      }))
+    : instructors.map((instructor) => ({
+        name: instructor.name,
+        image: instructor.image_url ?? undefined,
+      }));
+
+  return profiles.filter(
+    (profile) => Boolean(profile.name?.trim()),
+  );
+}
+
+/**
+ * Course copy from the LMS record.
+ * Title, description, lessons, duration, price and language come from the LMS.
+ * Instructor and author names prioritize Vacademy over CMS.
+ */
+function fromLms(
+  lms: LmsCourseDetail,
+  cms: CourseDetailContent | undefined,
+  language: string,
+): CourseDetailContent {
+  const d = lms.detail;
+
+  const description = [
+    ...(d.description_text
+      ? textToParagraphs(d.description_text)
+      : htmlToParagraphs(d.description_html)),
+    ...(d.about_text
+      ? textToParagraphs(d.about_text)
+      : htmlToParagraphs(d.about_html)),
+    ...htmlToParagraphs(d.why_learn_html),
+  ];
+
+  // Select the matching language level, with first-level fallback.
+  const level =
+    lms.outline?.levels.find((l) =>
+      (l.level ?? "").toLowerCase().includes(language.toLowerCase()),
+    ) ?? lms.outline?.levels[0];
+
+  /** Convert Vacademy slide types into readable display labels. */
+  const SLIDE_TYPE: Record<string, string> = {
+    video: "Video",
+    html_video: "Video",
+    scorm: "Interactive (SCORM)",
+    document: "PDF",
+    audio: "Audio",
+    quiz: "Quiz",
+    question: "Question",
+    assignment: "Assignment",
+    assessment: "Test",
+    video_question: "Video",
+  };
+
+  /**
+   * Extract chapters and slides from Vacademy.
+   * Normal chapters display their chapter name.
+   * DEFAULT chapters display their slide names instead.
+   */
+  const lessons: Lesson[] =
+    level?.subjects.flatMap((sub) =>
+      sub.modules.flatMap((module) =>
+        module.chapters.flatMap((chapter) => {
+          const isDefault =
+            chapter.name?.trim().toUpperCase() === "DEFAULT";
+
+          if (isDefault) {
+            return (chapter.slides ?? [])
+              .filter((slide) => slide.name?.trim())
+              .map((slide) => ({
+                title: slide.name,
+                type:
+                  (slide.type &&
+                    SLIDE_TYPE[slide.type.toLowerCase()]) ||
+                  "",
+              }));
+          }
+
+          if (!chapter.name?.trim()) {
+            return [];
+          }
+
+          return [
+            {
+              title: chapter.name,
+              type:
+                realName(module.name) ??
+                realName(sub.name) ??
+                "",
+            },
+          ];
+        }),
+      ),
+    ) ?? [];
+
+  const author = d.authors?.[0];
+  const instructor = d.instructors?.[0];
+
+  // Vacademy is the primary source for author / instructor names.
+  const person = author?.name ?? instructor?.name;
+
+  const preview = d.preview_video;
+
+  const faq = d.faqs
+    .map((f) => ({
+      q: f.question,
+      a: htmlToText(f.answer_html),
+    }))
+    .filter((f) => f.q && f.a);
+
+  const whoShould = htmlToItems(d.who_should_learn_html);
+
+  return {
+    ...cms,
+
+    subtitle: cms?.subtitle ?? (d.subtitle || undefined),
+
+    previewVideoUrl:
+      preview?.embed_url ??
+      (preview?.kind === "url" ? preview.url : undefined) ??
+      cms?.previewVideoUrl,
+
+    mode:
+      d.mode === "live"
+        ? "Live"
+        : d.mode === "self_paced"
+          ? "Self-paced"
+          : cms?.mode,
+
+    // Dynamic duration from Vacademy API.
+    // Falls back to CMS duration if LMS duration is unavailable.
+    duration:
+      formatDuration(d.duration_minutes) ?? cms?.duration,
+
+    description: description.length
+      ? description
+      : (cms?.description ?? []),
+
+    // Use actual LMS lessons; don't show stale CMS lessons when the
+    // Vacademy outline has no published content.
+    lessons,
+
+    tableOfContents: lessons,
+
+    faq: faq.length ? faq : cms?.faq,
+
+    whoShould: cms?.whoShould?.length
+      ? cms.whoShould
+      : whoShould,
+
+    // Vacademy name takes priority over CMS instructor details.
+    instructor: person ?? cms?.instructor,
+
+    author: person ?? cms?.author,
+
+    // Biography is sourced from Vacademy.
+    instructorBio:
+      htmlToText(author?.bio_html ?? "") || undefined,
+  };
+}
+
+export function buildCourseView(
+  course: CatalogCourse,
+  catalogue: CatalogCourse[],
+  lms: LmsCourseDetail | null = null,
+): CourseView {
+  const cmsCopy: CourseDetailContent | undefined =
+    COURSE_DETAILS[course.slug];
+
+  const cms: CourseDetailContent | undefined = lms
+    ? fromLms(lms, cmsCopy, languageOf(course))
+    : cmsCopy;
+
+  const template: CourseTemplate =
+    course.format === "e-books" ? "e-book" : "e-learning";
+
+  const stream = getStream(course.stream);
+  const formatName = FORMAT_NAMES[course.format];
+  const free = isFree(course);
+  const language = languageOf(course);
+
+  const categoryName = course.categories
+    .map((s) => CATEGORIES.find((c) => c.slug === s)?.nameEn)
+    .find(Boolean);
+
+  const bySlug = new Map(catalogue.map((c) => [c.slug, c]));
+
+  /*
+   * Keep the original LMS HTML for the Description tab.
+   * htmlToParagraphs() is still used for plain-text fallbacks and other
+   * components that intentionally render plain text.
+   *
+   * The LMS HTML must be sanitised before being passed to the browser.
+   */
+  const descriptionHtml = lms
+    ? [
+        lms.detail.description_html,
+        lms.detail.about_html,
+        lms.detail.why_learn_html,
+      ]
+        .filter(
+          (html): html is string =>
+            typeof html === "string" && html.trim().length > 0,
+        )
+        .join("\n")
+    : undefined;
+
+  const facts: Fact[] = (
+    template === "e-book"
+      ? [
+          { label: "Author", value: cms?.author ?? "" },
+          { label: "Language", value: language },
+          { label: "Format", value: formatName },
+          { label: "Category", value: categoryName ?? "" },
+        ]
+      : [
+          { label: "Mode", value: cms?.mode ?? "" },
+          { label: "Language", value: language },
+          { label: "Format", value: formatName },
+          { label: "Duration", value: cms?.duration ?? "" },
+        ]
+  ).filter((f) => f.value);
+
+  const includes: Fact[] = (
+    template === "e-book"
+      ? [
+          { label: "Format", value: formatName },
+          { label: "Language", value: language },
+          { label: "Author", value: cms?.author ?? "" },
+          { label: "Category", value: categoryName ?? "" },
+        ]
+      : [
+          { label: "Format", value: formatName },
+          { label: "Duration", value: cms?.duration ?? "" },
+          { label: "Language", value: language },
+          { label: "Instructor", value: cms?.instructor ?? "" },
+        ]
+  ).filter((f) => f.value);
+
+  // Series navigation and Next in the series.
+  const found = findSeriesForCourse(course.slug);
+
+  let series: CourseView["series"] = null;
+  let next: CourseView["next"] = null;
+
+  const lmsSeries = lms?.detail.series;
+
+  if (lmsSeries && lmsSeries.steps.length > 1) {
+    const byId = new Map(
+      catalogue
+        .filter((c) => c.id)
+        .map((c) => [c.id, c]),
+    );
+
+    const steps = lmsSeries.steps.map((st) =>
+      byId.get(st.course_id),
+    );
+
+    const index = lmsSeries.steps.findIndex((st) => st.current);
+
+    series = {
+      name: lmsSeries.name,
+      steps: lmsSeries.steps.map((st, i) => ({
+        number: i + 1,
+        label: st.title,
+        href: steps[i] ? `/courses/${steps[i]!.slug}` : null,
+        current: st.current,
+      })),
+    };
+
+    const nextCourse = index >= 0 ? steps[index + 1] : undefined;
+
+    if (nextCourse) {
+      next = {
+        title: nextCourse.title,
+        meta: `${FORMAT_SHORT[nextCourse.format]}  ·  ${coursePrice(nextCourse)}  ·  View`,
+        href: `/courses/${nextCourse.slug}`,
+      };
+    }
+  } else if (found) {
+    series = {
+      name: found.series.name,
+      steps: found.series.steps.map((s, i) => ({
+        number: i + 1,
+        label: s.label,
+        href: bySlug.has(s.slug)
+          ? `/courses/${s.slug}`
+          : null,
+        current: i === found.index,
+      })),
+    };
+
+    const nextStep = found.series.steps[found.index + 1];
+    const nextCourse = nextStep
+      ? bySlug.get(nextStep.slug)
+      : undefined;
+
+    if (nextCourse) {
+      next = {
+        title: nextCourse.title,
+        meta: `${FORMAT_SHORT[nextCourse.format]}  ·  ${coursePrice(nextCourse)}  ·  View`,
+        href: `/courses/${nextCourse.slug}`,
+      };
+    }
+  }
+
+  // Language tab content.
+  const kind = template === "e-book" ? "E-book" : "course";
+
+  const otherLang = language === "English" ? "Hindi" : "English";
+
+  const languageText: CourseTab["languageText"] =
+    course.hindiNote && language === "English"
+      ? {
+          before: `This ${kind} is in English. The Hindi ${kind}, `,
+          hindi: course.hindiNote,
+          after: ", is a separate course unit.",
+        }
+      : course.languages.length > 1
+        ? {
+            before: `This ${kind} is in ${language}. The ${otherLang} edition is a separate course unit.`,
+          }
+        : {
+            before: `This ${kind} is in ${language}.`,
+          };
+
+  const lessons =
+    template === "e-book"
+      ? cms?.tableOfContents
+      : cms?.lessons;
+
+  // Vacademy instructor / author profiles.
+  const instructorProfiles = getVacademyInstructorProfiles(lms);
+
+  // Always show the content tab for every course.
+  // If the LMS outline is empty or contains only DEFAULT placeholders,
+  // show a clear empty state instead of hiding the tab.
+  const tabs: CourseTab[] = [
+    {
+      id: "description",
+      label: "Description",
+
+      // Render the LMS HTML when available to preserve headings,
+      // paragraphs, bold text and lists.
+      html: descriptionHtml,
+
+      // Fallback for CMS-only content or when HTML is unavailable.
+      paragraphs: cms?.description ?? [course.summary],
+    },
+
+    {
+      id: "content",
+      label: "Table of Contents",
+      lessons: lessons ?? [],
+      lessonsNote: lessons?.length
+        ? template === "e-book"
+          ? undefined
+          : "Lessons are listed from the course platform."
+        : "Course content will be available soon.",
+    },
+
+    ...(template === "e-learning" && cms?.whoShould?.length
+      ? [
+          {
+            id: "who",
+            label: "Who should do this course",
+            checklist: cms.whoShould,
+          },
+        ]
+      : []),
+
+    {
+      id: "language",
+      label: "Language",
+      languageText,
+    },
+
+    ...(cms?.faq?.length
+      ? [
+          {
+            id: "faq",
+            label: "FAQ",
+            faq: cms.faq,
+          },
+        ]
+      : []),
+
+    // Instructor / Author tab is created only when Vacademy
+    // provides at least one valid author or instructor profile.
+    ...(instructorProfiles.length > 0
+      ? [
+          {
+            id: "instructor",
+            label:
+              template === "e-book"
+                ? "Author | Facilitator"
+                : "Author | Facilitator",
+            instructors: instructorProfiles,
+          },
+        ]
+      : []),
+  ];
+
+  const relatedSlugs =
+    cms?.related ??
+    catalogue
+      .filter(
+        (c) =>
+          c.slug !== course.slug &&
+          c.stream === course.stream,
+      )
+      .sort(
+        (a, b) => a.popularityRank - b.popularityRank,
+      )
+      .map((c) => c.slug);
+
+  const related = relatedSlugs
+    .map((s) => bySlug.get(s))
+    .filter(
+      (c): c is CatalogCourse =>
+        Boolean(c) && c!.slug !== course.slug,
+    )
+    .slice(0, 4);
+
+  return {
+    course,
+    template,
+    streamLabel: stream.shortEn,
+    formatName,
+    subtitle: cms?.subtitle ?? course.summary,
+    heroImage: cms?.heroImage ?? course.image,
+    heroIsCover: cms?.heroIsCover ?? false,
+    previewVideoUrl: cms?.previewVideoUrl,
+
+    previewIsEmbed: Boolean(
+      lms?.detail.preview_video?.embed_url &&
+        cms?.previewVideoUrl ===
+          lms.detail.preview_video.embed_url,
+    ),
+
+    facts,
+    price: coursePrice(course),
+    free,
+
+    priceNote:
+      cms?.priceNote ??
+      (free ? "Start now, no payment needed" : undefined),
+
+    ctaLabel:
+      course.availability &&
+      course.availability !== "available"
+        ? "Coming soon"
+        : free
+          ? "Get course for free"
+          : template === "e-book"
+            ? "Order now"
+            : "Enrol now",
+
+    includesTitle:
+      template === "e-book"
+        ? "THIS E-BOOK INCLUDES"
+        : "THIS COURSE INCLUDES",
+
+    includes,
+    series,
+    next,
+    tabs,
+
+    aboutTitle:
+      template === "e-book"
+        ? "About this E-book"
+        : "About this course",
+
+    related,
+  };
+}

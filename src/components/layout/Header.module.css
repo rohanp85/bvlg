@@ -1,0 +1,839 @@
+
+/* =========================================
+   HEADER
+   Figma 124:450 — 64px header
+========================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  width: 100%;
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-line);
+  transition: box-shadow var(--dur-med) var(--ease);
+}
+
+.scrolled {
+  box-shadow: var(--sh-header-scrolled);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  flex: none;
+  display: block;
+  width: 48.03px;
+  height: 48px;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.megaWrap {
+  display: flex;
+  align-items: center;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18.57px;
+  font-weight: 500;
+  color: var(--c-ink);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.navLink:hover {
+  color: var(--c-ochre);
+}
+
+.navLinkActive {
+  color: var(--c-ochre);
+  font-weight: 700;
+}
+
+.chevron {
+  flex: none;
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  width: 115px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-ochre);
+}
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desktopOnly {
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================
+   MOBILE HAMBURGER
+========================================= */
+
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--r-8);
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-ink);
+}
+
+/* =========================================
+   PAGE OVERLAY
+========================================= */
+
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header) - 1);
+  background: rgba(26, 18, 8, 0.32);
+}
+
+/* =========================================
+   MOBILE DRAWER
+========================================= */
+
+.drawer {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-drawer);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--c-white);
+  padding: 8px var(--gutter) 32px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.drawer[hidden] {
+  display: none !important;
+}
+
+.drawerList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* =========================================
+   NORMAL MOBILE NAV ITEMS
+========================================= */
+
+.drawerItem {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 16px 0;
+
+  border: 0;
+  border-bottom: 1px solid var(--c-line);
+
+  background: transparent;
+
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--c-ink);
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.drawerChevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.drawerChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   NORMAL MOBILE SUBMENU
+========================================= */
+
+.drawerSub {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.drawerSubItem {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: var(--r-10);
+
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--c-olive-text);
+}
+
+.drawerHi {
+  font-family: var(--font-deva);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.drawerCta {
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* =========================================
+   MOBILE KNOWLEDGE STREAMS
+   Compact horizontal accordion
+========================================= */
+
+.mobileStreamGroup {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stream row */
+
+.mobileStreamActive {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+
+  width: 100%;
+  min-height: 68px;
+
+  padding: 10px 14px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: var(--c-ink);
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.mobileStreamActive:hover,
+.mobileStreamActive[aria-expanded="true"] {
+  background: #f6f6f5;
+}
+
+/* Stream icon wrapper from StreamIcon */
+
+.mobileStreamActive > div {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileStreamActive > div img,
+.mobileStreamActive > img,
+.mobileStreamActive > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Stream Hindi and English names */
+
+.mobileStreamName {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+
+  min-width: 0;
+
+  text-align: left;
+}
+
+.mobileStreamName strong {
+  display: block;
+  font-family: var(--font-deva);
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #171717;
+}
+
+.mobileStreamName span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #686b58;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   MOBILE STREAM CATEGORIES
+========================================= */
+
+.mobileCategoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 6px 0 12px 14px;
+
+  list-style: none;
+}
+
+.mobileCategoryList li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Category link */
+
+.mobileCategoryLink {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding: 7px 10px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #39372d;
+  text-align: left;
+  text-decoration: none;
+
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.mobileCategoryLink:hover {
+  background: #f7f6f3;
+}
+
+/* Category icon */
+
+.mobileCategoryIcon {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+}
+
+.mobileCategoryIcon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Category Hindi and English names */
+
+.mobileCategoryNames {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+
+  min-width: 0;
+
+  text-align: left;
+}
+
+.mobileCategoryNames strong,
+.mobileCategoryNames span:first-child {
+  display: block;
+  font-family: var(--font-deva);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #252525;
+}
+
+.mobileCategoryNames span:last-child {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #777765;
+}
+
+/* =========================================
+   EXPLORE STREAM BUTTON
+========================================= */
+
+.mobileExploreLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 44px;
+
+  margin-top: 8px;
+  padding: 10px 16px;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: #d98212;
+
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.mobileExploreLink:hover {
+  background: #bd6e0d;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+========================================= */
+
+@media (max-width: 1100px) {
+  .nav {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .nav,
+  .desktopOnly {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .bar {
+    height: 60px;
+  }
+
+  .mobileStreamActive {
+    min-height: 68px;
+    padding: 9px 12px;
+    gap: 12px;
+  }
+
+  .mobileStreamActive > div {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobileStreamName strong {
+    font-size: 14px;
+  }
+
+  .mobileStreamName span {
+    font-size: 12px;
+  }
+
+  .mobileCategoryList {
+    padding-left: 10px;
+  }
+
+  .mobileCategoryLink {
+    min-height: 50px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .navLink,
+  .drawerChevron,
+  .mobileStreamActive,
+  .mobileCategoryLink,
+  .mobileExploreLink {
+    transition: none;
+  }
+}
+
+
+
+/* =========================================
+   MOBILE KNOWLEDGE STREAMS
+========================================= */
+
+.drawerSub {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--c-line);
+  list-style: none;
+}
+
+.mobileStreamGroup {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stream row - IMPORTANT: override drawerSubItem */
+
+.drawerSub .drawerSubItem,
+.drawerSub .mobileStreamActive {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+
+  width: 100%;
+  min-height: 68px;
+
+  gap: 14px;
+  padding: 10px 14px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: transparent;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Expanded stream background */
+
+.drawerSub .streamExpanded {
+  background: #f6f6f5;
+}
+
+/* StreamIcon wrapper */
+
+.drawerSub .drawerSubItem > :first-child {
+  display: flex;
+  flex: 0 0 44px;
+
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* Stream icon image */
+
+.drawerSub .drawerSubItem > :first-child img,
+.drawerSub .drawerSubItem > :first-child svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hindi + English title wrapper */
+
+.drawerSub .mobileStreamName {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+
+  align-items: flex-start !important;
+  justify-content: center !important;
+
+  width: auto;
+  min-width: 0;
+  height: auto;
+
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+
+  text-align: left;
+}
+
+/* Hindi title */
+
+.drawerSub .mobileStreamName span:first-child {
+  display: block;
+  width: 100%;
+
+  font-family: var(--font-deva);
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+
+  color: #171717;
+}
+
+/* English title */
+
+.drawerSub .mobileStreamName span:last-child {
+  display: block;
+  width: 100%;
+
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+
+  color: #686b58;
+  text-transform: uppercase;
+}
+
+/* Chevron */
+
+.drawerSub .drawerSubItem > svg {
+  display: block;
+  flex: 0 0 20px;
+
+  width: 12px;
+  height: 8px;
+
+  margin-left: auto;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+/* Expanded chevron */
+
+.drawerSub .drawerSubItem > svg.drawerChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   MOBILE CATEGORIES
+========================================= */
+
+.mobileCategoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  width: 100%;
+  margin: 0;
+  padding: 6px 0 12px 14px;
+
+  list-style: none;
+}
+
+.mobileCategoryList li {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.mobileCategoryLink {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  min-height: 54px;
+
+  gap: 12px;
+  padding: 7px 10px;
+
+  border-radius: 8px;
+
+  color: #39372d;
+  text-decoration: none;
+  text-align: left;
+}
+
+.mobileCategoryLink:hover {
+  background: #f7f6f3;
+}
+
+.mobileCategoryIcon {
+  display: flex;
+  flex: 0 0 36px;
+
+  width: 36px;
+  height: 36px;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileCategoryIcon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mobileCategoryNames {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  gap: 2px;
+
+  text-align: left;
+}
+
+.mobileCategoryNames span:first-child {
+  font-family: var(--font-deva);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #252525;
+}
+
+.mobileCategoryNames span:last-child {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #777765;
+}
+
+/* Explore button */
+
+.mobileExploreLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 44px;
+
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 16px;
+
+  border-radius: 5px;
+  background: #d98212;
+
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .drawerSub .drawerSubItem {
+    min-height: 68px;
+    gap: 12px;
+    padding: 9px 12px;
+  }
+
+  .drawerSub .mobileStreamName span:first-child {
+    font-size: 14px;
+  }
+
+  .drawerSub .mobileStreamName span:last-child {
+    font-size: 12px;
+  }
+}

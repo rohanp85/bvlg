@@ -1,0 +1,153 @@
+/* Figma 124:649: 444.25px tall, radius 20, 1px #e8dfc4 border + 1px inner padding, image 160px */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 444.25px;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-20);
+  background: var(--c-white);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--c-ochre);
+  box-shadow: 0 8px 24px rgba(26, 20, 5, 0.08);
+}
+
+.media {
+  position: relative;
+  height: 160px;
+  flex: none;
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.streamRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.streamEn {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--c-ochre-deep);
+}
+
+.streamHi {
+  font-size: 12px;
+  line-height: 16.004px;
+  color: var(--c-olive-text);
+}
+
+.title {
+  min-height: 41.26px;
+  font-size: 15px;
+  line-height: 20.63px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.bar {
+  display: block;
+  width: 50px;
+  height: 2px;
+  margin-top: 1.72px;
+}
+
+
+.summary {
+  margin-top: 4.27px;
+  font-size: 12px;
+  line-height: 19.505px;
+  color: var(--c-olive-text);
+
+  /* Limit description to 3 lines */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+
+  /* Keep description height consistent across cards */
+  min-height: calc(19.505px * 3);
+  max-height: calc(19.505px * 3);
+}
+
+
+.spacer {
+  flex: 1 0 0;
+  min-height: 16px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  font-size: 12px;
+  line-height: 16.004px;
+  color: var(--c-olive-text);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 15px;
+  line-height: 22.5px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.cta {
+  padding: 7px 13px;
+  border: 1px solid var(--c-ochre);
+  border-radius: var(--r-8);
+  font-size: 12px;
+  line-height: 16.004px;
+  font-weight: 500;
+  color: var(--c-ochre-deep);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.card:hover .cta {
+  background: var(--c-cream);
+}
+
+@media (max-width: 767px) {
+  .card {
+    min-height: 0;
+  }
+
+  .title {
+    min-height: 0;
+  }
+}

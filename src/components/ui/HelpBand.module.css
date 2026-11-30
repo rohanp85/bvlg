@@ -1,0 +1,54 @@
+.band {
+  background: var(--c-night);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-block: 64px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+.text {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--c-on-dark-muted);
+}
+
+.textLarge {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-on-dark-soft);
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}

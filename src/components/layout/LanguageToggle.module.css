@@ -1,0 +1,38 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-8);
+  overflow: hidden;
+}
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 16.004px;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.hi {
+  font-family: var(--font-deva);
+}
+
+.highlight {
+  background: var(--c-parchment);
+  color: var(--c-rust);
+}
+
+/* Footer variant (124:1416): no inner padding, both segments #463d2d */
+.footer {
+  padding: 0;
+}
+
+.footer .seg {
+  color: var(--c-earth);
+}

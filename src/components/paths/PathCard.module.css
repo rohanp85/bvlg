@@ -1,0 +1,216 @@
+/* Figma Path Card 263:298 — white, 1px line, radius 20, shadow 0 4 16 rgba(26,20,5,.06). */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(26, 20, 5, 0.06);
+}
+
+.media {
+  position: relative;
+  flex: none;
+  height: 190px;
+  background: var(--c-parchment);
+}
+
+.img {
+  object-fit: cover;
+  object-position: 25% 30%;
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: var(--c-olive);
+  color: var(--c-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 28px 24px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaText {
+  flex: 1;
+  min-width: 0;
+  padding-left: 6px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  color: var(--c-ochre-deep);
+}
+
+.title {
+  font-size: 22px;
+  line-height: 29px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.titleLink:hover {
+  color: var(--c-rust);
+}
+
+.text {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--c-earth);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.step + .step {
+  border-top: 1px solid #efe6cc;
+}
+
+.num {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--c-tan);
+  border-radius: 12px;
+  background: var(--c-cream);
+  color: var(--c-rust);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+}
+
+.stepTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.stepTitle:lang(hi) {
+  font-weight: 700;
+}
+
+.stepMuted {
+  color: #7a6a4a;
+}
+
+.stepLink:hover {
+  color: var(--c-rust);
+  text-decoration: underline;
+}
+
+.stepMeta {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.stepFree {
+  color: #3f4a26;
+}
+
+.stepFreeFirst {
+  font-weight: 700;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #efe6cc;
+}
+
+.total {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.note {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+}
+
+@media (max-width: 767px) {
+  .body {
+    padding: 20px 20px 22px;
+  }
+
+  .step {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .stepMeta {
+    flex-basis: 100%;
+    padding-left: 36px;
+  }
+}
+
+
+.stepTextLink {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.stepTextLink:hover {
+  background: transparent;
+  color: #8e2f00;
+  text-decoration: underline;
+}

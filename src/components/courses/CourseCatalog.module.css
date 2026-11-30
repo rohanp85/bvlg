@@ -1,0 +1,616 @@
+/* ---------------- Hero + Search (Figma 1:69) ---------------- */
+.hero {
+  background: var(--c-cream);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.heroRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.h1 {
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--c-earth);
+}
+
+.heroStats {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+}
+
+.heroStats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.heroStats dd {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.heroStats dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 20px;
+  border: 1px solid #e0d2ae;
+  border-radius: 14px;
+  background: var(--c-white);
+  box-shadow: 0 4px 14px 0 rgba(26, 20, 5, 0.06);
+}
+
+.search:focus-within {
+  border-color: var(--c-ochre);
+}
+
+.searchInput {
+  flex: 1 0 0;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--c-ink);
+}
+
+.searchInput::placeholder {
+  color: var(--c-olive-text);
+  opacity: 1;
+}
+
+.popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.popularLabel {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--c-olive-text);
+}
+
+.popularChip {
+  padding: 6px 12px;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  background: var(--c-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--c-earth);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.popularChip:hover {
+  border-color: var(--c-ochre);
+}
+
+/* ---------------- Stream tabs (Figma 1:101) ---------------- */
+.tabs {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-line);
+  box-shadow: 0 4px 10px 0 rgba(26, 20, 5, 0.04);
+}
+
+.tabsInner {
+  display: flex;
+  gap: 4px;
+  padding-top: 16px;
+}
+
+.tab {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 14px;
+  border-bottom: 3px solid transparent;
+  text-align: center;
+}
+
+.tabActive {
+  border-bottom-color: var(--c-ochre);
+}
+
+.allIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: var(--c-rust);
+}
+
+.tabHi {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.tabEn {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--c-olive-text);
+  white-space: pre;
+}
+
+.tabActive .tabHi {
+  color: var(--c-rust);
+}
+
+.tabActive .tabEn {
+  font-weight: 700;
+  color: var(--c-ochre-deep);
+}
+
+.tab:hover .tabHi {
+  color: var(--c-rust);
+}
+
+/* ---------------- Main (Figma 1:135) ---------------- */
+.main {
+  background: #fffdf8;
+}
+
+.mainInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: 96px;
+}
+
+.left {
+  flex: none;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sheetActions {
+  display: none;
+}
+
+.results {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+}
+
+.toolbarLeft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.showing {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 12px;
+  border-radius: 16px;
+  background: var(--c-parchment);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--c-rust);
+  white-space: nowrap;
+}
+
+.chipRemovable:hover {
+  background: #efdfb5;
+}
+
+.chipX {
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filtersBtn {
+  display: none;
+  padding: 9px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  background: var(--c-white);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  background: var(--c-white);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--c-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sort:focus-within {
+  outline: 3px solid var(--c-ochre);
+  outline-offset: 2px;
+}
+
+.caret {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--c-olive-text);
+}
+
+.sortSelect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quickLabel {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--c-olive-text);
+}
+
+.quickChip {
+  padding: 7px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--c-earth);
+  white-space: pre;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.quickChip:hover {
+  border-color: var(--c-ochre);
+}
+
+.quickOn,
+.quickOn:hover {
+  padding: 8px 15px;
+  border: 0;
+  background: var(--c-rust);
+  color: var(--c-white);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blockHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.blockTitle {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.blockText {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-earth);
+}
+
+.mutedText {
+  color: #7a6a4a;
+}
+
+.blockLink {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--c-rust);
+  white-space: nowrap;
+}
+
+.sortNote {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--c-olive-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.moreNote {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 24px;
+  border: 1px dashed var(--c-line);
+  border-radius: 18px;
+  background: var(--c-white);
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.soonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.soonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 210px;
+  padding: 16px;
+  border: 1px dashed var(--c-line);
+  border-radius: 14px;
+  background: var(--c-cream);
+}
+
+.soonStream {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: #7a6a4a;
+  white-space: pre;
+}
+
+.soonTitle {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 700;
+  color: #7a6a4a;
+}
+
+/* ---------------- Responsive (inferred: no tablet/mobile frames in Figma) ---------------- */
+@media (max-width: 1279px) {
+  .tabsInner {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: 0 0 132px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .soonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .heroRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mainInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .left {
+    order: 2;
+    width: 100%;
+  }
+
+  .filtersBtn {
+    display: inline-flex;
+  }
+
+  /* Filters become a bottom sheet behind the "Filters" button (dev notes). */
+  .sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-modal);
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    background: var(--c-white);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 250ms var(--ease),
+      visibility 0s 250ms;
+  }
+
+  .sheetOpen {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 250ms var(--ease);
+  }
+
+  .sheet > div:first-child {
+    border: 0;
+  }
+
+  .sheetActions {
+    position: sticky;
+    bottom: 0;
+    display: block;
+    padding: 12px 20px 20px;
+    background: var(--c-white);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .sheetDone {
+    width: 100%;
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-modal) - 1);
+    background: rgba(26, 18, 8, 0.4);
+  }
+
+  .sidebarFooter {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .search :global(button) {
+    padding-inline: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .blockHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .soonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .soonCard {
+    min-height: 0;
+  }
+}

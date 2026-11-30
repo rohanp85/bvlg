@@ -1,0 +1,226 @@
+/* Figma 124:520: bg #fbf4e3, heading block pt64 pb12, scene 1440×720 with cards absolutely placed */
+.section {
+  background: var(--c-parchment-2);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 64px;
+  padding-bottom: 12px;
+  text-align: center;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  color: var(--c-earth);
+}
+
+.scene {
+  position: relative;
+  height: 720px;
+  overflow: hidden;
+}
+
+/* The artwork and card positions are authored on a 1440px canvas; keep that canvas centred. */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 720px;
+  margin-left: -720px;
+}
+
+.bg {
+  position: absolute;
+  left: 0;
+  top: -19.44%;
+  width: 100%;
+  height: 133.33%;
+  max-width: none;
+  opacity: 0.92;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(251, 244, 227, 0.75) 0%,
+    rgba(251, 244, 227, 0) 22%,
+    rgba(251, 244, 227, 0) 78%,
+    rgba(251, 244, 227, 0.75) 100%
+  );
+}
+
+.fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(251, 244, 227, 0.95) 0%,
+    rgba(251, 244, 227, 0.45) 18%,
+    rgba(251, 244, 227, 0.35) 60%,
+    rgba(251, 244, 227, 0.9) 100%
+  );
+}
+
+.cards {
+  position: absolute;
+  inset: 0;
+}
+
+.card {
+  position: absolute;
+  top: 122px;
+  width: 280px;
+  min-height: 291.24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 29px;
+  border-radius: 20px;
+  border: 1px solid;
+  filter: drop-shadow(0 10px 14px rgba(26, 20, 5, 0.18));
+}
+
+.learn {
+  left: 286px;
+  border-color: rgba(255, 1, 0, 0.1);
+  background:
+    linear-gradient(rgba(255, 1, 0, 0.1), rgba(255, 1, 0, 0.1)),
+    #fdf9f1;
+}
+
+.improve {
+  left: 606px;
+  border-color: rgba(130, 183, 75, 0.1);
+  background:
+    linear-gradient(rgba(130, 183, 75, 0.1), rgba(130, 183, 75, 0.1)),
+    #fdf9f1;
+}
+
+.explore {
+  left: 947px;
+  border-color: rgba(11, 5, 134, 0.1);
+  background:
+    linear-gradient(rgba(11, 5, 134, 0.05), rgba(11, 5, 134, 0.05)),
+    #fdf9f1;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 26.44px;
+  font-weight: 700;
+}
+
+.learn .cardTitle {
+  color: var(--c-red-deep);
+}
+
+.improve .cardTitle {
+  color: var(--c-olive-text);
+}
+
+.explore .cardTitle {
+  color: var(--c-indigo);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40.56px;
+  padding: 0 15px 0 16px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-12);
+  background: var(--c-white);
+  font-size: 13px;
+  line-height: 18.57px;
+  font-weight: 500;
+  color: var(--c-ink);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.link > span {
+  margin-top: -1.56px;
+}
+
+a.link:hover {
+  border-color: var(--c-ochre);
+  background: var(--c-cream);
+}
+
+.link img {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+a.link:hover img {
+  transform: translateX(4px);
+}
+
+.linkPending {
+  cursor: default;
+}
+
+/* Below the 1440 canvas width the cards can no longer sit on their pillars: stack them over the art. */
+@media (max-width: 1023px) {
+  .scene {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    left: auto;
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+    padding: 32px var(--gutter) 64px;
+  }
+
+  .bg {
+    top: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cards {
+    position: relative;
+    inset: auto;
+    display: grid;
+    gap: 20px;
+    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  }
+
+  .card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+  }
+}

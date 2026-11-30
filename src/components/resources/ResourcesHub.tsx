@@ -1,0 +1,761 @@
+
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { BlogCard } from "@/components/blogs/BlogCard";
+import { CatalogCard } from "@/components/course/CatalogCard";
+import { Arrow, ButtonLink } from "@/components/ui/Button";
+import { getStream } from "@/content/streams";
+import { formatInr, languagesLabel } from "@/lib/format";
+import type { BlogPost } from "@/lib/blog/types";
+import type { CatalogCourse } from "@/lib/lms/types";
+import type { YouTubeVideo } from "@/lib/youtube";
+import type { Podcast } from "@/lib/podcasts";
+import type { SanityLiveSession } from "@/lib/live-sessions";
+
+import { ResourceCard } from "./ResourceCard";
+import styles from "./Resources.module.css";
+
+export interface ResourcesData {
+  films: CatalogCourse[];
+  youtubeVideos: YouTubeVideo[];
+  podcasts: Podcast[];
+  essays: CatalogCourse[];
+  ebooks: CatalogCourse[];
+  liveSessions: SanityLiveSession[];
+  blogs: BlogPost[];
+  /** "From a learning path" panel next to the essays; null if the path is missing */
+  essayPath: {
+    href: string;
+    titleHi: string;
+    titleEn: string;
+  } | null;
+}
+
+/** Row sizes: videos, essays, e-books and blogs. */
+const LIMIT = {
+  films: 4,
+  blogs: 2,
+  essays: 3,
+  ebooks: 4,
+  live: 4,
+  podcasts: 4,
+};
+
+const YOUTUBE_CHANNEL_URL =
+  "https://www.youtube.com/@BrahmVarchasShiksha/videos";
+
+const JUMPS = [
+  ["films-videos", "Knowledge Videos"],
+  ["blogs", "Blogs"],
+  ["podcasts", "Podcasts"],
+  ["articles-essays", "Article - Essays"],
+  ["e-library", "e-Books"],
+  ["live-sessions", "Live sessions"],
+] as const;
+
+function courseMatches(c: CatalogCourse, needle: string) {
+  return `${c.title ?? ""} ${c.summary ?? ""} ${c.formatLabel ?? ""} ${getStream(
+    c.stream,
+  ).shortEn ?? ""}`
+    .toLowerCase()
+    .includes(needle);
+}
+
+
+export function ResourcesHubWithParams({
+  data,
+}: {
+  data: ResourcesData;
+}) {
+  const params = useSearchParams();
+  const query = params.get("q") ?? "";
+
+  return <ResourcesHub key={query} data={data} q={query} />;
+}
+
+
+/**
+ * Resources hub: latest long-form YouTube videos, blogs, essays and e-books.
+ * The existing Animations & videos row uses YouTube content.
+ * Search (?q=) filters the available rows.
+ */
+export function ResourcesHub({
+  data,
+  q,
+}: {
+  data: ResourcesData;
+  q: string;
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [text, setText] = useState(q);
+  const [podcastCount, setPodcastCount] = useState(LIMIT.podcasts);
+
+  const needle = q.trim().toLowerCase();
+
+  // useEffect(() => {
+  //   setText(q);
+  //   setPodcastCount(LIMIT.podcasts);
+  // }, [q]);
+
+  const pick = <T,>(
+    list: T[] | null | undefined,
+    match: (item: T) => boolean,
+    limit: number,
+  ): T[] => {
+    const safeList = Array.isArray(list) ? list : [];
+    return (needle ? safeList.filter(match) : safeList).slice(0, limit);
+  };
+
+  const youtubeVideos = pick(
+    data.youtubeVideos ?? [],
+    (video) =>
+      `${video.title ?? ""} ${video.description ?? ""}`.toLowerCase().includes(needle),
+    LIMIT.films,
+  );
+
+  const podcastList = Array.isArray(data.podcasts) ? data.podcasts : [];
+  const podcasts = podcastList.filter((podcast) =>
+  (podcast.title ?? "").toLowerCase().includes(needle)
+);
+  const visiblePodcasts = podcasts.slice(0, podcastCount);
+
+  const liveSessionList = Array.isArray(data.liveSessions) ? data.liveSessions : [];
+  const live = liveSessionList.filter((session) =>
+    `${session.title ?? ""} ${session.description ?? ""} ${session.category ?? ""} ${session.language ?? ""}`.toLowerCase().includes(needle),
+  );
+
+  const blogs = pick(
+    data.blogs,
+    (post) => `${post.title ?? ""} ${post.excerpt ?? ""}`.toLowerCase().includes(needle),
+    LIMIT.blogs,
+  );
+
+  const essays = pick(
+    data.essays,
+    (course) => courseMatches(course, needle),
+    LIMIT.essays,
+  );
+
+  const ebooks = pick(
+    data.ebooks,
+    (course) => courseMatches(course, needle),
+    LIMIT.ebooks,
+  );
+
+
+  const nothing =
+    !youtubeVideos.length &&
+    !podcasts.length &&
+    !blogs.length &&
+    !essays.length &&
+    !ebooks.length &&
+    !live.length;
+
+  const ebookFrom = Math.min(
+    ...(Array.isArray(data.ebooks) ? data.ebooks : [])
+      .map((course) => course.priceInr ?? Infinity)
+      .filter((price) => price > 0),
+  );
+
+  const ebookLangs = languagesLabel([
+    ...new Set(
+      (Array.isArray(data.ebooks) ? data.ebooks : []).flatMap(
+        (course) => course.languages ?? [],
+      ),
+    ),
+  ]);
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const value = text.trim();
+
+    router.replace(
+      value ? `${pathname}?q=${encodeURIComponent(value)}` : pathname,
+      { scroll: false },
+    );
+  };
+
+  const jumpTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    history.replaceState(null, "", `#${id}`);
+  };
+
+  const visible: Record<string, boolean> = {
+    "films-videos": youtubeVideos.length > 0,
+    podcasts: true,
+    blogs: blogs.length > 0,
+    "articles-essays": essays.length > 0,
+    "e-library": ebooks.length > 0,
+    "live-sessions": true,
+  };
+
+  return (
+    <>
+      <section className={styles.hero} aria-labelledby="resources-title">
+        <div className={styles.lotus} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/figma/blogs-lotus.png" alt="" />
+        </div>
+
+        <div className={`wrap ${styles.heroInner}`}>
+          <nav aria-label="Breadcrumb" className={styles.crumbs}>
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Resources</span>
+          </nav>
+
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>FREE RESOURCES</p>
+
+            <h1 id="resources-title" className={styles.h1}>
+              Resources
+            </h1>
+
+            <p className={styles.lead}>
+              Explore Knowledge Videos, Blogs, Podcasts, Articles - Essays and e-Books.
+            </p>
+          </div>
+
+          <form
+            role="search"
+            className={styles.search}
+            onSubmit={submit}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/figma/icon-search-18.svg"
+              alt=""
+              width={18}
+              height={18}
+            />
+
+            <label htmlFor="resources-q" className="sr-only">
+              Search resources
+            </label>
+
+            <input
+              id="resources-q"
+              type="search"
+              className={styles.searchInput}
+              placeholder="Search videos, blogs, podcasts, essays and e-Books"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+            />
+
+            <button type="submit" className={styles.searchBtn}>
+              Search
+            </button>
+          </form>
+
+          <div
+            className={styles.jumps}
+            role="navigation"
+            aria-label="Jump to a section"
+          >
+            <span className={styles.jumpLabel}>Jump to:</span>
+
+            {JUMPS.filter(([id]) => visible[id]).map(([id, label]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={styles.jump}
+                onClick={(event) => {
+                  event.preventDefault();
+                  jumpTo(id);
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {needle && (
+        <p className={`wrap ${styles.searchNote}`} role="status">
+          {nothing ? (
+            <>
+              Nothing matches “{q}”.{" "}
+              <Link
+                href={pathname}
+                scroll={false}
+                onClick={() => setText("")}
+              >
+                Clear the search
+              </Link>
+            </>
+          ) : (
+            <>
+              Showing resources that match “{q}”.{" "}
+              <Link
+                href={pathname}
+                scroll={false}
+                onClick={() => setText("")}
+              >
+                Clear
+              </Link>
+            </>
+          )}
+        </p>
+      )}
+
+      {/* Existing Animations & videos section — now powered by YouTube */}
+      {youtubeVideos.length > 0 && (
+        <Row
+          id="films-videos"
+          tone="white"
+          eyebrow="VIDEO"
+          title="Knowledge Videos"
+          text="Free to watch, in Hindi and English."
+          link={{
+            href: YOUTUBE_CHANNEL_URL,
+            label: "See all",
+            external: true,
+          }}
+        >
+          <ul className={styles.grid4}>
+            {youtubeVideos.map((video) => {
+              const videoHref = video.videoUrl;
+
+              return (
+                <li key={video.id} className={styles.youtubeCard}>
+                  <Link
+                    href={videoHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.youtubeThumbnailLink}
+                    aria-label={`Watch ${video.title} on YouTube`}
+                  >
+                    <Image
+                      src={video.thumbnail}
+                      alt={video.title}
+                      width={480}
+                      height={270}
+                      className={styles.youtubeThumbnail}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+
+                    <span
+                      className={styles.youtubePlay}
+                      aria-hidden="true"
+                    >
+                      ▶
+                    </span>
+                  </Link>
+
+                  <div className={styles.youtubeContent}>
+                    <h3 className={styles.youtubeTitle}>
+                      <Link
+                        href={videoHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {video.title}
+                      </Link>
+                    </h3>
+
+                    {/* <p className={styles.youtubeDescription}>
+                      {video.description ||
+                        "Watch this video from Brahm Varchas Shiksha."}
+                    </p> */}
+
+                    <div className={styles.youtubeFooter}>
+                      <span className={styles.youtubeType}>
+                        Video
+                      </span>
+
+                      <Link
+                        href={videoHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.youtubeWatchLink}
+                      >
+                        Watch free →
+                      </Link>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Row>
+      )}
+
+     
+      {blogs.length > 0 && (
+        <Row
+          id="blogs"
+          tone="cream"
+          eyebrow={
+            <>
+              BLOGS · <span lang="hi">उपयोजित लेखन</span>
+            </>
+          }
+          title="Blogs"
+          text="Reflections from the Brahm Varchas team."
+          link={{ href: "/blogs", label: "Read all blogs" }}
+        >
+          <ul className={styles.grid2}>
+            {blogs.map((post) => (
+              <li key={post.slug}>
+                <BlogCard post={post} tall />
+              </li>
+            ))}
+          </ul>
+        </Row>
+      )}
+<Row
+  id="podcasts"
+  tone="white"
+  eyebrow="OPEN INTERACTIONS"
+  title="Brahm Varchas in Conversation"
+  text="Purva Paksha and detailed discussions on Bhartiya knowledge systems and methods"
+>
+  {visiblePodcasts.length > 0 ? (
+    <ul className={styles.grid4}>
+      {visiblePodcasts.map((podcast) => (
+        <li key={podcast._id} className={styles.youtubeCard}>
+          <Link
+            href={podcast.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.youtubeThumbnailLink}
+            aria-label={`Listen to ${podcast.title}`}
+          >
+            {podcast.thumbnail ? (
+              <Image
+                src={podcast.thumbnail}
+                alt={podcast.thumbnailAlt || podcast.title}
+                width={480}
+                height={270}
+                className={styles.youtubeThumbnail}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={getYouTubeThumbnail(podcast.youtubeUrl)}
+                alt={podcast.title}
+                width={480}
+                height={270}
+                className={styles.youtubeThumbnail}
+              />
+            )}
+
+            <span className={styles.youtubePlay} aria-hidden="true">
+              ▶
+            </span>
+          </Link>
+
+          <div className={styles.youtubeContent}>
+            <h3 className={styles.youtubeTitle}>
+              <Link
+                href={podcast.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {podcast.title || "Untitled podcast"}
+              </Link>
+            </h3>
+
+            <div className={styles.youtubeFooter}>
+              <span className={styles.youtubeType}>Podcast</span>
+
+              <Link
+                href={podcast.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.youtubeWatchLink}
+              >
+                Listen now →
+              </Link>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p className={styles.lead}>
+      {needle
+        ? "No podcasts match your search."
+        : "Podcasts will be available here soon."}
+    </p>
+  )}
+
+  {podcastCount < podcasts.length && (
+    <div className={styles.loadMoreWrap}>
+      <button
+        type="button"
+        className={styles.loadMoreButton}
+        onClick={() =>
+          setPodcastCount((count) => count + LIMIT.podcasts)
+        }
+      >
+        Load more
+      </button>
+    </div>
+  )}
+</Row>
+      {essays.length > 0 && (
+        <Row
+          id="articles-essays"
+          tone="white"
+          eyebrow="ARTICLE - ESSAYS"
+          title="Article - Essays"
+          text="Free essays from our courses and learning paths."
+          link={{
+            href: "/courses?format=articles-essays&price=free",
+            label: "See all",
+          }}
+        >
+          <ul className={styles.grid4}>
+            {essays.map((course) => (
+              <li key={course.slug}>
+                <ResourceCard course={course} />
+              </li>
+            ))}
+
+            {data.essayPath && !needle && (
+              <li className={styles.pathPanel}>
+                <p className={styles.panelEyebrow}>FROM A LEARNING PATH</p>
+
+                <p className={styles.panelTitle}>
+                  <span lang="hi">{data.essayPath.titleHi}</span>
+                  {` · ${data.essayPath.titleEn}`}
+                </p>
+
+                <p className={styles.panelText}>
+                  These essays sit alongside two free short films in a free
+                  learning path.
+                </p>
+
+                <Link
+                  href={data.essayPath.href}
+                  className={styles.rowLink}
+                >
+                  View the path&nbsp; →
+                </Link>
+              </li>
+            )}
+          </ul>
+        </Row>
+      )}
+      {ebooks.length > 0 && (
+        <Row
+          id="e-library"
+          tone="cream"
+          eyebrow="E-LIBRARY"
+          title="e-Books"
+          text={
+            [
+              {
+                "English & Hindi": "In Hindi and English",
+                Hindi: "In Hindi",
+                English: "In English",
+              }[ebookLangs] ?? "",
+              Number.isFinite(ebookFrom)
+                ? `from ${formatInr(ebookFrom)}`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(", ") + "."
+          }
+          link={{
+            href: "/courses?format=e-books",
+            label: "See all E-books",
+          }}
+        >
+          <ul className={styles.grid4}>
+            {ebooks.map((course) => (
+              <li key={course.slug}>
+                <CatalogCard course={course} />
+              </li>
+            ))}
+          </ul>
+        </Row>
+      )}
+
+        
+      <Row
+          id="live-sessions"
+          tone="cream"
+          eyebrow="LIVE SESSIONS"
+          title="Learn live with our teachers"
+          text="Workshops and learning intensives. Dates are announced on each session page."
+         
+        >
+          {live.length > 0 ? (
+            <ul className={styles.liveList}>
+              {live.map((session) => (
+              <li key={session._id} className={styles.liveRow}>
+                <span className={styles.liveDate}>
+                  <span className={styles.liveDateLabel}>DATES</span>
+                  <span className={styles.liveDateValue}>{session.sessionDate || "TBA"}</span>
+                </span>
+                <span className={styles.liveMain}>
+                  <span className={styles.liveStream}>{session.category}</span>
+                  <span className={styles.liveTitle}>{session.title}</span>
+                  <span className={styles.liveMeta}>{["Live session", session.language].filter(Boolean).join(" · ")}</span>
+                </span>
+                <span className={styles.livePrice}>{session.priceInr === 0 ? "Free" : formatInr(session.priceInr)}</span>
+                <ButtonLink href={session.detailsUrl} variant="secondary" size="md" aria-label={`View details: ${session.title}`}>
+                  View details&nbsp; <Arrow />
+                </ButtonLink>
+              </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.lead}>
+              {needle ? "No live sessions match your search." : "New live sessions will be announced here soon."}
+            </p>
+          )}
+        </Row>
+
+      <section
+        className={styles.bridge}
+        aria-labelledby="bridge-title"
+      >
+        <div className={`wrap ${styles.bridgeInner}`}>
+          <div className={styles.bridgeCopy}>
+            <p className={styles.bridgeEyebrow}>READY TO GO DEEPER?</p>
+
+            <h2 id="bridge-title" className={styles.bridgeTitle}>
+              Follow a learning path.
+            </h2>
+
+            <p className={styles.bridgeText}>
+              Courses in the right order, most beginning with a free step.
+            </p>
+          </div>
+
+          <div className={styles.bridgeBtns}>
+            <ButtonLink
+              href="/learning-paths"
+              variant="primaryDark"
+              size="lg"
+            >
+              Explore learning paths
+            </ButtonLink>
+
+            <ButtonLink
+              href="/courses"
+              variant="secondaryDark"
+              size="lg"
+            >
+              Browse all courses
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function getYouTubeThumbnail(url: string): string {
+  const fallback = "/images/podcast-placeholder.jpg";
+
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    let id = parsed.searchParams.get("v");
+
+    if (!id && host === "youtu.be") {
+      id = parsed.pathname.split("/").filter(Boolean)[0] ?? null;
+    }
+
+    if (!id && [
+      "youtube.com",
+      "www.youtube.com",
+      "m.youtube.com",
+      "youtube-nocookie.com",
+      "www.youtube-nocookie.com",
+    ].includes(host)) {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      const routeIndex = parts.findIndex((part) =>
+        ["shorts", "embed", "live", "v"].includes(part),
+      );
+      if (routeIndex >= 0) id = parts[routeIndex + 1] ?? null;
+    }
+
+    return id
+      ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function Row({
+  id,
+  tone,
+  eyebrow,
+  title,
+  text,
+  link,
+  children,
+}: {
+  id: string;
+  tone: "white" | "cream";
+  eyebrow: ReactNode;
+  title: string;
+  text: string;
+    link?: {
+    href: string;
+    label: string;
+    external?: boolean;
+  };
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      className={`${styles.row} ${
+        tone === "cream" ? styles.cream : ""
+      }`}
+      aria-labelledby={`${id}-title`}
+    >
+      <div className={`wrap ${styles.rowInner}`}>
+        <div className={styles.rowHead}>
+          <div className={styles.rowCopy}>
+            <p className={styles.eyebrow}>{eyebrow}</p>
+
+            <h2 id={`${id}-title`} className={styles.h2}>
+              {title}
+            </h2>
+
+            <p className={styles.lead}>{text}</p>
+          </div>
+
+                   {link && (
+            link.external ? (
+              <a
+                href={link.href}
+                className={styles.rowLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}&nbsp; →
+              </a>
+            ) : (
+              <Link href={link.href} className={styles.rowLink}>
+                {link.label}&nbsp; →
+              </Link>
+            )
+          )}
+        </div>
+
+        {children}
+      </div>
+    </section>
+  );
+}

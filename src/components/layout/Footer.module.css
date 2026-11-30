@@ -1,0 +1,286 @@
+/* Figma 124:1323: pt80 pb48, px80, content max 1280 */
+.footer {
+  background: var(--c-parchment);
+  border-top: 1px solid var(--c-line);
+  color: var(--c-earth);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: calc(var(--content-footer) + 2 * min(var(--gutter), 80px));
+  margin-inline: auto;
+  padding: 80px min(var(--gutter), 80px) 48px;
+}
+
+.top {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.brand {
+  flex: none;
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.brandLogo {
+  width: 73px;
+  height: 70px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.brandName {
+  display: flex;
+  align-items: center;
+  height: 70px;
+  font-size: 40px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--c-earth);
+  white-space: nowrap;
+}
+
+.brandCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brandText {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.brandTag {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.newsletter {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.newsTitle {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  padding-bottom: 0.56px;
+}
+
+.newsText {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.newsNote {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.input {
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-earth);
+}
+
+.input::placeholder {
+  color: var(--c-earth);
+  opacity: 1;
+}
+
+.subscribe {
+  flex: none;
+  padding: 14px 18px;
+  border-radius: var(--r-pill);
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.subscribe:hover {
+  background: var(--c-rust-hover);
+}
+
+.subscribe:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.formStatus {
+  flex-basis: 100%;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.formStatus:empty {
+  display: none;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-10);
+  background: var(--c-white);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.social:hover {
+  border-color: var(--c-ochre);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--c-line);
+}
+
+.groups {
+  display: flex;
+  gap: 48px;
+}
+
+.group {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.groupTitle {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  padding-bottom: 0.56px;
+}
+
+.link {
+  display: block;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.link:hover {
+  color: var(--c-rust);
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.utility {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.copy {
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .top {
+    flex-direction: column;
+  }
+
+  /* The credit line made the bottom row wider than a tablet screen: let it wrap. */
+  .legal {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .legal > .copy {
+    white-space: normal;
+  }
+
+  .brand {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .newsletter {
+    width: 100%;
+  }
+
+  .groups {
+    flex-wrap: wrap;
+    gap: 32px 24px;
+  }
+
+  .group {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    padding-top: 56px;
+  }
+
+  .brandName {
+    font-size: 32px;
+  }
+
+  .legal,
+  .utility {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .copy {
+    white-space: normal;
+  }
+}

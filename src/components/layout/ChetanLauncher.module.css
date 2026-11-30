@@ -1,0 +1,78 @@
+.launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: var(--z-chetan);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 18px 18px 4px 18px;
+  background: var(--c-white);
+  box-shadow: var(--sh-bubble);
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+}
+
+.avatarBtn {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.avatarBtn[aria-disabled="true"] {
+  cursor: default;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border: 2.5px solid var(--c-ochre);
+  border-radius: 32px;
+  background: linear-gradient(to bottom, #fdf1d6, #f0d9a2);
+  box-shadow: var(--sh-avatar);
+}
+
+.dot {
+  position: absolute;
+  right: -10px;
+  top: 48px;
+}
+
+@media (max-width: 767px) {
+  /* dev notes: avatar-only (56px) on mobile */
+  .bubble {
+    display: none;
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .dot {
+    top: 40px;
+  }
+}

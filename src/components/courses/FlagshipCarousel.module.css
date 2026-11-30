@@ -1,0 +1,227 @@
+/* Figma 1:298: #f5eac9, radius 20, padding 28, gap 18 */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--c-parchment);
+}
+
+.track {
+  display: flex;
+  transition: transform 350ms var(--ease);
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 28px 74px;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0; /* Figma: space-between with no gap; the one-line description fills the row */
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: var(--c-ochre-deep);
+  white-space: pre;
+}
+
+.title {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: pre-wrap;
+}
+
+.titleHi {
+  color: var(--c-rust);
+}
+
+.text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-earth);
+}
+
+.cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border-radius: var(--r-8);
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.cta:hover {
+  background: var(--c-rust-hover);
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+}
+
+.step {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  background: var(--c-white);
+}
+
+.num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--c-tan);
+  border-radius: 13px;
+  background: var(--c-cream);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.numFirst {
+  border-color: var(--c-olive);
+  background: var(--c-olive);
+  color: var(--c-white);
+}
+
+.stepTitle {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.stepNote {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+  white-space: nowrap;
+}
+
+.stepNoteFree {
+  font-weight: 700;
+  color: #3f4a26;
+}
+
+/* Dots + arrows sit at the bottom of the card (28px inset), shared by both slides. */
+.controls {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: #c9b78e;
+  transition: width var(--dur-med) var(--ease);
+}
+
+.dotActive {
+  width: 28px;
+  background: var(--c-rust);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--c-olive-text);
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--c-tan);
+  border-radius: 14px;
+  background: var(--c-white);
+}
+
+.arrow:disabled {
+  cursor: default;
+}
+
+.arrowOn {
+  border-color: var(--c-rust);
+  background: var(--c-rust);
+}
+
+@media (max-width: 1279px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+
+  .steps {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .step {
+    flex: 0 0 150px;
+  }
+
+  .eyebrow {
+    white-space: normal;
+  }
+}

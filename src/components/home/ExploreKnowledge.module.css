@@ -1,0 +1,167 @@
+/* Figma 124:777: bg white, content 1024, py96, gap 56, 3 columns gap 24, image 243px */
+.section {
+  background: var(--c-white);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-block: var(--section-y);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.headRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.lead {
+  max-width: 400px;
+  font-size: 15px;
+  line-height: 22.5px;
+  color: var(--c-olive-text);
+  text-align: right;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-20);
+  background: var(--c-white);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--c-ochre);
+  box-shadow: 0 8px 24px rgba(26, 20, 5, 0.08);
+}
+
+.media {
+  position: relative;
+  height: 243px;
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nameHi {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.bar {
+  display: block;
+  width: 50px;
+  height: 2px;
+}
+
+.label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--c-ochre-deep);
+}
+
+.blurb {
+  white-space: pre-line;
+  padding-top: 7.99px;
+  font-size: 13px;
+  line-height: 21.13px;
+  color: var(--c-olive-text);
+}
+
+.explore {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 20px;
+  font-size: 13px;
+  line-height: 18.57px;
+  font-weight: 500;
+  color: var(--c-ochre-deep);
+}
+
+.explore img {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.card:hover .explore img {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1023px) {
+  .br {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .headRow {
+    flex-direction: column;
+  }
+
+  .lead {
+    text-align: left;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .blurb {
+    white-space: normal;
+  }
+}

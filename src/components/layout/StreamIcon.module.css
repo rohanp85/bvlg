@@ -1,0 +1,34 @@
+.icon {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: 80px;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.art {
+  position: absolute;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}

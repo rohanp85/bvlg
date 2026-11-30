@@ -1,0 +1,1304 @@
+/* Single learning path page — Figma 124:2960. Desktop values are the Figma ones; smaller
+   breakpoints are inferred (no mobile frame). */
+
+.h2 {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.centerHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.centerLead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-earth);
+}
+
+/* ---------- Hero (124:2993) ---------- */
+.hero {
+  background: var(--c-cream);
+}
+
+.heroInner {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+
+.heroCopy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heroMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heroEyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  color: var(--c-ochre-deep);
+}
+
+.h1 {
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.h1Accent {
+  display: block;
+  color: var(--c-ochre);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-earth);
+}
+
+.facts {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-white);
+}
+
+.fact {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 14px 18px;
+}
+
+.fact + .fact {
+  border-left: 1px solid #efe6cc;
+}
+
+.factValue {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--c-rust);
+  white-space: nowrap;
+}
+
+.factLabel {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-olive-text);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.heroVisual {
+  position: relative;
+  flex: none;
+  width: 480px;
+  height: 540px;
+}
+
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--c-parchment);
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
+.heroNote {
+  position: absolute;
+  left: -40px;
+  top: 384px;
+  display: flex;
+  width: 300px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fffdf7;
+  box-shadow: 0 8px 24px rgba(26, 20, 5, 0.14);
+}
+
+.heroNoteTitle {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.heroNoteText {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--c-olive-text);
+}
+
+/* ---------- Age selector (124:3024) ---------- */
+.ages {
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.agesInner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.agesRow {
+  display: flex;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+
+.agesTitle {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.ageChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ageChip {
+  padding: 10px 18px;
+  border: 1px solid var(--c-tan);
+  border-radius: 22px;
+  background: var(--c-white);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--c-ink);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.ageChip:hover {
+  background: var(--c-cream);
+}
+
+.ageChipOn,
+.ageChipOn:hover {
+  border-color: var(--c-rust);
+  background: var(--c-rust);
+  color: var(--c-white);
+}
+
+.ageResult {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #e9efd9;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #3f4a26;
+}
+
+.ageTick {
+  flex: none;
+  font-weight: 700;
+}
+
+.ageNote {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--c-olive-text);
+}
+
+.ageNoteLink:hover {
+  color: var(--c-rust);
+  text-decoration: underline;
+}
+
+/* ---------- Founder note (124:3042) ---------- */
+.founder {
+  background: var(--c-parchment);
+}
+
+.founderInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+  padding-top: 104px;
+  padding-bottom: 104px;
+}
+
+.founderSide {
+  display: flex;
+  flex: none;
+  width: 300px;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.founderPhoto {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  overflow: hidden;
+  border: 6px solid var(--c-white);
+  border-radius: 50%;
+  background: var(--c-cream);
+}
+
+.founderPhoto img {
+  object-fit: cover;
+}
+
+.founderName {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.founderRoles {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--c-olive-text);
+}
+
+.partner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--c-ochre);
+  border-radius: 14px;
+  background: #fffdf7;
+}
+
+.partnerEyebrow {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--c-ochre-deep);
+}
+
+.partnerText {
+  font-size: 13px;
+  line-height: 20px;
+  color: #7a6a4a;
+}
+
+.partnerLink {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.partnerLink:hover {
+  text-decoration: underline;
+}
+
+.founderBody {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.founderText {
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--c-earth);
+}
+
+.founderText:first-of-type {
+  line-height: 28px;
+}
+
+.pull {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0 6px 24px;
+  border-left: 3px solid var(--c-ochre);
+}
+
+.pullQuote {
+  font-size: 24px;
+  line-height: 34px;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.pullSub {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--c-olive-text);
+}
+
+/* Lato ships no italic here (OFL files are self-hosted upright only); the browser obliques it. */
+.signature {
+  font-size: 28px;
+  line-height: 34px;
+  font-style: italic;
+  color: var(--c-rust);
+}
+
+/* ---------- Journey (124:3061) ---------- */
+.journey {
+  background: var(--c-ivory);
+}
+
+.journeyInner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-top: 104px;
+  padding-bottom: 104px;
+}
+
+.stages {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+}
+
+.stageLabel {
+  display: flex;
+  flex: none;
+  width: 250px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 28px;
+  text-align: right;
+}
+
+.stageNum {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--c-ochre-deep);
+}
+
+.stageName {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  color: var(--c-rust);
+}
+
+.spine {
+  display: flex;
+  flex: none;
+  width: 96px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spineLine {
+  width: 2px;
+  height: 20px;
+  background: #d9c7a0;
+}
+
+.spineGrow {
+  flex: 1;
+}
+
+.spineHidden {
+  background: transparent;
+}
+
+.spineDot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-white);
+  font-size: 26px;
+  line-height: 31px;
+  font-weight: 700;
+  color: var(--c-ochre-deep);
+}
+
+.spineDotOn {
+  border: 2px solid var(--c-ochre);
+  background: var(--c-cream);
+  color: var(--c-rust);
+}
+
+.stageCardWrap {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0 32px;
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 26px 28px;
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  background: var(--c-white);
+  box-shadow: 0 6px 20px rgba(26, 20, 5, 0.05);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+
+.stepCardRec {
+  padding: 25px 27px;
+  border: 2px solid var(--c-ochre);
+}
+
+.stepCardHi {
+  box-shadow: 0 6px 20px rgba(26, 20, 5, 0.1);
+}
+
+.recTag {
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.stepTitle {
+  font-size: 22px;
+  line-height: 29px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.stepRule {
+  width: 100%;
+  height: 1px;
+  background: #efe6cc;
+}
+
+.stepFoot {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stepPriceRow {
+  display: flex;
+  align-items: center;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+}
+
+.stepPrice {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.stepPriceFree {
+  color: #3f4a26;
+}
+
+.stepMeta {
+  font-size: 13px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  color: var(--c-olive-text);
+}
+
+.stepSoon {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: #7a6a4a;
+}
+
+/* ---------- Where every lesson comes from (124:3267) ---------- */
+.sources {
+  background: var(--c-night);
+}
+
+.sourcesInner {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.sourcesHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sourcesHeadCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sourcesEyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--c-gold-on-dark);
+}
+
+.sourcesTitle {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+.sourcesTitle span {
+  display: block;
+}
+
+.sourcesAside {
+  font-size: 15px;
+  line-height: 24px;
+  text-align: right;
+  color: var(--c-on-dark-soft);
+}
+
+.sourcesAside span {
+  display: block;
+}
+
+.stops {
+  display: flex;
+  align-items: flex-start;
+}
+
+.stop {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stopHi {
+  font-size: 30px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-parchment);
+}
+
+.stopHiAccent {
+  color: var(--c-gold-on-dark);
+}
+
+.stopEn {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+.stopText {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--c-on-dark-muted);
+}
+
+.stopArrow {
+  flex: none;
+  width: 48px;
+  height: 16px;
+}
+
+/* ---------- What changes at home (124:3296) ---------- */
+.changes {
+  background: var(--c-white);
+}
+
+.changesInner {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  padding-top: 104px;
+  padding-bottom: 104px;
+}
+
+.changesVisual {
+  position: relative;
+  flex: none;
+  width: 460px;
+  height: 520px;
+}
+
+.changesPhoto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--c-parchment);
+}
+
+.changesPhoto img {
+  object-fit: cover;
+}
+
+.quote {
+  position: absolute;
+  left: 140px;
+  top: 379px;
+  display: flex;
+  width: 320px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-cream);
+  box-shadow: 0 8px 24px rgba(26, 20, 5, 0.14);
+}
+
+.quoteText {
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.quoteBy {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--c-olive-text);
+}
+
+.changesBody {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.changesList li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  font-size: 19px;
+  line-height: 27px;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.changesList li + li {
+  border-top: 1px solid #efe6cc;
+}
+
+.changesList img {
+  flex: none;
+}
+
+.accent {
+  color: var(--c-rust);
+}
+
+/* ---------- Pricing (124:3331) ---------- */
+.pricing {
+  background: var(--c-cream);
+}
+
+.pricingInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.pricingHead {
+  gap: 10px;
+}
+
+.plans {
+  display: grid;
+  width: 100%;
+  max-width: 920px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.plan {
+  display: flex;
+  min-height: 438px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 32px;
+  border: 1px solid var(--c-line);
+  border-radius: 22px;
+  background: var(--c-white);
+  box-shadow: 0 8px 24px rgba(26, 20, 5, 0.05);
+}
+
+.planMain {
+  padding: 31px;
+  border: 2px solid var(--c-rust);
+  box-shadow: 0 8px 24px rgba(26, 20, 5, 0.1);
+}
+
+.planTag {
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: var(--c-rust);
+  color: var(--c-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.planTitle {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.planText {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-olive-text);
+}
+
+.planList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.planList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--c-earth);
+}
+
+.planList li::before {
+  content: "✓";
+  flex: none;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #3f4a26;
+}
+
+.planSpacer {
+  flex: 1;
+}
+
+.planCta {
+  width: 100%;
+}
+
+.planCta > * {
+  width: 100%;
+}
+
+.notice {
+  max-width: 920px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #e9efd9;
+  font-size: 14px;
+  line-height: 20px;
+  color: #3f4a26;
+}
+
+.noticeLink {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ---------- FAQ (124:3382) ---------- */
+.faq {
+  background: var(--c-white);
+}
+
+.faqInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 72px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.faqSide {
+  display: flex;
+  flex: none;
+  width: 340px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faqText {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-earth);
+}
+
+.faqText a {
+  color: var(--c-rust);
+  text-decoration: underline;
+}
+
+.faqList {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Bigger accordion variant used here (question 18/26, answer 15/24, py 22). */
+.faqList :global(h3) button {
+  padding: 22px 0;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.faqList :global(h3) button span:last-child {
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.faqList [role="region"] {
+  margin-top: -12px;
+  padding: 0 32px 22px 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* ---------- Related paths (124:3410) ---------- */
+.related {
+  background: var(--c-ivory);
+}
+
+.relatedInner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 88px;
+  padding-bottom: 96px;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ---------- Closing (124:3415) ---------- */
+.closing {
+  background: var(--c-night);
+}
+
+.closingInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-top: 112px;
+  padding-bottom: 112px;
+  text-align: center;
+}
+
+.closingTitle {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+.closingTitle span {
+  display: block;
+}
+
+.closingText {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--c-on-dark-soft);
+}
+
+.closingActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.inlineForm {
+  display: contents;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .heroInner {
+    gap: 48px;
+  }
+
+  .heroVisual {
+    width: 400px;
+    height: 460px;
+  }
+
+  .heroNote {
+    left: -24px;
+    top: auto;
+    bottom: 28px;
+  }
+
+  .stageLabel {
+    width: 180px;
+  }
+
+  .stageName {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .changesInner {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .heroInner {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .heroVisual {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 480 / 540;
+    align-self: center;
+  }
+
+  .heroNote {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+  }
+
+  .founderInner {
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .founderSide {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .journeyInner,
+  .changesInner {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .sourcesHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sourcesAside {
+    text-align: left;
+  }
+
+  .stops {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .stopArrow {
+    display: none;
+  }
+
+  .changesInner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .changesVisual {
+    align-self: center;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    aspect-ratio: 460 / 520;
+  }
+
+  .changesPhoto {
+    width: 82.6%;
+    height: 84.6%;
+  }
+
+  .quote {
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: 70%;
+  }
+
+  .faqInner {
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .faqSide {
+    width: 100%;
+  }
+
+  .faqList {
+    width: 100%;
+  }
+
+  .relatedGrid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .h2,
+  .sourcesTitle,
+  .closingTitle {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .lead,
+  .centerLead,
+  .founderText,
+  .faqText {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .facts {
+    flex-wrap: wrap;
+  }
+
+  .fact {
+    flex: 1 1 50%;
+  }
+
+  .fact:nth-child(3) {
+    border-left: 0;
+  }
+
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid #efe6cc;
+  }
+
+  .heroActions > * {
+    flex: 1 1 100%;
+  }
+
+  .ageChips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    scrollbar-width: none;
+  }
+
+  .ageChip {
+    flex: none;
+  }
+
+  .ageResult {
+    align-items: flex-start;
+  }
+
+  .pullQuote {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  /* Journey: spine on the left, label above the card */
+  .stage {
+    gap: 14px;
+  }
+
+  .stageLabel {
+    display: none;
+  }
+
+  .spine {
+    width: 44px;
+  }
+
+  .spineDot {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .spineLine:first-child {
+    height: 18px;
+  }
+
+  .stageCardWrap {
+    padding: 8px 0 24px;
+  }
+
+  .stepCard {
+    padding: 20px;
+  }
+
+  .stepCardRec {
+    padding: 19px;
+  }
+
+  .stepTitle {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .stepFoot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stepFoot > a {
+    width: 100%;
+  }
+
+  .stops {
+    grid-template-columns: 1fr;
+  }
+
+  .changesList li {
+    font-size: 17px;
+    line-height: 25px;
+  }
+
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .plan {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .planMain {
+    padding: 23px;
+  }
+
+  .planSpacer {
+    flex: none;
+    height: 8px;
+  }
+
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .relatedInner {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .closingInner {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .closingActions > * {
+    flex: 1 1 100%;
+  }
+}
