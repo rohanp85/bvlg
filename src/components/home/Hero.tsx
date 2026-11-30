@@ -9,25 +9,24 @@ export interface HeroStat {
 }
 
 /** Figma 124:482 — Home hero. Stats are static CMS values (dev notes §1). */
-export function Hero({ stats }: { stats: HeroStat[] }) {
+export function Hero({ stats, copy }: { stats: HeroStat[]; copy?: { eyebrow: string; lines: string[]; lead: string; cta: string } }) {
   return (
     <section className={styles.section} aria-labelledby="home-hero-title">
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.copy}>
-          <Eyebrow>INDIAN KNOWLEDGE SYSTEMS</Eyebrow>
+          <Eyebrow>{copy?.eyebrow ?? "INDIAN KNOWLEDGE SYSTEMS"}</Eyebrow>
           <h1 id="home-hero-title" className={styles.title}>
-            {/* Line breaks are authored in Figma (four separate lines). */}
+            {copy ? copy.lines.map((line, index) => <span key={index}>{line}{index < copy.lines.length - 1 && <br className={styles.br} />}</span>) : (<>{/* Line breaks are authored in Figma (four separate lines). */}
             Knowledge that <br className={styles.br} />
             connects <br className={styles.br} />
             Bharatiya thought with <br className={styles.br} />
-            <span className={styles.accent}>contemporary life.</span>
+            <span className={styles.accent}>contemporary life.</span></>)}
           </h1>
           <p className={styles.lead}>
-            Explore structured learning across education, health, civilisation, texts, skills and the many dimensions of
-            Bharat.
+            {copy?.lead ?? "Explore structured learning across education, health, civilisation, texts, skills and the many dimensions of Bharat."}
           </p>
           <div className={styles.ctas}>
-            <ButtonLink href="/courses">Explore Courses</ButtonLink>
+            <ButtonLink href="/courses">{copy?.cta ?? "Explore Courses"}</ButtonLink>
             {/* <ButtonLink href="/knowledge-streams" variant="secondary">
               Explore Knowledge
             </ButtonLink> */}
