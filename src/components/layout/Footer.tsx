@@ -1,26 +1,11 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { FOOTER_GROUPS, SITE, SOCIAL_LINKS } from "@/content/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { NewsletterForm } from "./NewsletterForm";
 import styles from "./Footer.module.css";
-import { useHindiTranslations } from "@/hooks/useHindiTranslations";
-
-const FOOTER_COPY = [
-  "Stay connected",
-  "Join us for new courses, knowledge resources, live sessions and occasional updates.",
-  "No clutter. Just thoughtful updates from Brahm Varchas.",
-  "Translate Knowledge → Transform Society",
-] as const;
 
 /** Figma 124:1323 "Footer" — identical on every page. */
 export function Footer() {
-  const pathname = usePathname() ?? "/";
-  const isHindi = pathname === "/hi" || pathname.startsWith("/hi/");
-  const localizeHref = (href: string) => isHindi ? `/hi${href === "/" ? "" : href}` : href;
-  const copy = useHindiTranslations(FOOTER_COPY);
   const socials = SOCIAL_LINKS.filter((s) => Boolean(s.href));
   // dev notes §4: show the Subscribe form only when the email platform (LMS) is connected.
   const newsletterEnabled = Boolean(process.env.NEWSLETTER_SIGNUP_URL);
@@ -42,10 +27,10 @@ export function Footer() {
           </div>
 
           <div className={styles.newsletter}>
-            <h2 className={styles.newsTitle}>{copy[0]}</h2>
-            <p className={styles.newsText}>{copy[1]}</p>
+            <h2 className={styles.newsTitle}>Stay connected</h2>
+            <p className={styles.newsText}>Join us for new courses, knowledge resources, live sessions and occasional updates.</p>
            <NewsletterForm />
-            <p className={styles.newsNote}>{copy[2]}</p>
+            <p className={styles.newsNote}>No clutter. Just thoughtful updates from Brahm Varchas.</p>
             {socials.length > 0 && (
               <ul className={styles.socials}>
                 {socials.map((s) => (
@@ -70,7 +55,7 @@ export function Footer() {
               <ul>
                 {g.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={localizeHref(l.href)} className={styles.link}>
+                    <Link href={l.href} className={styles.link}>
                       {l.label}
                     </Link>
                   </li>
@@ -97,7 +82,7 @@ export function Footer() {
 
           <div className={styles.utility}>
             <LanguageToggle tone="footer" />
-            <p className={styles.copy}>{copy[3]}</p>
+            <p className={styles.copy}>Translate Knowledge → Transform Society</p>
           </div>
         </div>
       </div>
