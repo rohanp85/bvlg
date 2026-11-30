@@ -246,7 +246,7 @@ export function Header() {
     }, CLOSE_DELAY);
   };
 
-  const routePath = isHindi ? pathname.replace(/^\\/hi/, "") || "/" : pathname;
+  const routePath = isHindi ? pathname.replace(/^\/hi/, "") || "/" : pathname;
   const isActive = (href: string) =>
     routePath === href || routePath.startsWith(`${href}/`);
 
