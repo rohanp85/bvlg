@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 /** Figma "Courses – All Courses page" (1:36). */
-export default async function CoursesPage() {
+async function CoursesContent() {
   const locale = (await headers()).get("x-bv-locale");
   const isHindi = locale === "hi";
 
@@ -105,5 +105,15 @@ export default async function CoursesPage() {
         }}
       />
     </>
+  );
+}
+
+
+/** Keep request-time locale access inside a Suspense boundary for Cache Components. */
+export default function CoursesPage() {
+  return (
+    <Suspense fallback={<CourseCatalogFallback courses={[]} asOf={null} popularityKnown={false} categories={[]} />}>
+      <CoursesContent />
+    </Suspense>
   );
 }
