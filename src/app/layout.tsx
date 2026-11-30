@@ -8,6 +8,7 @@ import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LocaleDocument } from "@/components/layout/LocaleDocument";
+import { HindiPageTranslator } from "@/components/layout/HindiPageTranslator";
 import ContentProtection from "@/components/security/ContentProtection";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SITE } from "@/content/site";
@@ -90,6 +91,7 @@ export default function RootLayout({
     >
       <body>
         <LocaleDocument />
+        <HindiPageTranslator />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
