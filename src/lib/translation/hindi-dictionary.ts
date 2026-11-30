@@ -86,6 +86,6 @@ export const HINDI_DICTIONARY: Readonly<Record<string, string>> = {
 };
 
 export function getStaticHindiTranslation(value: string): string | undefined {
-  const normalized = value.trim().replace(/\\s+/g, " ");
+  const normalized = value.trim().replace(/\s+/g, " ");
   return HINDI_DICTIONARY[normalized];
 }
