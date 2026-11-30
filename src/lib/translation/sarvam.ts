@@ -164,7 +164,12 @@ export async function translateToHindi(
     );
     return translated.join(" ");
   } catch (error) {
-    console.error("[sarvam] Translation failed; using English fallback.", error);
+    const message = error instanceof Error ? error.message : String(error);
+    // A single 429 puts queued requests into cooldown. Avoid logging the same
+    // expected cooldown failure for every string in the page.
+    if (!/rate.?limit|cooldown/i.test(message)) {
+      console.error("[sarvam] Translation failed; using English fallback.", error);
+    }
     return text;
   }
 }
