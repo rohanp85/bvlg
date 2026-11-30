@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Beliefs } from "@/components/about/Beliefs";
 import { FlipCards } from "@/components/about/FlipCards";
@@ -9,6 +10,7 @@ import { Arrow, ButtonLink } from "@/components/ui/Button";
 import { ABOUT } from "@/content/about";
 import { coursePrice } from "@/lib/format";
 import { getCatalogCourse } from "@/lib/lms";
+import { translateContentToHindi } from "@/lib/translation/content";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -37,8 +39,11 @@ const initials = (name: string) =>
 
 /** About Us (Figma 124:1671 "About Us – v6 (final)"). */
 export default async function AboutPage() {
-  const { hero, who, why, how, serve, people, beliefs, curious, video } = ABOUT;
-  const lesson = await getCatalogCourse(how.lesson.slug);
+  const isHindi = (await headers()).get("x-bv-locale") === "hi";
+  const content = isHindi ? await translateContentToHindi(ABOUT) : ABOUT;
+  const { hero, who, why, how, serve, people, beliefs, curious, video } = content;
+  const sourceLesson = await getCatalogCourse(how.lesson.slug);
+  const lesson = isHindi && sourceLesson ? await translateContentToHindi(sourceLesson) : sourceLesson;
   const lessonHref = `/courses/${how.lesson.slug}`;
 
   return (
