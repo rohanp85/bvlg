@@ -14,7 +14,7 @@ export interface DiscoverItem {
  * Figma 124:1074 — "Discover Bharat" mosaic. Each tile links to a blog post or resource
  * (dev notes: per item). Item data comes from the CMS.
  */
-export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverItem; side: DiscoverItem[]; bottom: DiscoverItem[] }) {
+export function DiscoverBharat({ feature, side, bottom, copy }: { feature: DiscoverItem; side: DiscoverItem[]; bottom: DiscoverItem[]; copy?: { title: string; lead: string } }) {
   return (
     <section className={styles.section} aria-labelledby="discover-title">
       <div className={styles.outer}>
@@ -22,11 +22,10 @@ export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverIte
           <div className={styles.inner}>
             <div className={styles.head}>
               <h2 id="discover-title" className={styles.title}>
-                Discover Bharat
+                {copy?.title ?? "Discover Bharat"}
               </h2>
               <p className={styles.lead}>
-                Explore the architecture, texts, sciences, traditions, people and <br className={styles.br} />
-                stories that shaped Bharat.
+                {copy?.lead ?? "Explore the architecture, texts, sciences, traditions, people and stories that shaped Bharat."}
               </p>
             </div>
 
