@@ -5,20 +5,18 @@ import { streamHref, type Stream } from "@/content/streams";
 import styles from "./ExploreKnowledge.module.css";
 
 /** Figma 124:777 — six stream cards; the whole card is clickable (dev notes §4). */
-export function ExploreKnowledge({ streams }: { streams: Stream[] }) {
+export function ExploreKnowledge({ streams, copy }: { streams: Stream[]; copy?: { eyebrow: string; title: string; lead: string; explore: string } }) {
   return (
     <section className={styles.section} aria-labelledby="explore-knowledge-title">
       <div className={`wrap-narrow ${styles.inner}`}>
         <div className={styles.head}>
-          <Eyebrow>KNOWLEDGE STREAMS</Eyebrow>
+          <Eyebrow>{copy?.eyebrow ?? "KNOWLEDGE STREAMS"}</Eyebrow>
           <div className={styles.headRow}>
             <h2 id="explore-knowledge-title" className={styles.title}>
-              Explore the Knowledge
+              {copy?.title ?? "Explore the Knowledge"}
             </h2>
             <p className={styles.lead}>
-              Discover Indian Knowledge Systems through structured <br className={styles.br} />
-              learning across subjects, traditions, sciences, texts, <br className={styles.br} />
-              skills and ways of living.
+              {copy?.lead ?? "Discover Indian Knowledge Systems through structured learning across subjects, traditions, sciences, texts, skills and ways of living."}
             </p>
           </div>
         </div>
@@ -39,7 +37,7 @@ export function ExploreKnowledge({ streams }: { streams: Stream[] }) {
                   <p className={styles.blurb}>{s.homeBlurb}</p>
                   </div>
                   <span className={styles.explore}>
-                    Explore
+                    {copy?.explore ?? "Explore"}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/figma/icon-arrow-right-ochre.svg" alt="" width={14} height={14} />
                   </span>
