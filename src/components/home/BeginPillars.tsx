@@ -8,15 +8,15 @@ export interface PillarCard {
   links: Array<{ label: string; href: string | null }>;
 }
 
-/** Figma 124:520 — "Where would you like to begin?" with the three-pillar artwork. */
-export function BeginPillars({ cards }: { cards: PillarCard[] }) {
+/** Figma 124:520 — "{copy?.title ?? "Where would you like to begin?"}" with the three-pillar artwork. */
+export function BeginPillars({ cards, copy }: { cards: PillarCard[]; copy?: { title: string; lead: string } }) {
   return (
     <section className={styles.section} aria-labelledby="begin-title">
       <div className={`wrap ${styles.head}`}>
         <h2 id="begin-title" className={styles.title}>
           Where would you like to begin?
         </h2>
-        <p className={styles.lead}>Explore knowledge based on what you want to learn, understand or improve.</p>
+        <p className={styles.lead}>{copy?.lead ?? "Explore knowledge based on what you want to learn, understand or improve."}</p>
       </div>
 
       <div className={styles.scene}>
