@@ -20,7 +20,7 @@ type FilterKey = (typeof FILTERS)[number]["key"];
  * Figma 124:627 — "Start Learning". Chips filter client-side (dev notes §3).
  * If the LMS cannot supply popularity/new/beginner data the chips are hidden.
  */
-export function StartLearning({ courses, showFilters, copy }: { courses: CourseSummary[]; showFilters: boolean; copy?: { eyebrow: string; title: string; lead: string; filters: string[]; all: string; empty: string; noMatch: string } }) {
+export function StartLearning({ courses, showFilters, copy }: { courses: CourseSummary[]; showFilters: boolean; copy?: { eyebrow: string; title: string; lead: string; filters: string[]; all: string; empty: string; noMatch: string; hindi?: boolean } }) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const visible = useMemo(
     () => (filter === "all" ? courses : courses.filter((c) => c.tags.includes(filter))).slice(0, 4),
@@ -62,7 +62,7 @@ export function StartLearning({ courses, showFilters, copy }: { courses: CourseS
           <ul className={styles.grid}>
             {visible.map((c) => (
               <li key={c.slug}>
-                <CourseCard course={c} />
+                <CourseCard course={c} hindi={copy?.hindi} />
               </li>
             ))}
           </ul>
