@@ -6,10 +6,10 @@ import type { CourseSummary } from "@/lib/lms/types";
 import styles from "./CourseCard.module.css";
 
 /** Course Card component (Figma Home "Start Learning" cards, e.g. 124:649). Whole card is a link. */
-export function CourseCard({ course }: { course: CourseSummary }) {
+export function CourseCard({ course, hindi = false }: { course: CourseSummary; hindi?: boolean }) {
   const stream = getStream(course.stream);
   return (
-    <Link href={`/courses/${course.slug}`} className={styles.card}>
+    <Link href={`${hindi ? "/hi" : ""}/courses/${course.slug}`} className={styles.card}>
       <div className={styles.media}>
         <Image
           src={course.image}
@@ -38,7 +38,7 @@ export function CourseCard({ course }: { course: CourseSummary }) {
         </p>
         <div className={styles.footer}>
           <span className={styles.price}>{coursePrice(course)}</span>
-          <span className={styles.cta}>View Course</span>
+          <span className={styles.cta}>{hindi ? "पाठ्यक्रम देखें" : "View Course"}</span>
         </div>
       </div>
     </Link>
