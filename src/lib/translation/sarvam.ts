@@ -7,6 +7,7 @@ const MAX_MAYURA_INPUT_LENGTH = 950;
 
 // Serialize cache misses so concurrent page requests do not burst the Sarvam API.
 let sarvamRequestQueue: Promise<void> = Promise.resolve();
+let sarvamCooldownUntil = 0;
 async function runInSarvamQueue<T>(task: () => Promise<T>): Promise<T> {
   const current = sarvamRequestQueue.then(task, task);
   sarvamRequestQueue = current.then(() => undefined, () => undefined);
@@ -76,50 +77,53 @@ async function translateChunk(
   }
 
   const data = await runInSarvamQueue(async () => {
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const response = await fetch(SARVAM_TRANSLATE_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "api-subscription-key": apiKey,
-        },
-        body: JSON.stringify({
-          input,
-          source_language_code: sourceLanguage,
-          target_language_code: targetLanguage,
-          model: "mayura:v1",
-          mode: "formal",
-          numerals_format: "international",
-        }),
-      });
+    if (Date.now() < sarvamCooldownUntil) {
+      throw new Error("Sarvam is temporarily rate-limited; skipping translation during cooldown.");
+    }
 
-      if (response.ok) {
-        return (await response.json()) as SarvamTranslateResponse;
-      }
+    const response = await fetch(SARVAM_TRANSLATE_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "api-subscription-key": apiKey,
+      },
+      body: JSON.stringify({
+        input,
+        source_language_code: sourceLanguage,
+        target_language_code: targetLanguage,
+        model: "mayura:v1",
+        mode: "formal",
+        numerals_format: "international",
+      }),
+    });
 
+    if (!response.ok) {
       const errorBody = await response.text().catch(() => "");
       console.error("[sarvam] Translation request failed", {
         status: response.status,
         body: errorBody.slice(0, 500),
-        attempt: attempt + 1,
       });
 
-      if (response.status !== 429 || attempt === 2) {
-        throw new Error(
-          response.status === 403
-            ? "Sarvam rejected the API key. Verify SARVAM_API_KEY."
-            : response.status === 429
-              ? "Sarvam rate limit reached after retries. Please retry later."
-              : `Sarvam translation failed with status ${response.status}.`
-        );
+      if (response.status === 429) {
+        const retryAfter = Number(response.headers.get("retry-after"));
+        // If Sarvam does not specify a reset time, pause calls for one minute
+        // rather than making every queued text wait through repeated retries.
+        const cooldownMs = Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, 15 * 60 * 1000)
+          : 60 * 1000;
+        sarvamCooldownUntil = Date.now() + cooldownMs;
       }
 
-      const retryAfter = Number(response.headers.get("retry-after"));
-      await wait(Number.isFinite(retryAfter) && retryAfter > 0
-        ? Math.min(retryAfter * 1000, 15000)
-        : 1500 * (attempt + 1));
+      throw new Error(
+        response.status === 403
+          ? "Sarvam rejected the API key. Verify SARVAM_API_KEY."
+          : response.status === 429
+            ? "Sarvam rate limit reached. Translation paused temporarily."
+            : `Sarvam translation failed with status ${response.status}.`
+      );
     }
-    throw new Error("Sarvam translation retries exhausted.");
+
+    return (await response.json()) as SarvamTranslateResponse;
   });
 
   if (!data.translated_text?.trim()) {
