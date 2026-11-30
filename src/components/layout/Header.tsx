@@ -112,6 +112,8 @@ function MobileCategoryIcon({
 
 export function Header() {
   const pathname = usePathname() ?? "/";
+  const isHindi = pathname === "/hi" || pathname.startsWith("/hi/");
+  const localizeHref = (href: string) => isHindi ? `/hi${href === "/" ? "" : href}` : href;
   const copy = useHindiTranslations(HEADER_COPY);
 
   const [scrolled, setScrolled] = useState(false);
@@ -272,7 +274,7 @@ export function Header() {
         <div className={`wrap ${styles.bar}`}>
           {/* Logo */}
           <Link
-            href="/"
+            href={localizeHref("/")}
             className={styles.logo}
             aria-label="Brahm Varchas — home"
           >
@@ -342,7 +344,7 @@ export function Header() {
             {PRIMARY_NAV.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localizeHref(item.href)}
                 className={`${styles.navLink} ${
                   isActive(item.href) ? styles.navLinkActive : ""
                 }`}
@@ -381,7 +383,7 @@ export function Header() {
             </a>
 
             <ButtonLink
-              href="/membership"
+              href={localizeHref("/membership")}
               size="sm"
               className={styles.desktopOnly}
             >
@@ -547,10 +549,10 @@ export function Header() {
                             {liveCategories.map((category) => (
                               <li key={category.slug}>
                                 <Link
-                                  href={categoryHref(
+                                  href={localizeHref(categoryHref(
                                     stream.slug,
                                     category.slug
-                                  )}
+                                  ))}
                                   className={styles.mobileCategoryLink}
                                   onClick={closeDrawer}
                                 >
@@ -584,7 +586,7 @@ export function Header() {
                             {/* Explore button after categories */}
                             <li>
                               <Link
-                                href={streamHref(stream.slug)}
+                                href={localizeHref(streamHref(stream.slug))}
                                 className={styles.mobileExploreLink}
                                 onClick={closeDrawer}
                               >
