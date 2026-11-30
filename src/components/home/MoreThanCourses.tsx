@@ -11,16 +11,16 @@ export interface FormatItem {
 }
 
 /** Figma 124:1136 — "More than Courses". Items link to /resources filtered by format (dev notes). */
-export function MoreThanCourses({ items }: { items: FormatItem[] }) {
+export function MoreThanCourses({ items, copy }: { items: FormatItem[]; copy?: { title: string; cta: string } }) {
   return (
     <section className={styles.section} aria-labelledby="more-title">
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.head}>
           <h2 id="more-title" className={styles.title}>
-            More than Courses
+            {copy?.title ?? "More than Courses"}
           </h2>
           <ButtonLink href="/resources" variant="secondary">
-            Explore Resources
+            {copy?.cta ?? "Explore Resources"}
           </ButtonLink>
         </div>
         <ul className={styles.row}>
