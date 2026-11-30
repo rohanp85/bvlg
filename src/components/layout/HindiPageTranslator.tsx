@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const CACHE_KEY = "bv-hi-page-translations-v2";
-const BATCH_SIZE = 20
+const BATCH_SIZE = 20;
 const ATTRIBUTES = ["aria-label", "placeholder", "title", "alt"] as const;
 const SKIP_TAGS = new Set([
   "SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG", "PATH",
