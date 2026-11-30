@@ -7,6 +7,7 @@ import Script from "next/script";
 // import { ChetanLauncher } from "@/components/layout/ChetanLauncher";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { LocaleDocument } from "@/components/layout/LocaleDocument";
 import ContentProtection from "@/components/security/ContentProtection";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SITE } from "@/content/site";
@@ -88,6 +89,7 @@ export default function RootLayout({
       className={`${lato.variable} ${devanagari.variable}`}
     >
       <body>
+        <LocaleDocument />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
