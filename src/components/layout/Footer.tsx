@@ -1,11 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import { FOOTER_GROUPS, SITE, SOCIAL_LINKS } from "@/content/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { NewsletterForm } from "./NewsletterForm";
 import styles from "./Footer.module.css";
+import { useHindiTranslations } from "@/hooks/useHindiTranslations";
+
+const FOOTER_COPY = [
+  "Stay connected",
+  "Join us for new courses, knowledge resources, live sessions and occasional updates.",
+  "No clutter. Just thoughtful updates from Brahm Varchas.",
+  "Translate Knowledge → Transform Society",
+] as const;
 
 /** Figma 124:1323 "Footer" — identical on every page. */
 export function Footer() {
+  const copy = useHindiTranslations(FOOTER_COPY);
   const socials = SOCIAL_LINKS.filter((s) => Boolean(s.href));
   // dev notes §4: show the Subscribe form only when the email platform (LMS) is connected.
   const newsletterEnabled = Boolean(process.env.NEWSLETTER_SIGNUP_URL);
@@ -27,10 +38,10 @@ export function Footer() {
           </div>
 
           <div className={styles.newsletter}>
-            <h2 className={styles.newsTitle}>Stay connected</h2>
-            <p className={styles.newsText}>Join us for new courses, knowledge resources, live sessions and occasional updates.</p>
+            <h2 className={styles.newsTitle}>{copy[0]}</h2>
+            <p className={styles.newsText}>{copy[1]}</p>
            <NewsletterForm />
-            <p className={styles.newsNote}>No clutter. Just thoughtful updates from Brahm Varchas.</p>
+            <p className={styles.newsNote}>{copy[2]}</p>
             {socials.length > 0 && (
               <ul className={styles.socials}>
                 {socials.map((s) => (
@@ -82,7 +93,7 @@ export function Footer() {
 
           <div className={styles.utility}>
             <LanguageToggle tone="footer" />
-            <p className={styles.copy}>Translate Knowledge → Transform Society</p>
+            <p className={styles.copy}>{copy[3]}</p>
           </div>
         </div>
       </div>
