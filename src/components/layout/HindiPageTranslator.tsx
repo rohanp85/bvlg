@@ -50,7 +50,7 @@ export function HindiPageTranslator() {
     let processing = false;
     let failed = false;
     const cache = readCache();
-    const pending = new Map<string, Text>();
+    const pending = new Map<string, Node[]>();
     const translatedNodes = new WeakMap<Text, string>();
     const translatedAttributes = new WeakMap<Element, Map<string, string>>();
 
@@ -74,7 +74,7 @@ export function HindiPageTranslator() {
           translatedNodes.set(node, node.data);
           return;
         }
-        pending.set(key, node);
+        pending.set(key, [...(pending.get(key) ?? []), node]);
         return;
       }
 
@@ -88,7 +88,7 @@ export function HindiPageTranslator() {
             root.setAttribute(name, cache[key]);
             rememberAttribute(root, name, cache[key]);
           } else {
-            pending.set(key, root as unknown as Text);
+            pending.set(key, [...(pending.get(key) ?? []), root]);
           }
         }
       }
@@ -127,20 +127,23 @@ export function HindiPageTranslator() {
           }
           result.translations.forEach((translated, index) => {
             if (typeof translated !== "string" || !translated.trim()) return;
-            const [key, node] = entries[index];
+            const [key, nodes] = entries[index];
             cache[key] = translated;
-            if (node.isConnected && node.nodeType === Node.TEXT_NODE) {
-              const original = node.data;
-              const start = original.match(/^\s*/)?.[0] ?? "";
-              const end = original.match(/\s*$/)?.[0] ?? "";
-              node.data = start + translated + end;
-              translatedNodes.set(node, node.data);
-            } else if (node.isConnected) {
-              const element = node as unknown as Element;
-              for (const name of ATTRIBUTES) {
-                if (element.getAttribute(name)?.trim() === key) {
-                  element.setAttribute(name, translated);
-                  rememberAttribute(element, name, translated);
+            for (const node of nodes) {
+              if (!node.isConnected) continue;
+              if (node.nodeType === Node.TEXT_NODE) {
+                const textNode = node as Text;
+                const original = textNode.data;
+                const start = original.match(/^\\s*/)?.[0] ?? "";
+                const end = original.match(/\\s*$/)?.[0] ?? "";
+                textNode.data = start + translated + end;
+                translatedNodes.set(textNode, textNode.data);
+              } else if (node instanceof Element) {
+                for (const name of ATTRIBUTES) {
+                  if (node.getAttribute(name)?.trim() === key) {
+                    node.setAttribute(name, translated);
+                    rememberAttribute(node, name, translated);
+                  }
                 }
               }
             }
