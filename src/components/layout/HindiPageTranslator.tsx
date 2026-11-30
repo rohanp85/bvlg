@@ -125,11 +125,16 @@ export function HindiPageTranslator() {
           if (!Array.isArray(result.translations) || result.translations.length !== entries.length) {
             throw new Error("Invalid translation response");
           }
+          let batchHasUntranslatedText = false;
           result.translations.forEach((translated, index) => {
-            if (typeof translated !== "string" || !translated.trim()) return;
+            if (typeof translated !== "string" || !translated.trim()) {
+              batchHasUntranslatedText = true;
+              return;
+            }
             const [key, nodes] = entries[index];
             if (translated.trim() === key && isEnglishText(key)) {
-              throw new Error("Sarvam returned the original English text; translation has been paused.");
+              batchHasUntranslatedText = true;
+              return;
             }
             cache[key] = translated;
             for (const node of nodes) {
@@ -137,8 +142,8 @@ export function HindiPageTranslator() {
               if (node.nodeType === Node.TEXT_NODE) {
                 const textNode = node as Text;
                 const original = textNode.data;
-                const start = original.match(/^\\s*/)?.[0] ?? "";
-                const end = original.match(/\\s*$/)?.[0] ?? "";
+                const start = original.match(/^\s*/)?.[0] ?? "";
+                const end = original.match(/\s*$/)?.[0] ?? "";
                 textNode.data = start + translated + end;
                 translatedNodes.set(textNode, textNode.data);
               } else if (node instanceof Element) {
@@ -152,6 +157,9 @@ export function HindiPageTranslator() {
             }
           });
           writeCache(cache);
+          if (batchHasUntranslatedText) {
+            throw new Error("Some text could not be translated; remaining text will keep its English fallback.");
+          }
         }
       } catch (error) {
         failed = true;
