@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   description:
     "Read the Refund Policy for courses.brahmvarchas.org, including our policy for digital products and how to contact us for assistance.",
   alternates: {
-    canonical: "/refundpolicy",
+    canonical: "/refund-policy",
+    languages: { en: "/refund-policy", hi: "/hi/refund-policy", "x-default": "/refund-policy" },
   },
 };
 
