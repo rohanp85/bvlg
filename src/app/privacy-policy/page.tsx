@@ -9,7 +9,10 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Read the Privacy Policy of Brahm Varchas Shiksha, including information collection, use, sharing, user rights, data protection and country-specific privacy rights.",
-  alternates: { canonical: "/privacypolicy" },
+  alternates: {
+    canonical: "/privacy-policy",
+    languages: { en: "/privacy-policy", hi: "/hi/privacy-policy", "x-default": "/privacy-policy" },
+  },
 };
 
 function Section({
