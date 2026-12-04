@@ -164,7 +164,7 @@ export function ContactForm() {
         </label>
         {err("consent") && (
           <p id="f-consent-error" className={styles.error}>
-            {err("consent")}
+            {isHindi ? "कृपया आगे बढ़ने से पहले सहमति दें।" : err("consent")}
           </p>
         )}
       </div>
