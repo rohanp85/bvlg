@@ -323,7 +323,7 @@ export function ResourcesHub({
         <Row
           id="films-videos"
           tone="white"
-          eyebrow="VIDEO"
+          eyebrow={isHindi ? "वीडियो" : "VIDEO"}
           title={isHindi ? "ज्ञानवर्धक वीडियो" : "Knowledge Videos"}
           text={isHindi ? "हिन्दी और अंग्रेज़ी में निःशुल्क देखें।" : "Free to watch, in Hindi and English."}
           link={{
@@ -407,7 +407,7 @@ export function ResourcesHub({
           tone="cream"
           eyebrow={
             <>
-              BLOGS · <span lang="hi">उपयोजित लेखन</span>
+              {isHindi ? "लेख · उपयोजित लेखन" : <>BLOGS · <span lang="hi">उपयोजित लेखन</span></>}
             </>
           }
           title={isHindi ? "ब्लॉग" : "Blogs"}
@@ -426,7 +426,7 @@ export function ResourcesHub({
 <Row
   id="podcasts"
   tone="white"
-  eyebrow="OPEN INTERACTIONS"
+  eyebrow={isHindi ? "खुले संवाद" : "OPEN INTERACTIONS"}
   title={isHindi ? "संवाद में ब्रह्मवर्चस" : "Brahm Varchas in Conversation"}
   text={isHindi ? "भारतीय ज्ञान प्रणालियों और पद्धतियों पर पूर्वपक्ष एवं विस्तृत चर्चाएँ" : "Purva Paksha and detailed discussions on Bhartiya knowledge systems and methods"}
 >
@@ -519,7 +519,7 @@ export function ResourcesHub({
         <Row
           id="articles-essays"
           tone="white"
-          eyebrow="ARTICLE - ESSAYS"
+          eyebrow={isHindi ? "लेख और निबंध" : "ARTICLE - ESSAYS"}
           title={isHindi ? "लेख और निबंध" : "Article - Essays"}
           text={isHindi ? "हमारे पाठ्यक्रमों और अध्ययन यात्राओं से निःशुल्क निबंध।" : "Free essays from our courses and learning paths."}
           link={{
@@ -564,7 +564,7 @@ export function ResourcesHub({
         <Row
           id="e-library"
           tone="cream"
-          eyebrow="E-LIBRARY"
+          eyebrow={isHindi ? "ई-पुस्तकालय" : "E-LIBRARY"}
           title={isHindi ? "ई-पुस्तकें" : "e-Books"}
           text={
             [
@@ -599,7 +599,7 @@ export function ResourcesHub({
       <Row
           id="live-sessions"
           tone="cream"
-          eyebrow="LIVE SESSIONS"
+          eyebrow={isHindi ? "लाइव सत्र" : "LIVE SESSIONS"}
           title={isHindi ? "हमारे शिक्षकों के साथ लाइव सीखें" : "Learn live with our teachers"}
           text={isHindi ? "कार्यशालाएँ और गहन शिक्षण सत्र। तिथियाँ प्रत्येक सत्र के पृष्ठ पर घोषित की जाती हैं।" : "Workshops and learning intensives. Dates are announced on each session page."}
          
