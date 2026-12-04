@@ -10,7 +10,7 @@ import {
 import { getPath } from "@/content/paths";
 import { cardOf, getBlogPosts, newestFirst } from "@/lib/blog";
 import { getCatalogue } from "@/lib/lms";
-import { getLocalizedAlternates, getSiteLocale } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, translateStructuredDataToHindi } from "@/lib/i18n/server";
 import { getLatestYouTubeVideos } from "@/lib/youtube";
 import { getPodcasts } from "@/lib/podcasts";
 import { getLiveSessions } from "@/lib/live-sessions";
@@ -78,7 +78,7 @@ async function ResourcesContent() {
 
   const path = getPath("india-of-temples");
 
-  const data: ResourcesData = {
+  let data: ResourcesData = {
     films: free.filter(
       (course) =>
         course.format === "short-film-animation" ||
@@ -115,6 +115,10 @@ async function ResourcesContent() {
         }
       : null,
   };
+
+  if (await getSiteLocale() === "hi") {
+    data = await translateStructuredDataToHindi(data);
+  }
 
   return <ResourcesHubWithParams data={data} />;
 }
