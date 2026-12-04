@@ -171,7 +171,7 @@ const HINDI_COPY: Record<string, string> = {
   "UNDERSTANDING RP": "RP को समझें",
   "Did you know that Ayurveda has a dedicated shastric text for maintaining health for a woman?": "क्या आप जानते हैं कि आयुर्वेद में महिलाओं के स्वास्थ्य-संरक्षण के लिए विशेष शास्त्रीय निर्देश उपलब्ध हैं?",
   "1 · THE SHASTRA": "1 · शास्त्र",
-  "Three source texts, from RP course Unit 1, LM1": "RP पाठ्यक्रम की इकाई 1, LM1 के तीन मूल ग्रंथ",
+  "{t("Three source texts, from RP course Unit 1, LM1")}": "RP पाठ्यक्रम की इकाई 1, LM1 के तीन मूल ग्रंथ",
   "2 · PAINFUL PERIODS": "2 · पीड़ादायक मासिक धर्म",
   "Understanding menstrual cramps": "मासिक धर्म के दर्द को समझें",
   "3 · THE COURSE": "3 · पाठ्यक्रम",
@@ -586,7 +586,7 @@ export function RajaswalaParicharya() {
               <div className={styles.crampsGif}>
                 <img
                   src="/figma/rp-cramps-01.gif"
-                  alt="Understanding menstrual cramps"
+                  alt={t("Understanding menstrual cramps")}
                 />
               </div>
             </article>
@@ -598,7 +598,7 @@ export function RajaswalaParicharya() {
                 <div className={styles.courseCardImage}>
                   <img
                     src="/figma/rp-cou.png"
-                    alt="Rajaswala Paricharya online course"
+                    alt={t("Rajaswala Paricharya online course")}
                   />
                 </div>
 
@@ -936,7 +936,7 @@ export function RajaswalaParicharya() {
             >
               <img
                 src="/figma/about-collage-2.png"
-                alt="Care for my health learning path"
+                alt={t("Care for my health learning path")}
               />
             </Link>
 
