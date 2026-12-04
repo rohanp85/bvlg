@@ -9,6 +9,7 @@ import { Arrow, ButtonLink } from "@/components/ui/Button";
 import { ABOUT } from "@/content/about";
 import { coursePrice } from "@/lib/format";
 import { getCatalogCourse } from "@/lib/lms";
+import { HindiContent } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -42,6 +43,7 @@ export default async function AboutPage() {
   const lessonHref = `/courses/${how.lesson.slug}`;
 
   return (
+    <HindiContent>
     <>
       <section className={s.hero} aria-labelledby="about-title">
         <div className={`wrap ${s.heroInner}`}>
@@ -473,5 +475,6 @@ export default async function AboutPage() {
         </div>
       </section>
     </>
+    </HindiContent>
   );
 }
