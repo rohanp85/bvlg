@@ -9,7 +9,10 @@ export const metadata: Metadata = {
   title: "Terms of Use",
   description:
     "Read the Terms of Use for Brahmvarchas, including access and registration, permitted use, intellectual property, payments and refunds, code of conduct, liability and governing law.",
-  alternates: { canonical: "/terms-of-use" },
+  alternates: {
+    canonical: "/terms-of-use",
+    languages: { en: "/terms-of-use", hi: "/hi/terms-of-use", "x-default": "/terms-of-use" },
+  },
 };
 
 type SectionProps = {
