@@ -379,7 +379,7 @@ export function RajaswalaParicharya() {
                   href={href(LINKS.course)}
                   className={styles.primaryButton}
                 >
-                  Explore the online course
+                  {t("Explore the online course")}
                   <ArrowRight size={16} />
                 </Link>
 
@@ -500,9 +500,7 @@ export function RajaswalaParicharya() {
               <strong>~20%</strong>
               <h3>{t("Corporate")}</h3>
               <p>
-                of women in India experience severe menopausal
-                and transitional symptoms. Around 66.7% report
-                moderate symptoms and 13.3% report mild symptoms.
+                {isHindi ? "भारत में महिलाओं को रजोनिवृत्ति और संक्रमण काल के गंभीर लक्षण अनुभव होते हैं। लगभग 66.7% महिलाएँ मध्यम और 13.3% हल्के लक्षण बताती हैं।" : "of women in India experience severe menopausal and transitional symptoms. Around 66.7% report moderate symptoms and 13.3% report mild symptoms."}
               </p>
             </div>
 
@@ -510,8 +508,7 @@ export function RajaswalaParicharya() {
               <strong>Up to 54.6%</strong>
               <h3>{t("College / University")}</h3>
               <p>
-                of university students miss at least one class
-                per menstrual cycle due to pain.
+                {isHindi ? "विश्वविद्यालय की छात्राओं में से कुछ मासिक चक्र के दौरान दर्द के कारण कम-से-कम एक कक्षा छोड़ती हैं।" : "of university students miss at least one class per menstrual cycle due to pain."}
               </p>
             </div>
 
@@ -519,8 +516,7 @@ export function RajaswalaParicharya() {
               <strong>70.2 to 80%</strong>
               <h3>{t("School")}</h3>
               <p>
-                of school-going and adolescent girls in India
-                suffer from menstrual cramps (dysmenorrhea).
+                {isHindi ? "भारत में स्कूल जाने वाली और किशोरियों में मासिक धर्म के दौरान ऐंठन (डिसमेनोरिया) की समस्या देखी जाती है।" : "of school-going and adolescent girls in India suffer from menstrual cramps (dysmenorrhea)."
               </p>
             </div>
           </div>
@@ -832,16 +828,16 @@ export function RajaswalaParicharya() {
             <div className={styles.comicsPreview}>
   <iframe
     src="/scorm/rp-comics-preview/res/index.html"
-    title="Rajaswala Paricharya Comic Preview"
+    title={t("Rajaswala Paricharya")}
     className={styles.flipbookFrame}
     allowFullScreen
     loading="lazy"
   />
 
   {/* <div className={styles.comicsFloatingNote}>
-    <strong>Preview the RP Comics flipbook</strong>
+    <strong>{t("Preview the RP Comics flipbook")}</strong>
     <span>
-      Explore the digital comic preview.
+      {t("Explore the digital comic preview.")}
     </span>
   </div> */}
 </div>
@@ -857,23 +853,21 @@ export function RajaswalaParicharya() {
                 <li>
                   <Check size={16} />
                   <span>
-                    One product for individual copies, for
-                    parents and families.
+                    {t("One product for individual copies, for parents and families.")}
                   </span>
                 </li>
 
                 <li>
                   <Check size={16} />
                   <span>
-                    Bulk orders for schools and institutions.
+                    {t("Bulk orders for schools and institutions.")}
                   </span>
                 </li>
 
                 <li>
                   <Check size={16} />
                   <span>
-                    Preview the comic, then pre-order through
-                    the digital flipbook.
+                    {t("Preview the comic, then pre-order through the digital flipbook.")}
                   </span>
                 </li>
               </ul>
@@ -882,7 +876,7 @@ export function RajaswalaParicharya() {
                 href={href(LINKS.comics)}
                 className={styles.primaryButton}
               >
-                Visit the RP Comics page
+                {t("Visit the RP Comics page")}
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -905,7 +899,7 @@ export function RajaswalaParicharya() {
               href={href(LINKS.workshop)}
               className={styles.finalPrimary}
             >
-              Request an institutional workshop
+              {t("Request an institutional workshop")}
             </Link>
 
             <Link
@@ -919,7 +913,7 @@ export function RajaswalaParicharya() {
               href={href(LINKS.mailingList)}
               className={styles.finalSecondary}
             >
-              Join the RP mailing list
+              {t("Join the RP mailing list")}
             </Link>
           </div>
 
@@ -927,7 +921,7 @@ export function RajaswalaParicharya() {
             href={href(LINKS.comics)}
             className={styles.parentsLink}
           >
-            Parents and educators: explore RP Comics
+            {t("Parents and educators: explore RP Comics")}
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -957,26 +951,23 @@ export function RajaswalaParicharya() {
                 <span className={styles.carePathIcons}>
   <img
     src="/figma/stream-art-swasthya.png"
-    alt="Health"
+    alt={t("Health")}
   />
   <img
     src="/figma/stream-art-dharma.png"
-    alt="Ayurveda"
+    alt={t("Ayurveda")}
   />
 </span>
 
                 <span>
-                  HEALTH | AYURVEDA + VIRTUE | CIVILISATION
-                  · 3 STEPS · ENGLISH & HINDI
+                  {t("HEALTH | AYURVEDA + VIRTUE | CIVILISATION · 3 STEPS · ENGLISH & HINDI")}
                 </span>
               </div>
 
               <h3>{t("Care for my health")}</h3>
 
               <p>
-                Care for your body and your child through
-                each stage: menstruation, pregnancy and
-                early motherhood.
+                {t("Care for your body and your child through each stage: menstruation, pregnancy and early motherhood.")}
               </p>
 
               <div className={styles.careSteps}>
@@ -992,7 +983,7 @@ export function RajaswalaParicharya() {
                   <span className={styles.stepNumber}>2</span>
 
                   <span>
-                    Vedic Garbha Vigyan [Encyclopedia]
+                    {t("Vedic Garbha Vigyan [Encyclopedia]")}
                   </span>
 
                   <small>{isHindi ? "ई-पुस्तक · ₹251" : "E-book · ₹251"}</small>
@@ -1002,7 +993,7 @@ export function RajaswalaParicharya() {
                   <span className={styles.stepNumber}>3</span>
 
                   <span>
-                    Holistic Parenting – 0 to 5 years
+                    {t("Holistic Parenting – 0 to 5 years")}
                   </span>
 
                   <small>{isHindi ? "ई-लर्निंग · ₹551" : "E-Learning · ₹551"}</small>
