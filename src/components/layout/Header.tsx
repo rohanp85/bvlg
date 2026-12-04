@@ -582,11 +582,11 @@ export function Header() {
                             {/* Explore button after categories */}
                             <li>
                               <Link
-                                href={streamHref(stream.slug)}
+                                href={href(streamHref(stream.slug))}
                                 className={styles.mobileExploreLink}
                                 onClick={closeDrawer}
                               >
-                                Explore {stream.shortEn}
+                                {isHindi ? "देखें" : "Explore"} {isHindi ? stream.nameHi : stream.shortEn}
                                 <span aria-hidden="true">→</span>
                               </Link>
                             </li>
