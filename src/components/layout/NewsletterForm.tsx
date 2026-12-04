@@ -31,7 +31,7 @@ export function NewsletterForm() {
       form.reset();
     } catch (err) {
       setState("error");
-      setMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setMessage(err instanceof Error ? err.message : (isHindi ? "कुछ समस्या हुई। कृपया पुनः प्रयास करें।" : "Something went wrong. Please try again."));
     }
   }
 
