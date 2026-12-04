@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import localFont from "next/font/local";
-
 import Script from "next/script";
+import { headers } from "next/headers";
 
-// import { ChetanLauncher } from "@/components/layout/ChetanLauncher";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { LocaleDocument } from "@/components/layout/LocaleDocument";
-import ContentProtection from "@/components/security/ContentProtection";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SITE } from "@/content/site";
 
@@ -51,24 +48,19 @@ const devanagari = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-
   title: {
     default: "Brahm Varchas — Indian Knowledge Systems, made for today",
     template: "%s | Brahm Varchas",
   },
-
   description: SITE.description,
-
   alternates: {
     canonical: "/",
   },
-
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
     apple: "/favicon.ico",
   },
-
   openGraph: {
     siteName: SITE.name,
     type: "website",
@@ -80,18 +72,17 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: LayoutProps<"/">) {
+  const requestHeaders = await headers();
+  const locale = requestHeaders.get("x-site-locale") === "hi" ? "hi" : "en";
+
   return (
-    <html lang="en" className={`${lato.variable} ${devanagari.variable}`}>
-      <head />
+    <html lang={locale} className={`${lato.variable} ${devanagari.variable}`}>
       <body>
-        <Suspense fallback={null}>
-          <LocaleDocument />
-        </Suspense>
         <a href="#main" className="skip-link">
-          Skip to content
+          {locale === "hi" ? "मुख्य सामग्री पर जाएँ" : "Skip to content"}
         </a>
 
         <Suspense fallback={null}>
@@ -101,14 +92,8 @@ export default function RootLayout({
         <main id="main">{children}</main>
 
         <Footer />
+        <WhatsAppButton />
 
-        {/* Old Chetan Launcher disabled */}
-        {/* <ChetanLauncher /> */}
-
-        {/* WhatsApp Button */}
-<WhatsAppButton />
-
-        {/* New Chatbot */}
         <Script
           src="https://learning.brahmvarchas.org/site-assistant.js"
           data-key="vak_pub_2a384342ba042a72864f83f227f4501dca4737fe505751e1"
