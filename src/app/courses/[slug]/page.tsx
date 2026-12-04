@@ -130,7 +130,8 @@ export default async function CoursePage({
 
   const { lms } = loaded;
   const requestHeaders = await headers();
-  const view = requestHeaders.get("x-site-locale") === "hi"
+  const isHindi = requestHeaders.get("x-site-locale") === "hi";
+  const view = isHindi
     ? await translateCourseViewToHindi(loaded.view)
     : loaded.view;
 
@@ -249,7 +250,7 @@ export default async function CoursePage({
           className={styles.next}
         >
           <span className={styles.cardEyebrow}>
-            NEXT IN THE SERIES
+            {isHindi ? "系列 में अगला" : "NEXT IN THE SERIES"}
           </span>
 
           <span className={styles.nextTitle}>
@@ -284,16 +285,18 @@ export default async function CoursePage({
           <Breadcrumb
             items={[
               {
-                label: "Home",
-                href: "/",
+                label: isHindi ? "मुख्य पृष्ठ" : "Home",
+                href: isHindi ? "/hi" : "/",
               },
               {
-                label: "Courses",
-                href: "/courses",
+                label: isHindi ? "पाठ्यक्रम" : "Courses",
+                href: isHindi ? "/hi/courses" : "/courses",
               },
               {
                 label: view.streamLabel,
-                href: `/courses?stream=${course.stream}`,
+                href: isHindi
+                  ? `/hi/courses?stream=${course.stream}`
+                  : `/courses?stream=${course.stream}`,
               },
               {
                 label: course.title,
@@ -322,7 +325,7 @@ export default async function CoursePage({
               unoptimized={isRemote(view.heroImage)}
               alt={
                 view.heroIsCover
-                  ? `${course.title} E-book cover`
+                  ? isHindi ? `${course.title} ई-पुस्तक कवर` : `${course.title} E-book cover`
                   : ""
               }
               fill
@@ -349,7 +352,7 @@ export default async function CoursePage({
               />
 
               <span className={styles.streamLabel}>
-                {stream.labelEn}
+                {view.streamLabel}
               </span>
 
               <span className={styles.formatPill}>
@@ -419,10 +422,12 @@ export default async function CoursePage({
             {view.series && (
               <nav
                 className={styles.series}
-                aria-label={`${view.series.name} series`}
+                aria-label={isHindi ? `${view.series.name} श्रृंखला` : `${view.series.name} series`}
               >
                 <p className={styles.seriesTitle}>
-                  {`PART OF THE ${view.series.name.toUpperCase()}${
+                  {isHindi
+                    ? `${view.series.name} श्रृंखला का भाग`
+                    : `PART OF THE ${view.series.name.toUpperCase()}${
                     /\bseries$/i.test(view.series.name)
                       ? ""
                       : " SERIES"
@@ -449,7 +454,7 @@ export default async function CoursePage({
                       ) : (
                         <span
                           className={`${styles.chip} ${styles.chipSoon}`}
-                          title="Coming soon"
+                          title={isHindi ? "जल्द आ रहा है" : "Coming soon"}
                         >
                           {`${step.number}  ${step.label}`}
                         </span>
@@ -486,14 +491,14 @@ export default async function CoursePage({
                 id="related-title"
                 className={styles.relatedTitle}
               >
-                You may also like
+                {isHindi ? "आपको ये भी पसंद आ सकते हैं" : "You may also like"}
               </h2>
 
               <Link
-                href="/courses"
+                href={isHindi ? "/hi/courses" : "/courses"}
                 className={styles.relatedLink}
               >
-                View all courses&nbsp;
+                {isHindi ? "सभी पाठ्यक्रम देखें" : "View all courses"}&nbsp;
                 <Arrow />
               </Link>
             </div>
@@ -512,8 +517,8 @@ export default async function CoursePage({
       {/* App banner */}
       <AppBanner
         tone="dark"
-        title="Walk your path, one step at a time, from your phone."
-        text="Open your next step wherever you are, and learn in English or Hindi."
+        title={isHindi ? "अपने फ़ोन से, एक-एक कदम आगे बढ़ते हुए अपनी अध्ययन यात्रा जारी रखें।" : "Walk your path, one step at a time, from your phone."}
+        text={isHindi ? "जहाँ भी हों, अगला चरण खोलें और हिंदी या अंग्रेज़ी में सीखें।" : "Open your next step wherever you are, and learn in English or Hindi."}
         screen="/figma/app-screen-path.png"
       />
     </>
