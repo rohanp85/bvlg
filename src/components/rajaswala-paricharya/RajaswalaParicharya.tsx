@@ -86,7 +86,7 @@ const OFFERINGS = [
     details:
       "A structured online learning experience introducing Rajaswala Paricharya and its application in everyday life.",
     icon: BookOpen,
-    button: "Explore the online course",
+    button: "{t("Explore the online course")}",
     href: LINKS.course,
     featured: true,
   },
@@ -143,8 +143,8 @@ const HINDI_COPY: Record<string, string> = {
   "Learning Paths": "अध्ययन यात्राएँ",
   "Rajaswala Paricharya": "रजस्वला परिचर्या",
   "LEARNING PATH · RAJASWALA PARICHARYA (RP)": "अध्ययन यात्रा · रजस्वला परिचर्या (RP)",
-  "Holistic health for women": "महिलाओं का समग्र स्वास्थ्य",
-  "with Ayurveda": "आयुर्वेद के साथ",
+  "{t("Holistic health for women")}": "महिलाओं का समग्र स्वास्थ्य",
+  "{t("with Ayurveda")}": "आयुर्वेद के साथ",
   "Individual course": "व्यक्तिगत पाठ्यक्रम",
   "for all women": "सभी महिलाओं के लिए",
   "Institutional workshops": "संस्थागत कार्यशालाएँ",
@@ -152,9 +152,9 @@ const HINDI_COPY: Record<string, string> = {
   "RP Comics": "RP कॉमिक्स",
   "for girls aged 10 to 16": "10 से 16 वर्ष की बालिकाओं के लिए",
   "Explore the online course": "ऑनलाइन पाठ्यक्रम देखें",
-  "Choose your route": "अपना मार्ग चुनें",
+  "{t("Choose your route")}": "अपना मार्ग चुनें",
   "Follow Rajaswala Paricharya": "रजस्वला परिचर्या के साथ आगे बढ़ें",
-  "Honour your cycle. Empower your journey.": "अपने चक्र का सम्मान करें। अपनी यात्रा को सशक्त बनाएँ।",
+  "{t("Honour your cycle. Empower your journey.")}": "अपने चक्र का सम्मान करें। अपनी यात्रा को सशक्त बनाएँ।",
   "Choose your learning route": "अपनी अध्ययन यात्रा चुनें",
   "Individual learners": "व्यक्तिगत शिक्षार्थी",
   "Women seeking to understand not just period care but lifelong wellness, through the online course.": "ऑनलाइन पाठ्यक्रम के माध्यम से मासिक धर्म की देखभाल के साथ आजीवन स्वास्थ्य को समझने की इच्छुक महिलाएँ।",
@@ -314,7 +314,7 @@ export function RajaswalaParicharya() {
   />
 
   <span>
-    LEARNING PATH · RAJASWALA PARICHARYA (RP)
+    {t("LEARNING PATH · RAJASWALA PARICHARYA (RP)")}
   </span>
 </div>
 
@@ -338,24 +338,24 @@ export function RajaswalaParicharya() {
                   href="#offering-course"
                   className={styles.heroHighlight}
                 >
-                  <strong>Individual course</strong>
-                  <small>for all women</small>
+                  <strong>{t("Individual course")}</strong>
+                  <small>{t("for all women")}</small>
                 </a>
 
                 <a
                   href="#offering-workshops"
                   className={styles.heroHighlight}
                 >
-                  <strong>Institutional workshops</strong>
-                  <small>for organisations</small>
+                  <strong>{t("Institutional workshops")}</strong>
+                  <small>{t("for organisations")}</small>
                 </a>
 
                 <a
                   href="#offering-comics"
                   className={styles.heroHighlight}
                 >
-                  <strong>RP Comics</strong>
-                  <small>for girls aged 10 to 16</small>
+                  <strong>{t("RP Comics")}</strong>
+                  <small>{t("for girls aged 10 to 16")}</small>
                 </a>
               </div>
 
@@ -389,7 +389,7 @@ export function RajaswalaParicharya() {
               <div className={styles.heroImageFrame}>
                 <Image
   src="/figma/rp-hero.png"
-  alt="Rajaswala Paricharya learning program"
+  alt={t("Rajaswala Paricharya learning program")}
   width={700}
   height={700}
   priority
@@ -403,7 +403,7 @@ export function RajaswalaParicharya() {
               </div>
 
               <div className={styles.heroFloatingNote}>
-                <strong>Follow Rajaswala Paricharya</strong>
+                <strong>{t("Follow Rajaswala Paricharya")}</strong>
                 <span>
                   Honour your cycle. Empower your journey.
                 </span>
@@ -428,7 +428,7 @@ export function RajaswalaParicharya() {
             <div
               className={styles.routeChips}
               role="group"
-              aria-label="Choose your learning route"
+              aria-label={t("Choose your learning route")}
             >
               {ROUTES.map((item) => (
                 <button
@@ -475,7 +475,7 @@ export function RajaswalaParicharya() {
   RP IN PRACTICE
 </span>
 
-              <h2>Rajaswala Paricharya in practice</h2>
+              <h2>{t("Rajaswala Paricharya in practice")}</h2>
             </div>
 
             <p>
@@ -487,7 +487,7 @@ export function RajaswalaParicharya() {
           <div className={styles.practiceGrid}>
             <div className={styles.practiceStat}>
               <strong>~20%</strong>
-              <h3>Corporate</h3>
+              <h3>{t("Corporate")}</h3>
               <p>
                 of women in India experience severe menopausal
                 and transitional symptoms. Around 66.7% report
@@ -497,7 +497,7 @@ export function RajaswalaParicharya() {
 
             <div className={styles.practiceStat}>
               <strong>Up to 54.6%</strong>
-              <h3>College / University</h3>
+              <h3>{t("College / University")}</h3>
               <p>
                 of university students miss at least one class
                 per menstrual cycle due to pain.
@@ -506,7 +506,7 @@ export function RajaswalaParicharya() {
 
             <div className={styles.practiceStat}>
               <strong>70.2 to 80%</strong>
-              <h3>School</h3>
+              <h3>{t("School")}</h3>
               <p>
                 of school-going and adolescent girls in India
                 suffer from menstrual cramps (dysmenorrhea).
@@ -627,7 +627,7 @@ export function RajaswalaParicharya() {
                 4 · A HEALTHY PERIOD
               </div>
 
-              <h3>Three signs of a healthy period</h3>
+              <h3>{t("Three signs of a healthy period")}</h3>
 
               <ul>
                 <li>
