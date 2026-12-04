@@ -39,7 +39,7 @@ export function MemberBand() {
                   <img src={b.icon} alt="" width={16} height={16} />
                   {b.title}
                 </p>
-                <p className={styles.benefitText}>{b.text}</p>
+                <p className={styles.benefitText}>{isHindi ? ({ "Courses and learning paths": "पाठ्यक्रम और अध्ययन यात्राएँ", "Resources rooted in Indian Knowledge Systems": "भारतीय ज्ञान परंपराओं पर आधारित संसाधन", "Be part of a growing learning movement": "बढ़ते शिक्षण अभियान का हिस्सा बनें" } as Record<string,string>)[b.text] ?? b.text : b.text}</p>
               </div>
             </li>
           ))}
