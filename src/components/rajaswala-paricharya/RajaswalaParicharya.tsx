@@ -317,7 +317,7 @@ export function RajaswalaParicharya() {
               <div className={styles.eyebrow}>
   <Image
     src="/figma/stream-art-swasthya.png"
-    alt="Swasthya"
+    alt={isHindi ? "स्वास्थ्य" : "Swasthya"}
     width={30}
     height={30}
     className={styles.eyebrowImage}
@@ -476,7 +476,7 @@ export function RajaswalaParicharya() {
           <div className={styles.practiceHeader}>
             <div>
               <span className={`${styles.eyebrow} ${styles.practiceEyebrow}`}>
-  RP IN PRACTICE
+  {t("RP IN PRACTICE")}
 </span>
 
               <h2>{t("Rajaswala Paricharya in practice")}</h2>
