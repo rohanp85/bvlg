@@ -405,7 +405,7 @@ export function ResourcesHub({
           }
           title={isHindi ? "ब्लॉग" : "Blogs"}
           text={isHindi ? "ब्रह्मवर्चस टीम के विचार और अनुभव।" : "Reflections from the Brahm Varchas team."}
-          link={{ href: "/blogs", label: isHindi ? "सभी ब्लॉग पढ़ें" : "Read all blogs" }}
+          link={{ href: href("/blogs"), label: isHindi ? "सभी लेख पढ़ें" : "Read all blogs" }}
         >
           <ul className={styles.grid2}>
             {blogs.map((post) => (
@@ -516,7 +516,7 @@ export function ResourcesHub({
           title={isHindi ? "लेख और निबंध" : "Article - Essays"}
           text={isHindi ? "हमारे पाठ्यक्रमों और अध्ययन यात्राओं से निःशुल्क निबंध।" : "Free essays from our courses and learning paths."}
           link={{
-            href: "/courses?format=articles-essays&price=free",
+            href: href("/courses?format=articles-essays&price=free"),
             label: isHindi ? "सभी देखें" : "See all",
           }}
         >
@@ -529,7 +529,7 @@ export function ResourcesHub({
 
             {data.essayPath && !needle && (
               <li className={styles.pathPanel}>
-                <p className={styles.panelEyebrow}>FROM A LEARNING PATH</p>
+                <p className={styles.panelEyebrow}>{isHindi ? "अध्ययन यात्रा से" : "FROM A LEARNING PATH"}</p>
 
                 <p className={styles.panelTitle}>
                   <span lang="hi">{data.essayPath.titleHi}</span>
@@ -573,7 +573,7 @@ export function ResourcesHub({
               .join(", ") + "."
           }
           link={{
-            href: "/courses?format=e-books",
+            href: href("/courses?format=e-books"),
             label: isHindi ? "सभी ई-पुस्तकें देखें" : "See all E-books",
           }}
         >
@@ -601,15 +601,15 @@ export function ResourcesHub({
               {live.map((session) => (
               <li key={session._id} className={styles.liveRow}>
                 <span className={styles.liveDate}>
-                  <span className={styles.liveDateLabel}>DATES</span>
-                  <span className={styles.liveDateValue}>{session.sessionDate || "TBA"}</span>
+                  <span className={styles.liveDateLabel}>{isHindi ? "तिथियाँ" : "DATES"}</span>
+                  <span className={styles.liveDateValue}>{session.sessionDate || (isHindi ? "शीघ्र घोषित होंगी" : "TBA")}</span>
                 </span>
                 <span className={styles.liveMain}>
                   <span className={styles.liveStream}>{session.category}</span>
                   <span className={styles.liveTitle}>{session.title}</span>
-                  <span className={styles.liveMeta}>{["Live session", session.language].filter(Boolean).join(" · ")}</span>
+                  <span className={styles.liveMeta}>{[(isHindi ? "लाइव सत्र" : "Live session"), session.language].filter(Boolean).join(" · ")}</span>
                 </span>
-                <span className={styles.livePrice}>{session.priceInr === 0 ? "Free" : formatInr(session.priceInr)}</span>
+                <span className={styles.livePrice}>{session.priceInr === 0 ? (isHindi ? "निःशुल्क" : "Free") : formatInr(session.priceInr)}</span>
                 <ButtonLink href={session.detailsUrl} variant="secondary" size="md" aria-label={`View details: ${session.title}`}>
                   {isHindi ? "विवरण देखें" : "View details"}&nbsp; <Arrow />
                 </ButtonLink>
