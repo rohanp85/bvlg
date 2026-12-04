@@ -13,6 +13,7 @@ import {
 import { Arrow, ButtonLink } from "@/components/ui/Button";
 import { StreamIcon } from "./StreamIcon";
 import styles from "./MegaMenu.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const STREAM_CATEGORY_ICONS: Record<string, string> = {
   "shastra-granth": "/figma/category-icon-shastra-granth.svg",
@@ -115,7 +116,7 @@ export function MegaMenu({
   onNavigate: () => void;
   onClose: () => void;
 }) {
-  const [activeSlug, setActiveSlug] = useState(
+  const { t, href, isHindi } = useSiteLocale();\n  const [activeSlug, setActiveSlug] = useState(
     () =>
       streams.find((stream) => stream.slug === "education")?.slug ??
       streams[0]?.slug ??
@@ -176,11 +177,11 @@ export function MegaMenu({
           </p>
 
           <Link
-            href="/learning-paths"
+            href={href("/learning-paths")}
             className={styles.findPath}
             onClick={onNavigate}
           >
-            Not sure where to begin?&nbsp; Find your path&nbsp;
+            {t("Not sure where to begin?")}&nbsp; {t("Find your path")}&nbsp;
             <Arrow />
           </Link>
         </div>
@@ -198,7 +199,7 @@ export function MegaMenu({
                   ref={(element) => {
                     tileRefs.current[index] = element;
                   }}
-                  href={streamHref(stream.slug)}
+                  href={href(streamHref(stream.slug))}
                   className={`${styles.tile} ${
                     isActive ? styles.tileActive : ""
                   }`}
@@ -259,7 +260,7 @@ export function MegaMenu({
               size="md"
               onClick={onNavigate}
             >
-              Explore {active.shortEn}&nbsp;
+              {isHindi ? "देखें" : "Explore"} {isHindi ? active.nameHi : active.shortEn}&nbsp;
               <Arrow />
             </ButtonLink>
           </div>
