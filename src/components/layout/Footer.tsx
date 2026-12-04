@@ -23,8 +23,8 @@ export function Footer() {
               <p className={styles.brandName}>Brahm Varchas</p>
             </div>
             <div className={styles.brandCopy}>
-              <p className={styles.brandText}>{SITE.description}</p>
-              <p className={styles.brandTag}>{SITE.tagline}</p>
+              <p className={styles.brandText}>{isHindi ? "भारतीय ज्ञान परंपराओं पर आधारित आधुनिक शिक्षण मंच, जहाँ आज के शिक्षार्थियों के लिए सुव्यवस्थित अध्ययन यात्राएँ उपलब्ध हैं।" : SITE.description}</p>
+              <p className={styles.brandTag}>{isHindi ? "ज्ञान का अनुवाद • समाज का रूपांतरण" : SITE.tagline}</p>
             </div>
           </div>
 
@@ -84,7 +84,7 @@ export function Footer() {
 
           <div className={styles.utility}>
             <LanguageToggle tone="footer" />
-            <p className={styles.copy}>Translate Knowledge → Transform Society</p>
+            <p className={styles.copy}>{isHindi ? "ज्ञान का अनुवाद → समाज का रूपांतरण" : "Translate Knowledge → Transform Society"}</p>
           </div>
         </div>
       </div>
