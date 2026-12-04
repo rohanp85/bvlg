@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { FOOTER_GROUPS, SITE, SOCIAL_LINKS } from "@/content/site";
 import { LanguageToggle } from "./LanguageToggle";
