@@ -6,7 +6,7 @@ import { cardOf, getBlogPosts, readMinutes } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blogs",
   description: "Reflections and essays from Brahm Varchas, in English and Hindi.",
-  alternates: { canonical: "/blogs" },
+  alternates: { languages: { en: "/blogs", hi: "/hi/blogs", "x-default": "/blogs" } },
 };
 
 /** Blogs listing (Figma 124:5435). Posts come from the blog CMS (Sanity, phase 2). */
