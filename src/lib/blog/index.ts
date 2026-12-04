@@ -5,6 +5,7 @@ import { sanityClient } from "@/lib/sanity";
 import { fixturesAllowed } from "@/lib/lms";
 import { DESIGN_FIXTURE_POSTS } from "./fixtures";
 import type { BlogBlock, BlogInline, BlogPost } from "./types";
+import { localizeHref } from "@/lib/i18n/dictionary";
 
 export type { BlogBlock, BlogInline, BlogPost } from "./types";
 
@@ -382,7 +383,11 @@ export async function translateBlogPostToHindi(post: BlogPost): Promise<BlogPost
     switch (block.type) {
       case "p": {
         if (block.children?.length) {
-          const children = block.children.map((child) => ({ ...child }));
+          const children = block.children.map((child) =>
+            child.type === "link"
+              ? { ...child, href: localizeHref(child.href, "hi") }
+              : { ...child },
+          );
           children.forEach((child, index) => add(child.text, (next) => { children[index].text = next; }));
           return { ...block, children, text: "" };
         }
@@ -427,7 +432,7 @@ export async function translateBlogPostToHindi(post: BlogPost): Promise<BlogPost
     const title = output[0] ?? post.title;
     const excerpt = output[1] ?? post.excerpt;
     output.slice(2).forEach((value, index) => slots[index]?.(value));
-    return { ...post, title, excerpt, body: body as BlogBlock[] };
+    return { ...post, title, excerpt, language: "hi", body: body as BlogBlock[] };
   } catch (error) {
     console.warn("[blog] Hindi translation unavailable; showing source content.", error);
     return post;
