@@ -12,12 +12,13 @@ export interface PillarCard {
 }
 
 /** Figma 124:520 — "{isHindi ? "आप कहाँ से शुरुआत करना चाहेंगे?" : "Where would you like to begin?"}" with the three-pillar artwork. */
-export function BeginPillars({ cards }: { cards: PillarCard[] }) {\n  const { isHindi, href } = useSiteLocale();
+export function BeginPillars({ cards }: { cards: PillarCard[] }) {
+  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="begin-title">
       <div className={`wrap ${styles.head}`}>
         <h2 id="begin-title" className={styles.title}>
-          Where would you like to begin?
+          {isHindi ? "आप कहाँ से शुरुआत करना चाहेंगे?" : "Where would you like to begin?"}
         </h2>
         <p className={styles.lead}>{isHindi ? "जिस विषय को आप सीखना, समझना या बेहतर बनाना चाहते हैं, उसके अनुसार ज्ञान का अन्वेषण करें।" : "Explore knowledge based on what you want to learn, understand or improve."}</p>
       </div>
