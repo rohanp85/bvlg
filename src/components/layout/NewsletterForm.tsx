@@ -38,7 +38,7 @@ export function NewsletterForm() {
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate={false}>
       <label htmlFor="footer-email" className="visually-hidden">
-        ईमेल पता
+        {isHindi ? "ईमेल पता" : "Email address"}
       </label>
       <input
         id="footer-email"
@@ -51,7 +51,7 @@ export function NewsletterForm() {
         disabled={state === "sending"}
       />
       <button type="submit" className={styles.subscribe} disabled={state === "sending"}>
-        Subscribe
+        {state === "sending" ? (isHindi ? "भेज रहे हैं..." : "Subscribing...") : (isHindi ? "सदस्यता लें" : "Subscribe")}
       </button>
       <p className={styles.formStatus} role="status" aria-live="polite">
         {message}
