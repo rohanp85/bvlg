@@ -16,6 +16,7 @@ import { CATEGORIES } from "@/content/categories";
 import { findSeriesForCourse } from "@/content/series";
 import { getStream } from "@/content/streams";
 import { coursePrice, isFree } from "@/lib/format";
+import { localizeHref } from "@/lib/i18n/dictionary";
 
 import {
   htmlToItems,
@@ -771,14 +772,19 @@ export async function translateCourseViewToHindi(view: CourseView): Promise<Cour
     ...view.series,
     name: view.series.name,
     steps: view.series.steps.map((step) => {
-      const item = { ...step };
+      const item = {
+        ...step,
+        href: step.href ? localizeHref(step.href, "hi") : null,
+      };
       add(item.label, (value) => { item.label = value; });
       return item;
     }),
   } : null;
   if (series) add(series.name, (value) => { series.name = value; });
 
-  const next = view.next ? { ...view.next } : null;
+  const next = view.next
+    ? { ...view.next, href: localizeHref(view.next.href, "hi") }
+    : null;
   if (next) {
     add(next.title, (value) => { next.title = value; });
     add(next.meta, (value) => { next.meta = value; });
@@ -834,17 +840,27 @@ export async function translateCourseViewToHindi(view: CourseView): Promise<Cour
     const translatedTabs = await Promise.all(tabs.map(async (tab, index) => {
       if (!tab.html?.trim()) return tab;
       try {
+        const translatedHtml = await translateText(tab.html, {
+          sourceLanguage: "en",
+          targetLanguage: "hi",
+          mimeType: "text/html",
+        });
         return {
           ...tab,
-          html: await translateText(tab.html, {
-            sourceLanguage: "en",
-            targetLanguage: "hi",
-            mimeType: "text/html",
-          }),
+          html: translatedHtml.replace(
+            /\\bhref=(["'])(\\/(?!\\/)[^"']*)\\1/gi,
+            (_match, quote: string, href: string) => `href=${quote}${localizeHref(href, "hi")}${quote}`,
+          ),
         };
       } catch (error) {
         console.warn("[course] HTML translation unavailable for tab", index, error);
-        return tab;
+        return {
+          ...tab,
+          html: tab.html?.replace(
+            /\\bhref=(["'])(\\/(?!\\/)[^"']*)\\1/gi,
+            (_match, quote: string, href: string) => `href=${quote}${localizeHref(href, "hi")}${quote}`,
+          ),
+        };
       }
     }));
 
@@ -865,6 +881,6 @@ export async function translateCourseViewToHindi(view: CourseView): Promise<Cour
     };
   } catch (error) {
     console.warn("[course] Hindi translation unavailable; showing source content.", error);
-    return view;
+    return { ...view, series, next };
   }
 }
