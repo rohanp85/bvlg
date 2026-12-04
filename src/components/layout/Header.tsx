@@ -110,7 +110,7 @@ function MobileCategoryIcon({
 
 export function Header() {
   const pathname = usePathname() ?? "/";
-  const { t, href, isHindi } = useSiteLocale();
+  const { t, href, isHindi, basePath } = useSiteLocale();
 
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -241,9 +241,9 @@ export function Header() {
   };
 
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+    basePath === href || basePath.startsWith(`${href}/`);
 
-  const streamsActive = pathname.startsWith("/knowledge-streams");
+  const streamsActive = basePath.startsWith("/knowledge-streams");
 
   const loginHref = `/api/auth/login?returnTo=${encodeURIComponent(pathname)}`;
 
