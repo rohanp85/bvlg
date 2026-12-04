@@ -16,7 +16,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CATEGORY_PAGES } from "@/content/category-pages";
 import { getPath } from "@/content/paths";
 import {
-import { HindiContent } from "@/lib/i18n/server";
   STREAMS,
   categoryHref,
   streamHref,
@@ -25,6 +24,7 @@ import { HindiContent } from "@/lib/i18n/server";
 
 import { getCatalogue } from "@/lib/lms";
 import { buildPathView } from "@/lib/paths";
+import { HindiContent } from "@/lib/i18n/server";
 
 export const instant = false;
 
