@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/Button";
 import styles from "./ComingSoon.module.css";
 
+import { HindiContent } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "Coming Soon",
   description:
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 
 export default function ComingSoonPage() {
   return (
+    <HindiContent>
     <main className={styles.page}>
       <section
         className={styles.container}
@@ -166,5 +168,6 @@ export default function ComingSoonPage() {
         </p>
       </section>
     </main>
+    </HindiContent>
   );
 }
