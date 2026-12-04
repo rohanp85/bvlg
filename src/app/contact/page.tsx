@@ -1,3 +1,5 @@
+"use client";
+
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,6 +8,7 @@ import s from "@/components/contact/Contact.module.css";
 import { RpForm } from "@/components/contact/RpForm";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { CONTACT, SOCIAL_CHIPS } from "@/content/site";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -40,29 +43,29 @@ const OFFICES = [
 ];
 
 /** Contact Us (Figma 124:5037). */
-export default function ContactPage() {
+export default function ContactPage() {\n  const { isHindi, href } = useSiteLocale();
   const socials = SOCIAL_CHIPS.filter((x) => Boolean(x.href));
 
   const quick = [
     {
-      label: "Email us",
+      label: isHindi ? "ईमेल करें" : "Email us",
       value: CONTACT.email,
-      cta: "Write to us  →",
+      cta: isHindi ? "हमें लिखें →" : "Write to us →",
       href: `mailto:${CONTACT.email}`,
       icon: "/figma/icon-mail.svg",
     },
     {
-      label: "WhatsApp us",
+      label: isHindi ? "व्हाट्सऐप करें" : "WhatsApp us",
       value: CONTACT.whatsappDisplay,
-      cta: "Chat on WhatsApp  →",
+      cta: isHindi ? "व्हाट्सऐप पर चैट करें →" : "Chat on WhatsApp →",
       href: CONTACT.whatsappUrl,
       icon: "/figma/icon-whatsapp.svg",
       external: true,
     },
     {
-      label: "RP workshops for institutions",
+      label: isHindi ? "संस्थानों के लिए RP कार्यशालाएँ" : "RP workshops for institutions",
       value: CONTACT.rpEmail,
-      cta: "Send a workshop query  ↓",
+      cta: isHindi ? "कार्यशाला के लिए पूछताछ भेजें ↓" : "Send a workshop query ↓",
       href: "#rp-workshop",
       icon: "/figma/icon-institution.svg",
     },
@@ -75,20 +78,19 @@ export default function ContactPage() {
           <div className={s.heroHead}>
             <Breadcrumb
               items={[
-                { label: "Home", href: "/" },
-                { label: "Contact us", href: "/contact" },
+                { label: isHindi ? "मुख्य पृष्ठ" : "Home", href: href("/") },
+                { label: isHindi ? "संपर्क करें" : "Contact us", href: href("/contact") },
               ]}
             />
 
-            <p className={s.eyebrow}>Contact us</p>
+            <p className={s.eyebrow}>{isHindi ? "संपर्क करें" : "Contact us"}</p>
 
             <h1 id="contact-title" className={s.h1}>
-              We&apos;d love to hear from you.
+              {isHindi ? "हम आपसे सुनना चाहेंगे।" : "We’d love to hear from you."}
             </h1>
 
             <p className={s.lead}>
-              Questions about a course or a payment? Write to us, or message
-              us on WhatsApp.
+              {isHindi ? "पाठ्यक्रम या भुगतान से जुड़ा कोई प्रश्न है? हमें लिखें या व्हाट्सऐप पर संदेश भेजें।" : "Questions about a course or a payment? Write to us, or message us on WhatsApp."}
             </p>
           </div>
 
@@ -130,16 +132,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className={s.main} aria-label="Send us a message">
+      <section className={s.main} aria-label={isHindi ? "हमें संदेश भेजें" : "Send us a message"}>
         <div className={`wrap ${s.mainInner}`}>
           <ContactForm />
 
           <aside className={s.side}>
             <nav className={s.answers} aria-labelledby="answers-title">
-              <p className={s.answersEyebrow}>Before you write</p>
+              <p className={s.answersEyebrow}>{isHindi ? "लिखने से पहले" : "Before you write"}</p>
 
               <h2 id="answers-title" className={s.answersTitle}>
-                Quick answers
+                {isHindi ? "त्वरित उत्तर" : "Quick answers"}
               </h2>
 
               {ANSWERS.map((a) => (
@@ -154,7 +156,7 @@ export default function ContactPage() {
               className={s.office}
               aria-labelledby="office-title"
             >
-              <p className={s.answersEyebrow}>Our offices</p>
+              <p className={s.answersEyebrow}>{isHindi ? "हमारे कार्यालय" : "Our offices"}</p>
 
               {OFFICES.map((office, index) => (
                 <div
@@ -189,7 +191,7 @@ export default function ContactPage() {
             {socials.length > 0 && (
               <div className={s.follow}>
                 <p className={s.answersEyebrow}>
-                  Follow Brahm Varchas
+                  {isHindi ? "ब्रह्मवर्चस से जुड़ें" : "Follow Brahm Varchas"}
                 </p>
 
                 <ul className={s.socials}>
@@ -220,7 +222,7 @@ export default function ContactPage() {
         <div className={`wrap ${s.rpInner}`}>
           <div className={s.rpCopy}>
             <p className={s.eyebrow}>
-              For schools, colleges &amp; organisations
+              {isHindi ? "विद्यालयों, महाविद्यालयों और संस्थानों के लिए" : "For schools, colleges & organisations"}
             </p>
 
             <h2 id="rp-title" className={s.rpTitle}>
