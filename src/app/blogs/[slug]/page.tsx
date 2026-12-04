@@ -25,6 +25,7 @@ import { isRemote, languagesLabel } from "@/lib/format";
 import { getCatalogCourse } from "@/lib/lms";
 import styles from "@/components/blog-post/BlogPost.module.css";
 import { BLOG_AUTHOR } from "@/content/blog-author";
+import { localizeHref } from "@/lib/i18n/dictionary";
 import { getLocalizedAlternates } from "@/lib/i18n/server";
 import { translateTexts } from "@/lib/google-translate";
 
@@ -211,7 +212,9 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const requestHeaders = await headers();
-  if (requestHeaders.get("x-site-locale") === "hi") {
+  const isHindi = requestHeaders.get("x-site-locale") === "hi";
+  const localHref = (href: string) => localizeHref(href, isHindi ? "hi" : "en");
+  if (isHindi) {
     post = await translateBlogPostToHindi(post);
   }
 
@@ -273,11 +276,11 @@ export default async function BlogPostPage({
         lang={post.language === "hi" ? "hi" : undefined}
       >
         <nav aria-label="Breadcrumb" className={styles.crumbs}>
-          <Link href="/">Home</Link>
+          <Link href={localHref("/")}>{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
           <span aria-hidden="true">/</span>
          
          
-          <Link href="/blogs">Blogs</Link>
+          <Link href={localHref("/blogs")}>{isHindi ? "लेख" : "Blogs"}</Link>
         </nav>
 
         {/* <p className={styles.eyebrow}>
@@ -288,8 +291,8 @@ export default async function BlogPostPage({
         <p className={styles.summary}>{post.excerpt}</p>
 
        
-<div className={styles.translate} role="group" aria-label="Translate">
-  <span className={styles.translateLabel}>Translate:</span>
+<div className={styles.translate} role="group" aria-label={isHindi ? "भाषा चुनें" : "Translate"}>
+  <span className={styles.translateLabel}>{isHindi ? "अनुवाद:" : "Translate:"}</span>
 
   {(["en", "hi"] as const).map((language) => {
     const isCurrentLanguage = language === post.language;
@@ -318,7 +321,7 @@ export default async function BlogPostPage({
       return (
         <Link
           key={language}
-          href={`/blogs/${translation.slug}`}
+          href={other === "hi" ? localizeHref(`/blogs/${translation.slug}`, "hi") : `/blogs/${translation.slug}`}
           className={styles.translateOpt}
           lang={language}
         >
@@ -409,7 +412,7 @@ export default async function BlogPostPage({
                 </p>
 
                 <Link
-                  href={`/courses/${ctaCourse.slug}`}
+                  href={localHref(`/courses/${ctaCourse.slug}`)}
                   className={styles.ctaBtn}
                 >
                   {BLOG_SIDEBAR_CTA!.button}&nbsp; →
@@ -421,7 +424,7 @@ export default async function BlogPostPage({
 
             <section className={styles.author} aria-labelledby="author-title">
   <p id="author-title" className={styles.sideEyebrow}>
-    WRITTEN BY
+    {isHindi ? "लेखक" : "WRITTEN BY"}
   </p>
 
   <div className={styles.authorRow}>
@@ -445,35 +448,35 @@ export default async function BlogPostPage({
   <p className={styles.bio}>{BLOG_AUTHOR.bio}</p>
 
   <Link
-    href={`/blogs?author=${encodeURIComponent(BLOG_AUTHOR.name)}`}
+    href={localHref(`/blogs?author=${encodeURIComponent(BLOG_AUTHOR.name)}`)}
     className={styles.more}
   >
-    More from {BLOG_AUTHOR.name}&nbsp; →
+    {isHindi ? `${BLOG_AUTHOR.name} के और लेख` : `More from ${BLOG_AUTHOR.name}`}&nbsp; →
   </Link>
 </section>
 
             <section className={styles.about} aria-labelledby="about-post-title">
               <p id="about-post-title" className={styles.sideEyebrow}>
-                ABOUT THIS POST
+                {isHindi ? "इस लेख के बारे में" : "ABOUT THIS POST"}
               </p>
 
               <dl className={styles.facts}>
                 {post.date && (
                   <div>
-                    <dt>Published</dt>
+                    <dt>{isHindi ? "प्रकाशित" : "Published"}</dt>
                     <dd>{formatPostDate(post.date)}</dd>
                   </div>
                 )}
 
                 {minutes && (
                   <div>
-                    <dt>Read time</dt>
+                    <dt>{isHindi ? "पढ़ने का समय" : "Read time"}</dt>
                     <dd>{minutes} min</dd>
                   </div>
                 )}
 
                 <div>
-                  <dt>Language</dt>
+                  <dt>{isHindi ? "भाषा" : "Language"}</dt>
                   <dd>
                     {post.language === "hi" ? (
                       <span lang="hi">हिन्दी</span>
@@ -489,14 +492,14 @@ export default async function BlogPostPage({
                         ) : (
                           "English"
                         )}
-                        {" available"}
+                        {isHindi ? " उपलब्ध" : " available"}
                       </>
                     )}
                   </dd>
                 </div>
 
 <div>
-  <dt>Knowledge Stream</dt>
+  <dt>{isHindi ? "ज्ञान धारा" : "Knowledge Stream"}</dt>
   <dd>
     {post.stream
       ? STREAM_LABELS[post.stream] ?? post.stream
@@ -509,14 +512,14 @@ export default async function BlogPostPage({
             {post.tags && post.tags.length > 0 && (
               <section className={styles.tags} aria-labelledby="tags-title">
                 <p id="tags-title" className={styles.sideEyebrow}>
-                  TAGS
+                  {isHindi ? "टैग" : "TAGS"}
                 </p>
 
                 <ul className={styles.tagList}>
                   {post.tags.map((tag) => (
                     <li key={tag}>
                       <Link
-                        href={`/blogs?tag=${encodeURIComponent(tag)}`}
+                        href={localHref(`/blogs?tag=${encodeURIComponent(tag)}`)}
                         className={styles.tag}
                         lang={/[ऀ-ॿ]/.test(tag) ? "hi" : undefined}
                       >
@@ -541,8 +544,8 @@ export default async function BlogPostPage({
                 Keep reading
               </h2>
 
-              <Link href="/blogs" className={styles.allLink}>
-                All blogs&nbsp; →
+              <Link href={localHref("/blogs")} className={styles.allLink}>
+                {isHindi ? "सभी लेख" : "All blogs"}&nbsp; →
               </Link>
             </div>
 
