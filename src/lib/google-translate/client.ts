@@ -74,7 +74,7 @@ async function getAccessToken(account: ServiceAccount): Promise<string> {
   const claim = base64Url(
     JSON.stringify({
       iss: account.client_email,
-      scope: "https://www.googleapis.com/auth/cloud-translation",
+      scope: "https://www.googleapis.com/auth/cloud-platform",
       aud: account.token_uri || "https://oauth2.googleapis.com/token",
       iat: now,
       exp: now + 3600,
