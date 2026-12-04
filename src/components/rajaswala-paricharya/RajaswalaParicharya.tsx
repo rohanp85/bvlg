@@ -301,7 +301,7 @@ export function RajaswalaParicharya() {
                 <span>/</span>
                 <Link href={href("/learning-paths")}>{t("Learning Paths")}</Link>
                 <span>/</span>
-                <span>Rajaswala Paricharya</span>
+                <span>{t("Rajaswala Paricharya")}</span>
               </div>
 
               <div className={styles.eyebrow}>
@@ -395,7 +395,7 @@ export function RajaswalaParicharya() {
 
                 <div className={styles.heroImageFallback}>
                   <Heart size={42} strokeWidth={1.2} />
-                  <span>Rajaswala Paricharya</span>
+                  <span>{t("Rajaswala Paricharya")}</span>
                 </div>
               </div>
 
@@ -420,14 +420,14 @@ export function RajaswalaParicharya() {
       >
         <div className={styles.container}>
           <div className={styles.routeTop}>
-            <h2>Choose your route</h2>
+            <h2>{t("Choose your route")}</h2>
 
             <div
               className={styles.routeChips}
               role="group"
               aria-label={t("Choose your learning route")}
             >
-              {ROUTES.map((item) => (
+              {routes.map((item) => (
                 <button
                   key={item.id}
                   type="button"
@@ -458,7 +458,7 @@ export function RajaswalaParicharya() {
       </section>
 
       {/* =================================================
-          RP IN PRACTICE
+          {t("RP IN PRACTICE")}
       ================================================= */}
 
       <section className={styles.practiceSection}>
@@ -517,7 +517,7 @@ export function RajaswalaParicharya() {
         <div className={styles.container}>
           <div className={styles.understandingHeader}>
             <span className={styles.eyebrow}>
-              UNDERSTANDING RP
+              {t("UNDERSTANDING RP")}
             </span>
 
             <div>
@@ -538,7 +538,7 @@ export function RajaswalaParicharya() {
 
             <article className={styles.shastraCard}>
               <div className={styles.cardEyebrow}>
-                1 · THE SHASTRA
+                {t("1 · THE SHASTRA")}
               </div>
 
               <div className={styles.shastraBooks}>
@@ -570,7 +570,7 @@ export function RajaswalaParicharya() {
 
             <article className={styles.crampsCard}>
               <div className={styles.cardEyebrow}>
-                2 · PAINFUL PERIODS
+                {t("2 · PAINFUL PERIODS")}
               </div>
 
               
@@ -596,7 +596,7 @@ export function RajaswalaParicharya() {
 
                 <div className={styles.courseCardContent}>
                   <div className={styles.cardEyebrow}>
-                    3 · THE COURSE
+                    {t("3 · THE COURSE")}
                   </div>
 
                   <h3>Rajaswala Paricharya</h3>
@@ -612,7 +612,7 @@ export function RajaswalaParicharya() {
 
             <article className={styles.healthyCard}>
               <div className={styles.cardEyebrow}>
-                4 · A HEALTHY PERIOD
+                {t("4 · A HEALTHY PERIOD")}
               </div>
 
               <h3>{t("Three signs of a healthy period")}</h3>
@@ -662,10 +662,10 @@ export function RajaswalaParicharya() {
         <div className={styles.container}>
           <div className={styles.programHeader}>
             <span className={styles.eyebrow}>
-              THE RP PROGRAM
+              {t("THE RP PROGRAM")}
             </span>
 
-            <h2>One program, multiple ways to engage</h2>
+            <h2>{t("One program, multiple ways to engage")}</h2>
 
             <p>
               Four offerings to learn and apply Rajaswala
@@ -723,7 +723,7 @@ export function RajaswalaParicharya() {
                     onClick={() => toggleOffering(item.id)}
                     aria-expanded={isOpen}
                   >
-                    <span>View details</span>
+                    <span>{t("View details")}</span>
 
                     {isOpen ? (
                       <ChevronUp size={15} />
@@ -767,15 +767,15 @@ export function RajaswalaParicharya() {
           <div className={styles.additionalOptions}>
             <div className={styles.additionalIntro}>
               <span className={styles.eyebrow}>
-                ADDITIONAL OPTIONS
+                {t("ADDITIONAL OPTIONS")}
               </span>
 
-              <h3>For deeper, longer-term engagement</h3>
+              <h3>{t("For deeper, longer-term engagement")}</h3>
             </div>
 
             <div className={styles.additionalCard}>
               <h4>
-                Institutional curriculum / ERP integration
+                {t("Institutional curriculum / ERP integration")}
               </h4>
 
               <p>
@@ -789,7 +789,7 @@ export function RajaswalaParicharya() {
             </div>
 
             <div className={styles.additionalCard}>
-              <h4>Expert consultation</h4>
+              <h4>{t("Expert consultation")}</h4>
 
               <p>
                 With Dr Pooja Makadia / Sanskruti Arya
@@ -831,10 +831,10 @@ export function RajaswalaParicharya() {
 
             <div className={styles.comicsContent}>
               <span className={styles.eyebrow}>
-                RP COMICS · FOR GIRLS AGED 10 TO 16
+                {t("RP COMICS · FOR GIRLS AGED 10 TO 16")}
               </span>
 
-              <h2>Age-appropriate learning</h2>
+              <h2>{t("Age-appropriate learning")}</h2>
 
               <ul className={styles.comicsBenefits}>
                 <li>
@@ -879,9 +879,9 @@ export function RajaswalaParicharya() {
 
       <section className={styles.finalCTA}>
         <div className={styles.container}>
-          <h2>Ready to take the next step?</h2>
+          <h2>{t("Ready to take the next step?")}</h2>
 
-          <p>Choose your next step.</p>
+          <p>{t("Choose your next step.")}</p>
 
           <div className={styles.finalCTAButtons}>
             <Link
@@ -922,7 +922,7 @@ export function RajaswalaParicharya() {
 
       <section className={styles.careSection}>
         <div className={styles.container}>
-          <h2>Care for yourself</h2>
+          <h2>{t("Care for yourself")}</h2>
 
           <div className={styles.carePathCard}>
             <Link
@@ -954,7 +954,7 @@ export function RajaswalaParicharya() {
                 </span>
               </div>
 
-              <h3>Care for my health</h3>
+              <h3>{t("Care for my health")}</h3>
 
               <p>
                 Care for your body and your child through
@@ -968,7 +968,7 @@ export function RajaswalaParicharya() {
 
                   <span>Rajaswala Paricharya</span>
 
-                  <small>E-Learning · ₹251</small>
+                  <small>{isHindi ? "ई-लर्निंग · ₹251" : "E-Learning · ₹251"}</small>
                 </div>
 
                 <div className={styles.careStep}>
@@ -978,7 +978,7 @@ export function RajaswalaParicharya() {
                     Vedic Garbha Vigyan [Encyclopedia]
                   </span>
 
-                  <small>E-book · ₹251</small>
+                  <small>{isHindi ? "ई-पुस्तक · ₹251" : "E-book · ₹251"}</small>
                 </div>
 
                 <div className={styles.careStep}>
@@ -988,21 +988,21 @@ export function RajaswalaParicharya() {
                     Holistic Parenting – 0 to 5 years
                   </span>
 
-                  <small>E-Learning · ₹551</small>
+                  <small>{isHindi ? "ई-लर्निंग · ₹551" : "E-Learning · ₹551"}</small>
                 </div>
               </div>
 
               <div className={styles.carePathFooter}>
                 <div>
                   <strong>₹1,053</strong>
-                  <small>Total of all three steps</small>
+                  <small>{t("Total of all three steps")}</small>
                 </div>
 
                 <Link
                   href={href(LINKS.carePath)}
                   className={styles.carePathButton}
                 >
-                  View path
+                  {t("View path")}
                   <ArrowRight size={15} />
                 </Link>
               </div>
