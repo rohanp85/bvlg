@@ -284,7 +284,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className={styles.nav} aria-label="Primary">
+          <nav className={styles.nav} aria-label={isHindi ? "मुख्य नेविगेशन" : "Primary"}>
             <div
               className={styles.megaWrap}
               onMouseEnter={scheduleOpen}
@@ -442,7 +442,7 @@ export function Header() {
         }`}
         hidden={!drawerOpen}
       >
-        <nav aria-label="Mobile">
+        <nav aria-label={isHindi ? "मोबाइल नेविगेशन" : "Mobile"}>
           <ul className={styles.drawerList}>
             {/* Knowledge Streams */}
             <li>
@@ -545,10 +545,10 @@ export function Header() {
                             {liveCategories.map((category) => (
                               <li key={category.slug}>
                                 <Link
-                                  href={categoryHref(
+                                  href={href(categoryHref(
                                     stream.slug,
                                     category.slug
-                                  )}
+                                  ))}
                                   className={styles.mobileCategoryLink}
                                   onClick={closeDrawer}
                                 >
