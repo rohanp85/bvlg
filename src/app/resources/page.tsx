@@ -10,20 +10,23 @@ import {
 import { getPath } from "@/content/paths";
 import { cardOf, getBlogPosts, newestFirst } from "@/lib/blog";
 import { getCatalogue } from "@/lib/lms";
+import { getLocalizedAlternates, getSiteLocale } from "@/lib/i18n/server";
 import { getLatestYouTubeVideos } from "@/lib/youtube";
 import { getPodcasts } from "@/lib/podcasts";
 import { getLiveSessions } from "@/lib/live-sessions";
 
 import type { CatalogCourse } from "@/lib/lms/types";
 
-export const metadata: Metadata = {
-  title: "Resources",
-  description:
-    "Free films, videos, essays, blogs and podcasts from Brahm Varchas, with E-books and live sessions to go deeper.",
-  alternates: {
-    languages: { en: "/resources", hi: "/hi/resources", "x-default": "/resources" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "ज्ञान संसाधन" : "Resources",
+    description: isHindi
+      ? "ब्रह्मवर्चस की निःशुल्क फिल्में, वीडियो, लेख और पॉडकास्ट के साथ ई-पुस्तकें और लाइव सत्र।"
+      : "Free films, videos, essays, blogs and podcasts from Brahm Varchas, with E-books and live sessions to go deeper.",
+    alternates: await getLocalizedAlternates("/resources"),
+  };
+}
 
 const byRank = (a: CatalogCourse, b: CatalogCourse) =>
   a.popularityRank - b.popularityRank;
