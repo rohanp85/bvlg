@@ -2,6 +2,8 @@ import "server-only";
 
 import type { FaqGroup } from "@/content/faqs";
 import { translateTexts } from "@/lib/google-translate";
+import { cloneElement, isValidElement, type ReactNode } from "react";
+import { headers } from "next/headers";
 
 export async function translateFaqGroupsToHindi(groups: FaqGroup[]): Promise<FaqGroup[]> {
   const result = groups.map((group) => ({
@@ -57,9 +59,6 @@ export async function translateFaqGroupsToHindi(groups: FaqGroup[]): Promise<Faq
 }
 
 
-import { cloneElement, isValidElement, type ReactNode } from "react";
-import { headers } from "next/headers";
-
 async function translateTextNodes(node: ReactNode, translated: Map<string, string>): Promise<ReactNode> {
   if (typeof node === "string") {
     return translated.get(node) ?? node;
@@ -70,7 +69,7 @@ async function translateTextNodes(node: ReactNode, translated: Map<string, strin
   if (!isValidElement(node)) return node;
 
   const element = node as React.ReactElement<{ children?: ReactNode; dangerouslySetInnerHTML?: unknown }>;
-  if (element.props.dangerouslySetInnerHTML) return element;
+  if (element.props.dangerouslySetInnerHTML || element.props.children === undefined) return element;
   const children = await translateTextNodes(element.props.children, translated);
   return cloneElement(element, undefined, children);
 }
