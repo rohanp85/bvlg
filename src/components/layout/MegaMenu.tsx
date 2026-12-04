@@ -116,7 +116,8 @@ export function MegaMenu({
   onNavigate: () => void;
   onClose: () => void;
 }) {
-  const { t, href, isHindi } = useSiteLocale();\n  const [activeSlug, setActiveSlug] = useState(
+  const { t, href, isHindi } = useSiteLocale();
+  const [activeSlug, setActiveSlug] = useState(
     () =>
       streams.find((stream) => stream.slug === "education")?.slug ??
       streams[0]?.slug ??
