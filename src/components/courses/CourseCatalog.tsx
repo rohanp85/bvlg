@@ -31,6 +31,7 @@ import { FilterPanel } from "./FilterPanel";
 import { FlagshipCarousel } from "./FlagshipCarousel";
 import { resolveFlagship } from "@/lib/catalog/flagship";
 import styles from "./CourseCatalog.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const PAGE_SIZE = 20; // dev notes: 9 per page, "Load more" appends 9
 const SEARCH_DEBOUNCE_MS = 300;
@@ -86,6 +87,7 @@ function CatalogView({
   query,
   onChange,
 }: Props & { query: CatalogQuery; onChange: (q: CatalogQuery) => void }) {
+  const { isHindi, href } = useSiteLocale();
   const view = useMemo(() => runQuery(courses, query, now), [courses, query, now]);
   const unfiltered = isUnfiltered(query);
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -150,11 +152,11 @@ function CatalogView({
       activeChips.push({ key: `${g}:${v}`, label: chipLabel(g, v, categories), remove: () => toggle(g, v) }),
     ),
   );
-  if (query.isNew) activeChips.push({ key: "new", label: "New", remove: () => onChange({ ...query, isNew: false }) });
+  if (query.isNew) activeChips.push({ key: "new", label: isHindi ? "नया" : "New", remove: () => onChange({ ...query, isNew: false }) });
   if (query.bestseller)
-    activeChips.push({ key: "best", label: "Bestsellers", remove: () => onChange({ ...query, bestseller: false }) });
+    activeChips.push({ key: "best", label: isHindi ? "बेस्टसेलर" : "Bestsellers", remove: () => onChange({ ...query, bestseller: false }) });
   if (query.under1000)
-    activeChips.push({ key: "under", label: "Under ₹1,000", remove: () => onChange({ ...query, under1000: false }) });
+    activeChips.push({ key: "under", label: isHindi ? "₹1,000 से कम" : "Under ₹1,000", remove: () => onChange({ ...query, under1000: false }) });
 
 const sortOptions = SORT_OPTIONS;
 
@@ -162,7 +164,7 @@ const sortOptions = SORT_OPTIONS;
 const quick = [
   {
     key: "popular",
-    label: "Popular",
+    label: isHindi ? "लोकप्रिय" : "Popular",
     on: popularityKnown && query.sort === "popular",
     toggle: () => setSort("popular"),
   },
@@ -174,7 +176,7 @@ const quick = [
   },
   {
     key: "free",
-    label: "Free",
+    label: isHindi ? "निःशुल्क" : "Free",
     on: query.price.includes("free"),
     toggle: () => toggle("price", "free"),
   },
@@ -187,13 +189,13 @@ const quick = [
   },
   {
     key: "hindi",
-    label: "Hindi",
+    label: isHindi ? "हिन्दी" : "Hindi",
     on: query.lang.includes("hi"),
     toggle: () => toggle("lang", "hi"),
   },
   {
     key: "english",
-    label: "English",
+    label: isHindi ? "अंग्रेज़ी" : "English",
     on: query.lang.includes("en"),
     toggle: () => toggle("lang", "en"),
   },
@@ -232,24 +234,24 @@ const freeCourses = courses
       {/* Hero + Search (Figma 1:69) */}
       <section className={styles.hero} aria-labelledby="courses-title">
         <div className={`wrap ${styles.heroInner}`}>
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Courses" }]} />
+          <Breadcrumb items={[{ label: isHindi ? "मुख्य पृष्ठ" : "Home", href: href("/") }, { label: isHindi ? "पाठ्यक्रम" : "Courses" }]} />
           <div className={styles.heroRow}>
             <div className={styles.heroCopy}>
               <h1 id="courses-title" className={styles.h1}>
-                All courses
+                {isHindi ? "सभी पाठ्यक्रम" : "All courses"}
               </h1>
               <p className={styles.lead}>
-                E-learning courses, E-books, live sessions, videos and short films across six knowledge streams, in
-                English and Hindi.
+                {isHindi ? "छह ज्ञान धाराओं में ई-लर्निंग पाठ्यक्रम, ई-पुस्तकें, लाइव सत्र, वीडियो और लघु फिल्में।" : "E-learning courses, E-books, live sessions, videos and short films across six knowledge streams, in"}
+                {isHindi ? "हिन्दी और अंग्रेज़ी में।" : "English and Hindi."}
               </p>
             </div>
             <dl className={styles.heroStats}>
               <div>
-                <dt>courses &amp; resources</dt>
+                <dt>{isHindi ? "पाठ्यक्रम और संसाधन" : "courses & resources"}</dt>
                 <dd>{courses.length}</dd>
               </div>
               <div>
-                <dt>knowledge streams</dt>
+                <dt>{isHindi ? "ज्ञान धाराएँ" : "knowledge streams"}</dt>
                 <dd>{streamCount}</dd>
               </div>
             </dl>
@@ -265,13 +267,13 @@ const freeCourses = courses
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/figma/icon-search-20.svg" alt="" width={20} height={20} />
             <label htmlFor="course-search" className="visually-hidden">
-              Search courses
+              {isHindi ? "पाठ्यक्रम खोजें" : "Search courses"}
             </label>
             <input
               id="course-search"
               type="search"
               className={styles.searchInput}
-              placeholder="Search courses, topics or teachers, e.g. “parenting”, “Gita”, “Ayurveda”"
+              placeholder={isHindi ? "पाठ्यक्रम, विषय या शिक्षक खोजें, जैसे “पालन-पोषण”, “गीता”, “आयुर्वेद”" : "Search courses, topics or teachers, e.g. “parenting”, “Gita”, “Ayurveda”"}
               value={term}
               onChange={(e) => onTermChange(e.target.value)}
               autoComplete="off"
@@ -281,7 +283,7 @@ const freeCourses = courses
             </Button>
           </form>
           <div className={styles.popular}>
-            <span className={styles.popularLabel}>Popular:</span>
+            <span className={styles.popularLabel}>{isHindi ? "लोकप्रिय:" : "Popular:"}</span>
             {POPULAR_SEARCHES.map((p) => (
               <Link key={p.label} href={p.href} className={styles.popularChip} scroll={false}>
                 {p.label}
@@ -292,7 +294,7 @@ const freeCourses = courses
       </section>
 
       {/* Stream tabs (sticky, Figma 1:101) */}
-      <nav className={styles.tabs} aria-label="Knowledge streams">
+      <nav className={styles.tabs} aria-label={isHindi ? "ज्ञान धाराएँ" : "Knowledge streams"}>
         <div className={`wrap ${styles.tabsInner}`}>
           <button
             type="button"
@@ -307,7 +309,7 @@ const freeCourses = courses
             <span className={styles.tabHi} lang="hi">
               सभी
             </span>
-            <span className={styles.tabEn}>{`All courses  ·  ${view.streamCounts.all ?? 0}`}</span>
+            <span className={styles.tabEn}>{`${isHindi ? "सभी पाठ्यक्रम" : "All courses"}  ·  ${view.streamCounts.all ?? 0}`}</span>
           </button>
           {STREAMS.map((s) => {
             const active = query.stream === s.slug;
@@ -366,7 +368,7 @@ const freeCourses = courses
                   Showing {view.results.length} {view.results.length === 1 ? "course" : "courses"}
                 </p>
                 {activeChips.length === 0 ? (
-                  <span className={styles.chip}>All streams</span>
+                  <span className={styles.chip}>{isHindi ? "सभी ज्ञान धाराएँ" : "All streams"}</span>
                 ) : (
                   activeChips.map((c) => (
                     <button key={c.key} type="button" className={`${styles.chip} ${styles.chipRemovable}`} onClick={c.remove}>
@@ -374,7 +376,7 @@ const freeCourses = courses
                       <span aria-hidden="true" className={styles.chipX}>
                         ×
                       </span>
-                      <span className="visually-hidden">Remove filter</span>
+                      <span className="visually-hidden">{isHindi ? "फ़िल्टर हटाएँ" : "Remove filter"}</span>
                     </button>
                   ))
                 )}
@@ -398,7 +400,7 @@ const freeCourses = courses
                     className={styles.sortSelect}
                     value={query.sort}
                     onChange={(e) => setSort(e.target.value as SortKey)}
-                    aria-label="Sort courses"
+                    aria-label={isHindi ? "पाठ्यक्रम क्रमबद्ध करें" : "Sort courses"}
                   >
                     {sortOptions.map((o) => (
                       <option key={o.value} value={o.value}>
@@ -412,7 +414,7 @@ const freeCourses = courses
 
             {/* Quick filters (1:274) */}
             <div className={styles.quick} role="group" aria-label="Quick filters">
-              <span className={styles.quickLabel}>Quick filters:</span>
+              <span className={styles.quickLabel}>{isHindi ? "त्वरित फ़िल्टर:" : "Quick filters:"}</span>
               {quick.map((q) => (
                 <button
                   key={q.key}
@@ -436,7 +438,7 @@ const freeCourses = courses
                     </h2>
                     <p className={styles.blockText}>Try a free E-learning course, film or article before you enrol.</p>
                   </div>
-                  <Link href="/courses?price=free" className={styles.blockLink} scroll={false}>
+                  <Link href={href("/courses?price=free")} className={styles.blockLink} scroll={false}>
                     See all {freeCourses.length} free&nbsp; <Arrow />
                   </Link>
                 </div>
