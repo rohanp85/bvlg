@@ -80,7 +80,7 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
   return (
