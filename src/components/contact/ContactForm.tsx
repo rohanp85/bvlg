@@ -11,8 +11,9 @@ import { useForm } from "./useForm";
 
 const INITIAL: ContactInput = { name: "", email: "", phone: "", language: "en", topic: "", message: "", consent: false };
 
-/** "{isHindi ? "हमें संदेश भेजें" : "Send us a message"}" (Figma 124:5104). Success message replaces the form (dev notes). */
-export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
+/** "Send us a message" (Figma 124:5104). Success message replaces the form (dev notes). */
+export function ContactForm() {
+  const { isHindi, href } = useSiteLocale();
   const f = useForm(INITIAL, validateContactField, validateContact);
   const honey = useRef<HTMLInputElement>(null);
   const err = (k: keyof ContactInput) => f.errors[k];
@@ -44,12 +45,12 @@ export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
       </h2>
       <p className={styles.hint}>{isHindi ? "* से चिह्नित फ़ील्ड भरना आवश्यक है।" : "Fields marked * are required."}</p>
       <div className={styles.row}>
-        <Field id="f-name" label="{isHindi ? "पूरा नाम" : "Full name"}" required error={err("name")}>
+        <Field id="f-name" label={isHindi ? "पूरा नाम" : "Full name"} required error={err("name")}>
           <input
             id="f-name"
             className={styles.input}
             autoComplete="name"
-            placeholder="{isHindi ? "आपका नाम" : "Your name"}"
+            placeholder={isHindi ? "आपका नाम" : "Your name"}
             value={f.values.name}
             aria-invalid={Boolean(err("name"))}
             aria-describedby={describedBy("name")}
@@ -57,7 +58,7 @@ export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
             onBlur={() => f.blur("name")}
           />
         </Field>
-        <Field id="f-email" label="{isHindi ? "ईमेल पता" : "Email address"}" required error={err("email")}>
+        <Field id="f-email" label={isHindi ? "ईमेल पता" : "Email address"} required error={err("email")}>
           <input
             id="f-email"
             type="email"
@@ -73,7 +74,7 @@ export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
         </Field>
       </div>
       <div className={styles.row}>
-        <Field id="f-phone" label="{isHindi ? "फ़ोन" : "Phone"}" required error={err("phone")}>
+        <Field id="f-phone" label={isHindi ? "फ़ोन" : "Phone"} required error={err("phone")}>
           <input
             id="f-phone"
             type="tel"
@@ -87,7 +88,7 @@ export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
             onBlur={() => f.blur("phone")}
           />
         </Field>
-        <Field id="f-language" label="{isHindi ? "पसंदीदा भाषा" : "Preferred language"}" as="fieldset">
+        <Field id="f-language" label={isHindi ? "पसंदीदा भाषा" : "Preferred language"} as="fieldset">
           <div className={styles.radios}>
             {[
               { v: "en", label: "English" },
@@ -107,7 +108,7 @@ export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
           </div>
         </Field>
       </div>
-      <Field id="f-topic" label="{isHindi ? "आपका संदेश किस विषय में है?" : "What is this about?"}" required error={err("topic")} as="fieldset">
+      <Field id="f-topic" label={isHindi ? "आपका संदेश किस विषय में है?" : "What is this about?"} required error={err("topic")} as="fieldset">
         <div className={styles.chips} role="radiogroup" aria-describedby={describedBy("topic")}>
           {CONTACT_TOPICS.map((t, i) => (
             <label key={t} className={`${styles.chip} ${f.values.topic === t ? styles.chipOn : ""}`}>
@@ -125,11 +126,11 @@ export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
           ))}
         </div>
       </Field>
-      <Field id="f-message" label="{isHindi ? "संदेश" : "Message"}" required error={err("message")}>
+      <Field id="f-message" label={isHindi ? "संदेश" : "Message"} required error={err("message")}>
         <textarea
           id="f-message"
           className={`${styles.input} ${styles.textarea}`}
-          placeholder="{isHindi ? "बताएँ कि हम आपकी कैसे सहायता कर सकते हैं…" : "Tell us how we can help…"}"
+          placeholder={isHindi ? "बताएँ कि हम आपकी कैसे सहायता कर सकते हैं…" : "Tell us how we can help…"}
           value={f.values.message}
           aria-invalid={Boolean(err("message"))}
           aria-describedby={describedBy("message")}
@@ -173,7 +174,7 @@ export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
         </p>
       )}
       <Button type="submit" className={styles.submit} disabled={f.status.kind === "sending"}>
-        {f.status.kind === "sending" ? "{isHindi ? "भेजा जा रहा है…" : "Sending…"}" : "{isHindi ? "संदेश भेजें" : "Send message"}"}
+        {f.status.kind === "sending" ? isHindi ? "भेजा जा रहा है…" : "Sending…" : isHindi ? "संदेश भेजें" : "Send message"}
       </Button>
     </form>
   );
