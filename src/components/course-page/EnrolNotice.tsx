@@ -43,7 +43,7 @@ export function EnrolNotice() {
       >
         {isHindi ? "संपर्क करें" : "contact us"}
       </Link>{" "}
-      and we will help you enrol.
+      {isHindi ? " और हम नामांकन में आपकी सहायता करेंगे।" : " and we will help you enrol."}
     </p>
   );
 }
