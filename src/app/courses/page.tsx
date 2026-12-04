@@ -8,6 +8,7 @@ import {
 } from "@/components/courses/CourseCatalog";
 
 import { SidebarAppCta } from "@/components/courses/SidebarAppCta";
+import { getLocalizedAlternates, getSiteLocale } from "@/lib/i18n/server";
 import { HelpBand } from "@/components/ui/HelpBand";
 
 import {
