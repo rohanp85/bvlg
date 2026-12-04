@@ -508,7 +508,9 @@ export function RajaswalaParicharya() {
               <strong>70.2 to 80%</strong>
               <h3>{t("School")}</h3>
               <p>
-                {isHindi ? "भारत में स्कूल जाने वाली और किशोरियों में मासिक धर्म के दौरान ऐंठन (डिसमेनोरिया) की समस्या देखी जाती है।" : "of school-going and adolescent girls in India suffer from menstrual cramps (dysmenorrhea)."
+                {isHindi
+                  ? "भारत में स्कूल जाने वाली और किशोरियों में मासिक धर्म के दौरान ऐंठन (डिसमेनोरिया) की समस्या देखी जाती है।"
+                  : "of school-going and adolescent girls in India suffer from menstrual cramps (dysmenorrhea)."}
               </p>
             </div>
           </div>
@@ -605,9 +607,9 @@ export function RajaswalaParicharya() {
                     {t("3 · THE COURSE")}
                   </div>
 
-                  <h3>Rajaswala Paricharya</h3>
+                  <h3>{t("Rajaswala Paricharya")}</h3>
 
-                  <p>online course</p>
+                  <p>{t("online course")}</p>
 
                 
                 </div>
@@ -653,7 +655,7 @@ export function RajaswalaParicharya() {
               href={href(LINKS.course)}
               className={styles.primaryButton}
             >
-              Explore the online course
+              {t("Explore the online course")}
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -966,7 +968,7 @@ export function RajaswalaParicharya() {
                 <div className={styles.careStep}>
                   <span className={styles.stepNumber}>1</span>
 
-                  <span>Rajaswala Paricharya</span>
+                  <span>{t("Rajaswala Paricharya")}</span>
 
                   <small>{isHindi ? "ई-लर्निंग · ₹251" : "E-Learning · ₹251"}</small>
                 </div>
