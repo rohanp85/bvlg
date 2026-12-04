@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import styles from "./BlogPost.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /** "On this page" with scroll-spy (Figma 218:1465). Items smooth-scroll to the heading anchors. */
 export function PostToc({ items }: { items: Array<{ id: string; text: string }> }) {
+  const { isHindi } = useSiteLocale();
   const [current, setCurrent] = useState(items[0]?.id ?? "");
   useEffect(() => {
     const update = () => {
@@ -23,7 +25,7 @@ export function PostToc({ items }: { items: Array<{ id: string; text: string }> 
   return (
     <nav className={styles.toc} aria-labelledby="toc-title">
       <p id="toc-title" className={styles.sideEyebrow}>
-        ON THIS PAGE
+        {isHindi ? "इस पृष्ठ पर" : "ON THIS PAGE"}
       </p>
       {items.map((it) => (
         <a
