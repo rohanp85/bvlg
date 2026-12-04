@@ -20,7 +20,21 @@ export function PathsBrowser({ views, between }: { views: PathView[]; between: R
   const featured = shown.find((v) => v.path.featured);
   const rest = shown.filter((v) => !v.path.featured);
 
-  const chips: Array<{ id: PathGoal | "all"; label: string }> = [{ id: "all", label: isHindi ? "सभी यात्राएँ" : "All paths" }, ...PATH_GOALS];
+  const goalLabelsHi: Record<string, string> = {
+    "Raise my child": "अपने बच्चे का पालन-पोषण",
+    "Care for my health": "अपने स्वास्थ्य की देखभाल",
+    "Read the shastras": "शास्त्रों का अध्ययन",
+    "Discover India of temples": "मंदिरों के भारत को जानें",
+    "Know Your True History": "अपना यथार्थ इतिहास जानें",
+    "Rajaswala Paricharya": "ऋतुकाल परिचर्या",
+  };
+  const chips: Array<{ id: PathGoal | "all"; label: string }> = [
+    { id: "all", label: isHindi ? "सभी यात्राएँ" : "All paths" },
+    ...PATH_GOALS.map((item) => ({
+      ...item,
+      label: isHindi ? goalLabelsHi[item.label] ?? item.label : item.label,
+    })),
+  ];
 
   return (
     <>
@@ -50,7 +64,7 @@ export function PathsBrowser({ views, between }: { views: PathView[]; between: R
       </section>
 
       {featured && (
-        <section className={styles.featured} aria-label="Most popular path">
+        <section className={styles.featured} aria-label={isHindi ? "सबसे लोकप्रिय अध्ययन यात्रा" : "Most popular path"}>
           <div className="wrap">
             <FeaturedPath view={featured} />
           </div>
