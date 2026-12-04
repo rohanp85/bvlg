@@ -16,6 +16,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { FAQ_INTRO, faqSlug, type FaqGroup } from "@/content/faqs";
 
 import styles from "./Faqs.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /** Escape for RegExp */
 const esc = (s: string) =>
@@ -131,6 +132,7 @@ export function FaqBrowser({
   groups: FaqGroup[];
   initialQuery: string;
 }) {
+  const { isHindi, href } = useSiteLocale();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -281,23 +283,23 @@ export function FaqBrowser({
         <div className={`wrap ${styles.heroInner}`}>
           <div className={styles.heroHead}>
             <nav
-              aria-label="Breadcrumb"
+              aria-label={isHindi ? "नेविगेशन क्रम" : "Breadcrumb"}
               className={styles.crumbs}
             >
-              <Link href="/">Home</Link>
+              <Link href={href("/")}>{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
               <span aria-hidden="true">/</span>
-              <span aria-current="page">FAQs</span>
+              <span aria-current="page">{isHindi ? "अक्सर पूछे जाने वाले प्रश्न" : "FAQs"}</span>
             </nav>
 
             <p className={styles.eyebrow}>
-              Frequently asked questions
+              {isHindi ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently asked questions"}
             </p>
 
             <h1
               id="faq-title"
               className={styles.h1}
             >
-              How can we help?
+              {isHindi ? "हम आपकी कैसे सहायता कर सकते हैं?" : "How can we help?"}
             </h1>
           </div>
 
@@ -325,7 +327,7 @@ export function FaqBrowser({
               id="faq-q"
               type="search"
               className={styles.searchInput}
-              placeholder='Search a question, e.g. "refund" or "Hindi"'
+              placeholder={isHindi ? 'प्रश्न खोजें, जैसे "रिफंड" या "हिन्दी"' : 'Search a question, e.g. "refund" or "Hindi"'}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoComplete="off"
@@ -379,7 +381,7 @@ export function FaqBrowser({
       <section
         id="faq-results"
         className={styles.body}
-        aria-label="Questions and answers"
+        aria-label={isHindi ? "प्रश्न और उत्तर" : "Questions and answers"}
       >
         <div className={`wrap ${styles.bodyInner}`}>
           <aside className={styles.side}>
@@ -447,7 +449,7 @@ export function FaqBrowser({
             {total === 0 ? (
               <div className={styles.noResults}>
                 <h2 className={styles.groupTitle}>
-                  No results for “{q}”
+                  {isHindi ? `“${q}” के लिए कोई परिणाम नहीं मिला` : `No results for “${q}”`}
                 </h2>
 
                 <p className={styles.noResultsText}>
@@ -468,7 +470,7 @@ export function FaqBrowser({
                   </Button>
 
                   <ButtonLink
-                    href="/contact"
+                    href={href("/contact")}
                     size="md"
                     variant="secondary"
                   >
