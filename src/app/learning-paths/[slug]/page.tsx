@@ -23,6 +23,7 @@ import { getCatalogue } from "@/lib/lms";
 import { buildPathView } from "@/lib/paths";
 
 import { CourseLanguageLink } from "@/components/paths/CourseLanguageLink";
+import { HindiContent } from "@/lib/i18n/server";
 
 export const instant = false;
 
@@ -99,6 +100,7 @@ export default async function LearningPathPage({ params }: PageProps<"/learning-
   };
 
   return (
+    <HindiContent>
     <AgeProvider initial={page.ages?.defaultOption ?? null}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -405,5 +407,6 @@ export default async function LearningPathPage({ params }: PageProps<"/learning-
 
       <PromoTab page={`/learning-paths/${slug}`} />
     </AgeProvider>
+    </HindiContent>
   );
 }
