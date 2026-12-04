@@ -25,6 +25,8 @@ import { isRemote, languagesLabel } from "@/lib/format";
 import { getCatalogCourse } from "@/lib/lms";
 import styles from "@/components/blog-post/BlogPost.module.css";
 import { BLOG_AUTHOR } from "@/content/blog-author";
+import { getLocalizedAlternates } from "@/lib/i18n/server";
+import { translateTexts } from "@/lib/google-translate";
 
 export const instant = false;
 
@@ -45,16 +47,28 @@ export async function generateMetadata({
 
   if (!post) return {};
 
+  let title = post.title;
+  let description = post.excerpt;
+  const isHindi = (await headers()).get("x-site-locale") === "hi";
+  if (isHindi) {
+    try {
+      [title, description] = await translateTexts([title, description], {
+        sourceLanguage: "en",
+        targetLanguage: "hi",
+      });
+    } catch (error) {
+      console.warn("[blog] Hindi metadata translation unavailable.", error);
+    }
+  }
+
   return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: {
-      canonical: `/blogs/${post.slug}`,
-    },
+    title,
+    description,
+    alternates: await getLocalizedAlternates(`/blogs/${post.slug}`),
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       images: [post.leadImage ?? post.thumbnail].filter(Boolean),
     },
   };
