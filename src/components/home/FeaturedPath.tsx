@@ -24,13 +24,14 @@ export interface FeaturedPathData {
 }
 
 /** Figma 124:910 — {isHindi ? "विशेष अध्ययन यात्रा" : "Featured Learning Path"}. Stage items link to each step's course page (dev notes §5). */
-export function FeaturedPath({ path }: { path: FeaturedPathData }) {\n  const { isHindi, href } = useSiteLocale();
+export function FeaturedPath({ path }: { path: FeaturedPathData }) {
+  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="featured-path-title">
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.head}>
           <h2 id="featured-path-title" className={styles.title}>
-            Featured Learning Path
+            {isHindi ? "विशेष अध्ययन यात्रा" : "Featured Learning Path"}
           </h2>
           <p className={styles.lead}>{isHindi ? "सार्थक विकास के लिए तैयार की गई क्रमबद्ध अध्ययन यात्रा के साथ गहराई से सीखें।" : "Dive deep into a curated learning sequence designed for transformative growth."}</p>
         </div>
