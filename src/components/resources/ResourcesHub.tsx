@@ -479,7 +479,7 @@ export function ResourcesHub({
                 rel="noopener noreferrer"
                 className={styles.youtubeWatchLink}
               >
-                Listen now →
+                {isHindi ? "अभी सुनें" : "Listen now"} →
               </Link>
             </div>
           </div>
@@ -574,7 +574,7 @@ export function ResourcesHub({
           }
           link={{
             href: "/courses?format=e-books",
-            label: "See all E-books",
+            label: isHindi ? "सभी ई-पुस्तकें देखें" : "See all E-books",
           }}
         >
           <ul className={styles.grid4}>
@@ -611,7 +611,7 @@ export function ResourcesHub({
                 </span>
                 <span className={styles.livePrice}>{session.priceInr === 0 ? "Free" : formatInr(session.priceInr)}</span>
                 <ButtonLink href={session.detailsUrl} variant="secondary" size="md" aria-label={`View details: ${session.title}`}>
-                  View details&nbsp; <Arrow />
+                  {isHindi ? "विवरण देखें" : "View details"}&nbsp; <Arrow />
                 </ButtonLink>
               </li>
               ))}
@@ -646,7 +646,7 @@ export function ResourcesHub({
               variant="primaryDark"
               size="lg"
             >
-              Explore learning paths
+              {isHindi ? "अध्ययन यात्राएँ देखें" : "Explore learning paths"}
             </ButtonLink>
 
             <ButtonLink
@@ -654,7 +654,7 @@ export function ResourcesHub({
               variant="secondaryDark"
               size="lg"
             >
-              Browse all courses
+              {isHindi ? "सभी पाठ्यक्रम देखें" : "Browse all courses"}
             </ButtonLink>
           </div>
         </div>
