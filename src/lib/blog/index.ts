@@ -435,6 +435,6 @@ export async function translateBlogPostToHindi(post: BlogPost): Promise<BlogPost
     return { ...post, title, excerpt, language: "hi", body: body as BlogBlock[] };
   } catch (error) {
     console.warn("[blog] Hindi translation unavailable; showing source content.", error);
-    return post;
+    return { ...post, body: body as BlogBlock[] };
   }
 }
