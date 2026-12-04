@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BlogBrowser, BlogBrowserWithParams } from "@/components/blogs/BlogBrowser";
 import { cardOf, getBlogPosts, readMinutes } from "@/lib/blog";
+import { getLocalizedAlternates, getSiteLocale } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Blogs",
-  description: "Reflections and essays from Brahm Varchas, in English and Hindi.",
-  alternates: { languages: { en: "/blogs", hi: "/hi/blogs", "x-default": "/blogs" } },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "लेख" : "Blogs",
+    description: isHindi
+      ? "ब्रह्मवर्चस के विचार, लेख और भारतीय ज्ञान परंपराओं पर आधारित निबंध।"
+      : "Reflections and essays from Brahm Varchas, in English and Hindi.",
+    alternates: await getLocalizedAlternates("/blogs"),
+  };
+}
 
 /** Blogs listing (Figma 124:5435). Posts come from the blog CMS (Sanity, phase 2). */
 export default async function BlogsPage() {
