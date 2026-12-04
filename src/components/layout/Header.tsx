@@ -383,7 +383,7 @@ export function Header() {
               size="sm"
               className={styles.desktopOnly}
             >
-              Become a member
+              {t("Become a member")}
             </ButtonLink>
 
             <button
@@ -455,7 +455,7 @@ export function Header() {
                   setActiveMobileStream(null);
                 }}
               >
-                Knowledge Streams
+                {t("Knowledge Streams")}
 
                 <svg
                   className={`${styles.drawerChevron} ${
@@ -514,7 +514,7 @@ export function Header() {
 
                           <span className={styles.mobileStreamName}>
                             <span lang="hi">{stream.nameHi}</span>
-                            <span>{stream.labelEn}</span>
+                            {!isHindi && <span>{stream.labelEn}</span>}
                           </span>
 
                           <svg
@@ -571,9 +571,7 @@ export function Header() {
                                     <span lang="hi">
                                       {category.nameHi}
                                     </span>
-                                    <span>
-                                      {category.nameEn}
-                                    </span>
+                                    {!isHindi && <span>{category.nameEn}</span>}
                                   </span>
                                 </Link>
                               </li>
@@ -603,11 +601,11 @@ export function Header() {
             {PRIMARY_NAV.map((item) => (
               <li key={item.href}>
                 <Link
-                  href={item.href}
+                  href={href(item.href)}
                   className={styles.drawerItem}
                   onClick={closeDrawer}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               </li>
             ))}
@@ -619,17 +617,17 @@ export function Header() {
                 className={styles.drawerItem}
                 onClick={closeDrawer}
               >
-                Login
+                {t("Login")}
               </a>
             </li>
           </ul>
 
           <ButtonLink
-            href="/membership"
+            href={href("/membership")}
             size="lg"
             className={styles.drawerCta}
           >
-            Become a member
+            {t("Become a member")}
           </ButtonLink>
         </nav>
       </div>
