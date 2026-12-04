@@ -22,5 +22,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...LEARNING_PATHS.map((p) => `/learning-paths/${p.slug}`),
     ...STREAMS.flatMap((s) => s.categories.filter((c) => c.live).map((c) => categoryHref(s.slug, c.slug))),
   ];
-  return paths.map((p) => ({ url: `${site}${p}` }));
+  const uniquePaths = [...new Set(paths)];
+  return uniquePaths.flatMap((p) => {
+    const canonical = `${site}${p}`;
+    const hindi = `${site}/hi${p === "/" ? "" : p}`;
+    const languages = { en: canonical, hi: hindi, "x-default": canonical };
+    return [
+      { url: canonical, alternates: { languages } },
+      { url: hindi, alternates: { languages } },
+    ];
+  });
 }
