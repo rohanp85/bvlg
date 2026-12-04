@@ -10,6 +10,7 @@ import { STREAMS, getStream, type StreamSlug } from "@/content/streams";
 import type { BlogPost } from "@/lib/blog/types";
 import { BlogCard, formatPostDate } from "./BlogCard";
 import styles from "./Blogs.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const STREAM_SLUGS = STREAMS.map((x) => x.slug);
 const PER_PAGE = 6;
@@ -58,9 +59,9 @@ function toSearch(q: Query): string {
 
 function meta(p: BlogPost): string {
   return [
-    `By ${p.author}`,
+    isHindi ? `${p.author} द्वारा` : `By ${p.author}`,
     formatPostDate(p.date),
-    p.readMinutes ? `${p.readMinutes} min read` : "",
+    p.readMinutes ? isHindi ? `${p.readMinutes} मिनट का पठन` : `${p.readMinutes} min read` : "",
   ]
     .filter(Boolean)
     .join("  ·  ");
@@ -112,6 +113,7 @@ export function BlogBrowser({
   posts: BlogPost[];
   initial: Query;
 }) {
+  const { isHindi, href } = useSiteLocale();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -189,18 +191,18 @@ export function BlogBrowser({
 
         <div className={`wrap ${styles.heroInner}`}>
           <nav aria-label="Breadcrumb" className={styles.crumbs}>
-            <Link href="/">Home</Link>
+            <Link href={href("/")}>{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/resources">Resources</Link>
+            <Link href={href("/resources")}>{isHindi ? "संसाधन" : "Resources"}</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Blogs</span>
+            <span aria-current="page">{isHindi ? "ब्लॉग" : "Blogs"}</span>
           </nav>
 
           <div className={styles.heroRow}>
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>
                 <span lang="hi">ब्लॉग</span>
-                {"  ·  "}Blogs
+                {"  ·  "}{isHindi ? "ब्लॉग" : "Blogs"}
               </p>
 
               <h1 id="blogs-title" className={styles.h1}>
