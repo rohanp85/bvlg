@@ -16,6 +16,7 @@ const TRANSLATABLE_PROP_KEYS = new Set([
   "titleText",
   "titleEn",
   "titleLine",
+  "titleLines",
   "titleAccent",
   "summary",
   "description",
@@ -43,6 +44,9 @@ const TRANSLATABLE_PROP_KEYS = new Set([
   "role",
   "roles",
   "meta",
+  "aside",
+  "accent",
+  "en",
   "unit",
   "placeholder",
   "success",
@@ -78,8 +82,10 @@ function collectTranslatableValue(
   }
 
   if (!value || typeof value !== "object" || isValidElement(value)) return;
+  const record = value as Record<string, unknown>;
+  if (record.hi === true || record.titleIsHindi === true) return;
 
-  for (const [childKey, childValue] of Object.entries(value)) {
+  for (const [childKey, childValue] of Object.entries(record)) {
     collectTranslatableValue(childValue, childKey, texts);
   }
 }
@@ -104,9 +110,14 @@ function translatePropValue(
     return value;
   }
 
+  const record = value as Record<string, unknown>;
+  const preserveSourceLanguage = record.hi === true || record.titleIsHindi === true;
   const next: Record<string, unknown> = {};
   for (const [childKey, childValue] of Object.entries(value)) {
-    next[childKey] = translatePropValue(childValue, childKey, translated);
+    next[childKey] =
+      preserveSourceLanguage && childKey !== "href"
+        ? childValue
+        : translatePropValue(childValue, childKey, translated);
   }
   return next;
 }
@@ -276,7 +287,7 @@ export async function HindiContent({ children }: { children: ReactNode }) {
 
     if (!isValidElement(node)) return;
     const element = node as ReactElement<Record<string, unknown>>;
-    if (element.props.dangerouslySetInnerHTML) return;
+    if (element.props.dangerouslySetInnerHTML || element.props.lang === "hi") return;
 
     collect(element.props.children);
     for (const [key, value] of Object.entries(element.props)) {
