@@ -194,7 +194,6 @@ const HINDI_COPY: Record<string, string> = {
   "Age-appropriate learning": "आयु-अनुकूल शिक्षण",
   "Age-appropriate learning, as individual copies or bulk orders.": "व्यक्तिगत प्रतियों या थोक ऑर्डर के रूप में आयु-अनुकूल शिक्षण सामग्री।",
   "A resource designed to help girls understand menstrual health through age-appropriate educational storytelling.": "आयु-अनुकूल शैक्षिक कहानियों के माध्यम से बालिकाओं को मासिक धर्म स्वास्थ्य समझाने के लिए तैयार संसाधन।",
-  "Institutional workshops": "संस्थागत कार्यशालाएँ",
   "For institutions": "संस्थाओं के लिए",
   "For schools, colleges and organisations": "स्कूलों, कॉलेजों और संगठनों के लिए",
   "For schools, colleges, universities, corporates and other organisations.": "स्कूलों, कॉलेजों, विश्वविद्यालयों, कॉर्पोरेट और अन्य संगठनों के लिए।",
