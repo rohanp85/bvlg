@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import localFont from "next/font/local";
 
 import Script from "next/script";
@@ -79,12 +80,15 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: LayoutProps<"/">) {
+  const requestHeaders = await headers();
+  const locale = requestHeaders.get("x-site-locale") === "hi" ? "hi" : "en";
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${lato.variable} ${devanagari.variable}`}
     >
       <body>
