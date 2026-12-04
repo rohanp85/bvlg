@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "E-learning courses, E-books, live sessions, videos and short films across six knowledge streams, in English and Hindi.",
   alternates: {
-    canonical: "/courses",
+    languages: { en: "/courses", hi: "/hi/courses", "x-default": "/courses" },
   },
 };
 
