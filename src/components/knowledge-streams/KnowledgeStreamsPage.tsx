@@ -188,7 +188,7 @@ export default function KnowledgeStreamsPage({
                 <span lang="hi">{active.nameHi}</span>
                 <span className={styles.detailNameEn}>
                   {" · "}
-                  {active.shortEn}
+                  {isHindi ? active.nameHi : active.shortEn}
                 </span>
               </p>
             </div>
@@ -241,11 +241,11 @@ export default function KnowledgeStreamsPage({
                             {category.nameHi}
                           </span>
                           {" "}
-                          {category.nameEn}
+                          {isHindi ? "" : category.nameEn}
                         </span>
 
                         <span className={styles.categoryBlurb}>
-                          {category.blurb}
+                          {isHindi ? t(category.blurb) : category.blurb}
                         </span>
                       </span>
 
