@@ -143,7 +143,10 @@ export async function translateFaqGroupsToHindi(
 ): Promise<FaqGroup[]> {
   const result = groups.map((group) => ({
     ...group,
-    items: group.items.map((item) => ({ ...item })),
+    items: group.items.map((item) => ({
+      ...item,
+      a: item.a.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, (_match, label: string, href: string) => `[${label}](${localizeHref(href, "hi")})`),
+    })),
   }));
   const source: string[] = [];
   const apply: Array<(value: string) => void> = [];
@@ -192,7 +195,7 @@ export async function translateFaqGroupsToHindi(
     return result;
   } catch (error) {
     console.warn("[faq] Hindi translation unavailable; showing source content.", error);
-    return groups;
+    return result;
   }
 }
 
@@ -246,6 +249,6 @@ export async function HindiContent({ children }: { children: ReactNode }) {
     return await translateTextNodes(children, map);
   } catch (error) {
     console.warn("[i18n] Hindi page translation unavailable; showing source content.", error);
-    return children;
+    return translateTextNodes(children, new Map());
   }
 }
