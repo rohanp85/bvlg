@@ -8,7 +8,6 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ButtonLink } from "@/components/ui/Button";
 import { getStream } from "@/content/streams";
 import {
-import { HindiContent } from "@/lib/i18n/server";
   DESIGN_FIXTURE_TESTIMONIALS,
   FEATURED_VIDEO,
   SHARE_LINKS,
@@ -16,6 +15,7 @@ import { HindiContent } from "@/lib/i18n/server";
   type Testimonial,
 } from "@/content/testimonials";
 import { fixturesAllowed, getCatalogue } from "@/lib/lms";
+import { HindiContent } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Testimonials",
