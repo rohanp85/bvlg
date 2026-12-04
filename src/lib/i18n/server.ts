@@ -2,15 +2,147 @@ import "server-only";
 
 import type { FaqGroup } from "@/content/faqs";
 import { translateTexts } from "@/lib/google-translate";
-import { cloneElement, isValidElement, type ReactNode } from "react";
+import { localizeHref } from "@/lib/i18n/dictionary";
+import {
+  cloneElement,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { headers } from "next/headers";
 
-export async function translateFaqGroupsToHindi(groups: FaqGroup[]): Promise<FaqGroup[]> {
+const TRANSLATABLE_PROP_KEYS = new Set([
+  "title",
+  "titleText",
+  "titleLine",
+  "titleAccent",
+  "summary",
+  "description",
+  "text",
+  "lead",
+  "eyebrow",
+  "intro",
+  "body",
+  "paragraphs",
+  "quote",
+  "sub",
+  "signature",
+  "label",
+  "cta",
+  "ctaLabel",
+  "buttonLabel",
+  "linkLabel",
+  "short",
+  "long",
+  "caption",
+  "alt",
+  "role",
+  "roles",
+  "meta",
+  "unit",
+  "placeholder",
+  "success",
+  "successMessage",
+  "error",
+  "errorMessage",
+  "emptyState",
+  "tagline",
+  "before",
+  "after",
+  "subtitle",
+  "includesTitle",
+  "lessonsNote",
+  "q",
+  "a",
+  "aria-label",
+  "aria-description",
+]);
+
+function collectTranslatableValue(
+  value: unknown,
+  key: string,
+  texts: Set<string>,
+): void {
+  if (typeof value === "string") {
+    if (TRANSLATABLE_PROP_KEYS.has(key) && value.trim()) texts.add(value);
+    return;
+  }
+
+  if (Array.isArray(value)) {
+    value.forEach((item) => collectTranslatableValue(item, key, texts));
+    return;
+  }
+
+  if (!value || typeof value !== "object" || isValidElement(value)) return;
+
+  for (const [childKey, childValue] of Object.entries(value)) {
+    collectTranslatableValue(childValue, childKey, texts);
+  }
+}
+
+function translatePropValue(
+  value: unknown,
+  key: string,
+  translated: Map<string, string>,
+): unknown {
+  if (typeof value === "string") {
+    if (key === "href") return localizeHref(value, "hi");
+    return TRANSLATABLE_PROP_KEYS.has(key)
+      ? translated.get(value) ?? value
+      : value;
+  }
+
+  if (Array.isArray(value)) {
+    return value.map((item) => translatePropValue(item, key, translated));
+  }
+
+  if (!value || typeof value !== "object" || isValidElement(value)) {
+    return value;
+  }
+
+  const next: Record<string, unknown> = {};
+  for (const [childKey, childValue] of Object.entries(value)) {
+    next[childKey] = translatePropValue(childValue, childKey, translated);
+  }
+  return next;
+}
+
+async function translateTextNodes(
+  node: ReactNode,
+  translated: Map<string, string>,
+): Promise<ReactNode> {
+  if (typeof node === "string") {
+    return translated.get(node) ?? node;
+  }
+
+  if (Array.isArray(node)) {
+    return Promise.all(node.map((child) => translateTextNodes(child, translated)));
+  }
+
+  if (!isValidElement(node)) return node;
+
+  const element = node as ReactElement<Record<string, unknown>>;
+  const props = element.props;
+
+  if (props.dangerouslySetInnerHTML) return element;
+
+  const nextProps: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "children") {
+      nextProps.children = await translateTextNodes(value as ReactNode, translated);
+    } else {
+      nextProps[key] = translatePropValue(value, key, translated);
+    }
+  }
+
+  return cloneElement(element, nextProps);
+}
+
+export async function translateFaqGroupsToHindi(
+  groups: FaqGroup[],
+): Promise<FaqGroup[]> {
   const result = groups.map((group) => ({
     ...group,
-    title: group.title,
-    short: group.short,
-    unit: group.unit,
     items: group.items.map((item) => ({ ...item })),
   }));
   const source: string[] = [];
@@ -27,14 +159,20 @@ export async function translateFaqGroupsToHindi(groups: FaqGroup[]): Promise<Faq
     add(group.unit, (value) => { group.unit = value; });
     group.items.forEach((item) => {
       add(item.q, (value) => { item.q = value; });
-      // Translate prose and link labels independently so hrefs remain exact.
       const parts = item.a.split(/(\[[^\]]+\]\([^)]+\))/g);
       parts.forEach((part, index) => {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (match) {
-          add(match[1], (value) => { parts[index] = `[${value}](${match[2]})`; item.a = parts.join(""); });
+          const href = localizeHref(match[2], "hi");
+          add(match[1], (value) => {
+            parts[index] = `[${value}](${href})`;
+            item.a = parts.join("");
+          });
         } else {
-          add(part, (value) => { parts[index] = value; item.a = parts.join(""); });
+          add(part, (value) => {
+            parts[index] = value;
+            item.a = parts.join("");
+          });
         }
       });
       item.a = parts.join("");
@@ -58,23 +196,11 @@ export async function translateFaqGroupsToHindi(groups: FaqGroup[]): Promise<Faq
   }
 }
 
-
-async function translateTextNodes(node: ReactNode, translated: Map<string, string>): Promise<ReactNode> {
-  if (typeof node === "string") {
-    return translated.get(node) ?? node;
-  }
-  if (Array.isArray(node)) {
-    return Promise.all(node.map((child) => translateTextNodes(child, translated)));
-  }
-  if (!isValidElement(node)) return node;
-
-  const element = node as React.ReactElement<{ children?: ReactNode; dangerouslySetInnerHTML?: unknown }>;
-  if (element.props.dangerouslySetInnerHTML || element.props.children === undefined) return element;
-  const children = await translateTextNodes(element.props.children, translated);
-  return cloneElement(element, undefined, children);
-}
-
-/** Wrap server-rendered page content; only visible text nodes are translated. */
+/**
+ * Translate visible React text and explicitly allow-listed text props on the
+ * server. Structural fields (IDs, slugs, hrefs, prices, media URLs and form
+ * values) are not translated. Local internal hrefs receive the /hi prefix.
+ */
 export async function HindiContent({ children }: { children: ReactNode }) {
   const requestHeaders = await headers();
   if (requestHeaders.get("x-site-locale") !== "hi") return children;
@@ -83,17 +209,30 @@ export async function HindiContent({ children }: { children: ReactNode }) {
   const collect = (node: ReactNode): void => {
     if (typeof node === "string") {
       if (node.trim()) texts.add(node);
-    } else if (Array.isArray(node)) {
+      return;
+    }
+
+    if (Array.isArray(node)) {
       node.forEach(collect);
-    } else if (isValidElement(node)) {
-      const element = node as React.ReactElement<{ children?: ReactNode; dangerouslySetInnerHTML?: unknown }>;
-      if (!element.props.dangerouslySetInnerHTML) collect(element.props.children);
+      return;
+    }
+
+    if (!isValidElement(node)) return;
+    const element = node as ReactElement<Record<string, unknown>>;
+    if (element.props.dangerouslySetInnerHTML) return;
+
+    collect(element.props.children);
+    for (const [key, value] of Object.entries(element.props)) {
+      if (key !== "children" && key !== "dangerouslySetInnerHTML") {
+        collectTranslatableValue(value, key, texts);
+      }
     }
   };
-  collect(children);
 
+  collect(children);
   const source = [...texts];
   if (!source.length) return children;
+
   try {
     const output: string[] = [];
     for (let offset = 0; offset < source.length; offset += 100) {
@@ -102,6 +241,7 @@ export async function HindiContent({ children }: { children: ReactNode }) {
         targetLanguage: "hi",
       }));
     }
+
     const map = new Map(source.map((value, index) => [value, output[index] ?? value]));
     return await translateTextNodes(children, map);
   } catch (error) {
