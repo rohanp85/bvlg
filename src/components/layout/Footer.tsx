@@ -3,9 +3,10 @@ import { FOOTER_GROUPS, SITE, SOCIAL_LINKS } from "@/content/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { NewsletterForm } from "./NewsletterForm";
 import styles from "./Footer.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /** Figma 124:1323 "Footer" — identical on every page. */
-export function Footer() {
+export function Footer() {\n  const { t, href, isHindi } = useSiteLocale();
   const socials = SOCIAL_LINKS.filter((s) => Boolean(s.href));
   // dev notes §4: show the Subscribe form only when the email platform (LMS) is connected.
   const newsletterEnabled = Boolean(process.env.NEWSLETTER_SIGNUP_URL);
@@ -27,10 +28,10 @@ export function Footer() {
           </div>
 
           <div className={styles.newsletter}>
-            <h2 className={styles.newsTitle}>Stay connected</h2>
-            <p className={styles.newsText}>Join us for new courses, knowledge resources, live sessions and occasional updates.</p>
+            <h2 className={styles.newsTitle}>{t("Stay connected")}</h2>
+            <p className={styles.newsText}>{t("Join us for new courses, knowledge resources, live sessions and occasional updates.")}</p>
            <NewsletterForm />
-            <p className={styles.newsNote}>No clutter. Just thoughtful updates from Brahm Varchas.</p>
+            <p className={styles.newsNote}>{t("No clutter. Just thoughtful updates from Brahm Varchas.")}</p>
             {socials.length > 0 && (
               <ul className={styles.socials}>
                 {socials.map((s) => (
@@ -51,12 +52,12 @@ export function Footer() {
         <nav className={styles.groups} aria-label="Footer">
           {FOOTER_GROUPS.map((g) => (
             <div key={g.title} className={styles.group}>
-              <h2 className={styles.groupTitle}>{g.title}</h2>
+              <h2 className={styles.groupTitle}>{t(g.title)}</h2>
               <ul>
                 {g.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className={styles.link}>
-                      {l.label}
+                    <Link href={href(l.href)} className={styles.link}>
+                      {t(l.label)}
                     </Link>
                   </li>
                 ))}
