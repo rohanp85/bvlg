@@ -3,17 +3,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import styles from "./PrivacyPolicy.module.css";
-import { HindiContent } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, HindiContent } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Read the Privacy Policy of Brahm Varchas Shiksha, including information collection, use, sharing, user rights, data protection and country-specific privacy rights.",
-  alternates: {
-    canonical: "/privacy-policy",
-    languages: { en: "/privacy-policy", hi: "/hi/privacy-policy", "x-default": "/privacy-policy" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "गोपनीयता नीति" : "Privacy Policy",
+    description: isHindi
+      ? "यह नीति बताती है कि ब्रह्मवर्चस शिक्षा उपयोगकर्ताओं की जानकारी कैसे एकत्र, उपयोग और सुरक्षित रखता है।"
+      : "Read the Privacy Policy of Brahm Varchas Shiksha, including information collection, use, sharing, user rights, data protection and country-specific privacy rights.",
+    alternates: await getLocalizedAlternates("/privacy-policy"),
+  };
+}
 
 function Section({
   id,
