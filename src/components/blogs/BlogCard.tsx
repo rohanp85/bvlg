@@ -11,11 +11,15 @@ import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-export const formatPostDate = (iso: string | null) => (iso ? dateFmt.format(new Date(iso)) : "");
+export const formatPostDate = (iso: string | null, locale = "en-IN") =>
+  iso ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : "";
 
-/** "By Anshu Dubey  ·  12 Oct 2026" (date omitted while unknown). */
-export function byline(p: BlogPost): string {
-  return [`By ${p.author}`, formatPostDate(p.date)].filter(Boolean).join("  ·  ");
+/** "By Anshu Dubey · 12 Oct 2026" (date omitted while unknown). */
+export function byline(p: BlogPost, isHindi = false): string {
+  return [
+    `${isHindi ? "लेखक" : "By"} ${p.author}`,
+    formatPostDate(p.date, isHindi ? "hi-IN" : "en-IN"),
+  ].filter(Boolean).join("  ·  ");
 }
 
 /**
@@ -47,7 +51,7 @@ export function BlogCard({ post, showStream = false, tall = false }: { post: Blo
         </p>
         <span className={styles.cardRule} aria-hidden="true" />
         <p className={styles.cardMeta}>
-          <span>{byline(post)}</span>
+          <span>{byline(post, isHindi)}</span>
           {post.href && (
             <Link href={href(post.href)} className={styles.read} aria-label={`${isHindi ? "पढ़ें" : "Read"}: ${post.title}`}>
               {isHindi ? "पढ़ें" : "Read"} →
