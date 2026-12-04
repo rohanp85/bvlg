@@ -7,6 +7,7 @@ import type { PathView } from "@/lib/paths";
 import { PathTitle } from "./PathTitle";
 import { CourseLanguageLink } from "./CourseLanguageLink";
 import styles from "./PathCard.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /** Figma component "Path Card" (263:298). */
 export function PathCard({
@@ -17,6 +18,7 @@ export function PathCard({
   headingLevel?: 2 | 3;
 }) {
   const { path } = view;
+  const { isHindi, href } = useSiteLocale();
   const H = `h${headingLevel}` as const;
 
   return (
@@ -31,7 +33,14 @@ export function PathCard({
         />
 
         {path.badge && !path.featured && (
-          <span className={styles.badge}>{path.badge}</span>
+          <span className={styles.badge}>
+            {isHindi
+              ? path.badge === "Most popular path" ? "सबसे लोकप्रिय अध्ययन यात्रा"
+                : path.badge === "All steps free" ? "सभी चरण निःशुल्क"
+                : path.badge === "Step 1 is free" ? "पहला चरण निःशुल्क"
+                : path.badge
+              : path.badge}
+          </span>
         )}
       </div>
 
@@ -45,7 +54,7 @@ export function PathCard({
         </div>
 
         <H className={styles.title}>
-          <Link href={view.href} className={styles.titleLink}>
+          <Link href={href(view.href)} className={styles.titleLink}>
             <PathTitle path={path} />
           </Link>
         </H>
@@ -65,7 +74,7 @@ export function PathCard({
                 }`}
                 lang={s.titleIsHindi ? "hi" : undefined}
               >
-                <span className="sr-only">Step {s.number}: </span>
+                <span className="sr-only">{isHindi ? `चरण ${s.number}: ` : `Step ${s.number}: `}</span>
 
                 {s.href ? (
                   <CourseLanguageLink
@@ -108,9 +117,9 @@ export function PathCard({
             href={view.href}
             variant="secondary"
             size="md"
-            aria-label={`View path: ${path.titleText}`}
+            aria-label={isHindi ? `अध्ययन यात्रा देखें: ${path.titleText}` : `View path: ${path.titleText}`}
           >
-            View path <Arrow />
+            {isHindi ? "अध्ययन यात्रा देखें" : "View path"} <Arrow />
           </ButtonLink>
         </div>
       </div>
