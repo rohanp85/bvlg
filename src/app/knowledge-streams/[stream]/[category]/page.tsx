@@ -24,7 +24,7 @@ import {
 
 import { getCatalogue } from "@/lib/lms";
 import { buildPathView } from "@/lib/paths";
-import { HindiContent } from "@/lib/i18n/server";
+import { getLocalizedAlternates, HindiContent } from "@/lib/i18n/server";
 
 export const instant = false;
 
@@ -70,9 +70,9 @@ export async function generateMetadata({
   return {
     title: `${found.category.nameEn} | ${found.stream.shortEn}`,
     description: content?.lead ?? found.category.blurb,
-    alternates: {
-      canonical: categoryHref(found.stream.slug as StreamSlug, c),
-    },
+    alternates: await getLocalizedAlternates(
+      categoryHref(found.stream.slug as StreamSlug, c),
+    ),
   };
 }
 
