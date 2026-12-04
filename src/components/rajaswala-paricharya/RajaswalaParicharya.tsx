@@ -246,14 +246,29 @@ export function RajaswalaParicharya() {
     null,
   );
 
-  const [language, setLanguage] = useState<"en" | "hi">("en");
+  const { isHindi, href } = useSiteLocale();
+  const t = (copy: string) => (isHindi ? HINDI_COPY[copy] ?? copy : copy);
+  const routes = routes.map((item) => ({
+    ...item,
+    label: t(item.label),
+    description: t(item.description),
+  }));
+  const offerings = OFFERINGS.map((item) => ({
+    ...item,
+    title: t(item.title),
+    badge: t(item.badge),
+    audience: t(item.audience),
+    description: t(item.description),
+    details: t(item.details),
+    button: t(item.button),
+  }));
 
-  const route = ROUTES.find((item) => item.id === selectedRoute)!;
+  const route = routes.find((item) => item.id === selectedRoute)!;
 
   const handleRouteChange = (routeId: RouteKey) => {
     setSelectedRoute(routeId);
 
-    const routeItem = ROUTES.find((item) => item.id === routeId);
+    const routeItem = routes.find((item) => item.id === routeId);
 
     if (!routeItem) return;
 
@@ -282,9 +297,9 @@ export function RajaswalaParicharya() {
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
               <div className={styles.breadcrumb}>
-                <Link href="/">Home</Link>
+                <Link href={href("/")}>{t("Home")}</Link>
                 <span>/</span>
-                <Link href="/learning-paths">Learning Paths</Link>
+                <Link href={href("/learning-paths")}>{t("Learning Paths")}</Link>
                 <span>/</span>
                 <span>Rajaswala Paricharya</span>
               </div>
@@ -346,7 +361,7 @@ export function RajaswalaParicharya() {
 
               <div className={styles.heroActions}>
                 <Link
-                  href={LINKS.course}
+                  href={href(LINKS.course)}
                   className={styles.primaryButton}
                 >
                   Explore the online course
@@ -583,7 +598,7 @@ export function RajaswalaParicharya() {
             {/* CARD 3 */}
 
             <article className={styles.courseCard}>
-              <a href={LINKS.course}>
+              <a href={href(LINKS.course)}>
                 <div className={styles.courseCardImage}>
                   <img
                     src="/figma/rp-cou.png"
@@ -644,7 +659,7 @@ export function RajaswalaParicharya() {
 
           <div className={styles.understandingCTA}>
             <Link
-              href={LINKS.course}
+              href={href(LINKS.course)}
               className={styles.primaryButton}
             >
               Explore the online course
@@ -675,7 +690,7 @@ export function RajaswalaParicharya() {
           </div>
 
           <div className={styles.offeringsGrid}>
-            {OFFERINGS.map((item) => {
+            {offerings.map((item) => {
               const Icon = item.icon;
               const isOpen = openOffering === item.id;
 
@@ -782,7 +797,7 @@ export function RajaswalaParicharya() {
                 Integration requirements to be provided
               </p>
 
-              <Link href={LINKS.workshop}>
+              <Link href={href(LINKS.workshop)}>
                 Enquire
                 <ArrowRight size={13} />
               </Link>
@@ -796,7 +811,7 @@ export function RajaswalaParicharya() {
                 Gurukulam.
               </p>
 
-              <Link href={LINKS.consultation}>
+              <Link href={href(LINKS.consultation)}>
                 Request a consultation
                 <ArrowRight size={13} />
               </Link>
@@ -862,7 +877,7 @@ export function RajaswalaParicharya() {
               </ul>
 
               <Link
-                href={LINKS.comics}
+                href={href(LINKS.comics)}
                 className={styles.primaryButton}
               >
                 Visit the RP Comics page
@@ -885,21 +900,21 @@ export function RajaswalaParicharya() {
 
           <div className={styles.finalCTAButtons}>
             <Link
-              href={LINKS.workshop}
+              href={href(LINKS.workshop)}
               className={styles.finalPrimary}
             >
               Request an institutional workshop
             </Link>
 
             <Link
-              href={LINKS.course}
+              href={href(LINKS.course)}
               className={styles.finalSecondary}
             >
               Explore the online course
             </Link>
 
             <Link
-              href={LINKS.mailingList}
+              href={href(LINKS.mailingList)}
               className={styles.finalSecondary}
             >
               Join the RP mailing list
@@ -907,7 +922,7 @@ export function RajaswalaParicharya() {
           </div>
 
           <Link
-            href={LINKS.comics}
+            href={href(LINKS.comics)}
             className={styles.parentsLink}
           >
             Parents and educators: explore RP Comics
@@ -926,7 +941,7 @@ export function RajaswalaParicharya() {
 
           <div className={styles.carePathCard}>
             <Link
-              href={LINKS.carePath}
+              href={href(LINKS.carePath)}
               className={styles.carePathImage}
             >
               <img
@@ -999,7 +1014,7 @@ export function RajaswalaParicharya() {
                 </div>
 
                 <Link
-                  href={LINKS.carePath}
+                  href={href(LINKS.carePath)}
                   className={styles.carePathButton}
                 >
                   View path
