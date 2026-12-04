@@ -71,7 +71,7 @@ export function Footer() {\n  const { t, href, isHindi } = useSiteLocale();
         <div className={styles.legal}>
         
 <p className={styles.copy}>
-  © 2026 Brahm Varchas. All rights reserved. Design &amp; Developed by{" "}
+  © 2026 Brahm Varchas. {isHindi ? "सर्वाधिकार सुरक्षित। डिज़ाइन एवं विकास:" : "All rights reserved. Design &amp; Developed by"}{" "}
   <a
     href="https://thewebconcepts.com/"
     target="_blank"
