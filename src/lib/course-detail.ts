@@ -721,3 +721,150 @@ export function buildCourseView(
     related,
   };
 }
+
+
+/**
+ * Translate learner-facing LMS/CMS course copy for the /hi route.
+ * Identifiers, URLs, prices, dates, language codes and media metadata are
+ * deliberately excluded from translation.
+ */
+export async function translateCourseViewToHindi(view: CourseView): Promise<CourseView> {
+  const values: string[] = [];
+  const setters: Array<(value: string) => void> = [];
+  const add = (value: string | undefined, set: (value: string) => void) => {
+    if (typeof value !== "string" || !value.trim()) return;
+    values.push(value);
+    setters.push(set);
+  };
+
+  const course = { ...view.course };
+  add(course.title, (value) => { course.title = value; });
+  add(course.summary, (value) => { course.summary = value; });
+
+  let streamLabel = view.streamLabel;
+  let formatName = view.formatName;
+  let subtitle = view.subtitle;
+  let ctaLabel = view.ctaLabel;
+  let includesTitle = view.includesTitle;
+  let aboutTitle = view.aboutTitle;
+  add(streamLabel, (value) => { streamLabel = value; });
+  add(formatName, (value) => { formatName = value; });
+  add(subtitle, (value) => { subtitle = value; });
+  add(ctaLabel, (value) => { ctaLabel = value; });
+  add(includesTitle, (value) => { includesTitle = value; });
+  add(aboutTitle, (value) => { aboutTitle = value; });
+
+  const facts = view.facts.map((fact) => {
+    const item = { ...fact };
+    add(item.label, (value) => { item.label = value; });
+    add(item.value, (value) => { item.value = value; });
+    return item;
+  });
+  const includes = view.includes.map((fact) => {
+    const item = { ...fact };
+    add(item.label, (value) => { item.label = value; });
+    add(item.value, (value) => { item.value = value; });
+    return item;
+  });
+
+  const series = view.series ? {
+    ...view.series,
+    name: view.series.name,
+    steps: view.series.steps.map((step) => {
+      const item = { ...step };
+      add(item.label, (value) => { item.label = value; });
+      return item;
+    }),
+  } : null;
+  if (series) add(series.name, (value) => { series.name = value; });
+
+  const next = view.next ? { ...view.next } : null;
+  if (next) {
+    add(next.title, (value) => { next.title = value; });
+    add(next.meta, (value) => { next.meta = value; });
+  }
+
+  const tabs = view.tabs.map((tab) => {
+    const item: CourseTab = {
+      ...tab,
+      paragraphs: tab.paragraphs ? [...tab.paragraphs] : undefined,
+      lessons: tab.lessons?.map((lesson) => ({ ...lesson })),
+      checklist: tab.checklist ? [...tab.checklist] : undefined,
+      faq: tab.faq?.map((entry) => ({ ...entry })),
+      instructors: tab.instructors?.map((person) => ({ ...person })),
+    };
+    add(item.label, (value) => { item.label = value; });
+    item.paragraphs?.forEach((paragraph, index) =>
+      add(paragraph, (value) => { item.paragraphs![index] = value; })
+    );
+    item.lessons?.forEach((lesson) => {
+      add(lesson.title, (value) => { lesson.title = value; });
+      add(lesson.type, (value) => { lesson.type = value; });
+    });
+    if (item.lessonsNote) add(item.lessonsNote, (value) => { item.lessonsNote = value; });
+    item.checklist?.forEach((entry, index) =>
+      add(entry, (value) => { item.checklist![index] = value; })
+    );
+    item.faq?.forEach((entry) => {
+      add(entry.q, (value) => { entry.q = value; });
+      add(entry.a, (value) => { entry.a = value; });
+    });
+    item.instructors?.forEach((person) => {
+      add(person.subtitle, (value) => { person.subtitle = value; });
+      add(person.bio, (value) => { person.bio = value; });
+    });
+    if (item.languageText) {
+      add(item.languageText.before, (value) => { item.languageText!.before = value; });
+      add(item.languageText.after, (value) => { item.languageText!.after = value; });
+    }
+    return item;
+  });
+
+  try {
+    const { translateTexts, translateText } = await import("@/lib/google-translate");
+    const translated: string[] = [];
+    for (let offset = 0; offset < values.length; offset += 100) {
+      translated.push(...await translateTexts(values.slice(offset, offset + 100), {
+        sourceLanguage: "en",
+        targetLanguage: "hi",
+      }));
+    }
+    translated.forEach((value, index) => setters[index]?.(value));
+
+    const translatedTabs = await Promise.all(tabs.map(async (tab, index) => {
+      if (!tab.html?.trim()) return tab;
+      try {
+        return {
+          ...tab,
+          html: await translateText(tab.html, {
+            sourceLanguage: "en",
+            targetLanguage: "hi",
+            mimeType: "text/html",
+          }),
+        };
+      } catch (error) {
+        console.warn("[course] HTML translation unavailable for tab", index, error);
+        return tab;
+      }
+    }));
+
+    return {
+      ...view,
+      course,
+      streamLabel,
+      formatName,
+      subtitle,
+      ctaLabel,
+      includesTitle,
+      aboutTitle,
+      facts,
+      includes,
+      series,
+      next,
+      tabs: translatedTabs,
+    };
+  } catch (error) {
+    console.warn("[course] Hindi translation unavailable; showing source content.", error);
+    return view;
+  }
+}
