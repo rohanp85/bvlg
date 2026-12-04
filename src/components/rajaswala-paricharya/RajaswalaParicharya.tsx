@@ -248,7 +248,7 @@ export function RajaswalaParicharya() {
 
   const { isHindi, href } = useSiteLocale();
   const t = (copy: string) => (isHindi ? HINDI_COPY[copy] ?? copy : copy);
-  const routes = routes.map((item) => ({
+  const routes = ROUTES.map((item) => ({
     ...item,
     label: t(item.label),
     description: t(item.description),
@@ -319,9 +319,9 @@ export function RajaswalaParicharya() {
 </div>
 
               <h1>
-                Holistic health for women
+                {t("Holistic health for women")}
                 <br />
-                with Ayurveda
+                {t("with Ayurveda")}
               </h1>
 
               <p className={styles.heroLead}>
@@ -668,9 +668,9 @@ export function RajaswalaParicharya() {
             <h2>{t("One program, multiple ways to engage")}</h2>
 
             <p>
-              Four offerings to learn and apply Rajaswala
-              Paricharya: online course, RP Comics, institutional
-              workshops and webinars and live Q&A.
+              {isHindi
+                ? "रजस्वला परिचर्या को सीखने और जीवन में अपनाने के चार माध्यम: ऑनलाइन पाठ्यक्रम, RP कॉमिक्स, संस्थागत कार्यशालाएँ और वेबिनार एवं लाइव प्रश्नोत्तर।"
+                : "Four offerings to learn and apply Rajaswala Paricharya: online course, RP Comics, institutional workshops and webinars and live Q&A."}
             </p>
           </div>
 
@@ -750,7 +750,7 @@ export function RajaswalaParicharya() {
                     </a>
                   ) : (
                     <Link
-                      href={item.href}
+                      href={href(item.href)}
                       className={styles.offeringButton}
                     >
                       {item.button}
@@ -779,11 +779,11 @@ export function RajaswalaParicharya() {
               </h4>
 
               <p>
-                Integration requirements to be provided
+                {isHindi ? "एकीकरण संबंधी आवश्यकताएँ साझा की जानी हैं।" : "Integration requirements to be provided"}
               </p>
 
               <Link href={href(LINKS.workshop)}>
-                Enquire
+                {t("Enquire")}
                 <ArrowRight size={13} />
               </Link>
             </div>
@@ -792,12 +792,11 @@ export function RajaswalaParicharya() {
               <h4>{t("Expert consultation")}</h4>
 
               <p>
-                With Dr Pooja Makadia / Sanskruti Arya
-                Gurukulam.
+                {isHindi ? "डॉ. पूजा मकाडिया / संस्कृतिआर्य गुरुकुलम के साथ।" : "With Dr Pooja Makadia / Sanskruti Arya Gurukulam."}
               </p>
 
               <Link href={href(LINKS.consultation)}>
-                Request a consultation
+                {t("Request a consultation")}
                 <ArrowRight size={13} />
               </Link>
             </div>
