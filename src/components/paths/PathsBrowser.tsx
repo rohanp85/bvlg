@@ -6,28 +6,30 @@ import type { PathView } from "@/lib/paths";
 import { FeaturedPath } from "./FeaturedPath";
 import { PathCard } from "./PathCard";
 import styles from "./PathsPage.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /**
- * Goal chips (Figma 124:2491) filtering the featured path and the "More learning paths" grid
+ * Goal chips (Figma 124:2491) filtering the featured path and the "{isHindi ? "अन्य अध्ययन यात्राएँ" : "More learning paths"}" grid
  * (124:2581). Everything is server-rendered unfiltered; the chips only narrow what is shown.
  */
 export function PathsBrowser({ views, between }: { views: PathView[]; between: ReactNode }) {
+  const { isHindi } = useSiteLocale();
   const [goal, setGoal] = useState<PathGoal | "all">("all");
   const match = (v: PathView) => goal === "all" || v.path.goals.includes(goal);
   const shown = views.filter(match);
   const featured = shown.find((v) => v.path.featured);
   const rest = shown.filter((v) => !v.path.featured);
 
-  const chips: Array<{ id: PathGoal | "all"; label: string }> = [{ id: "all", label: "All paths" }, ...PATH_GOALS];
+  const chips: Array<{ id: PathGoal | "all"; label: string }> = [{ id: "all", label: isHindi ? "सभी यात्राएँ" : "All paths" }, ...PATH_GOALS];
 
   return (
     <>
       <section id="find-my-path" className={styles.goals} aria-labelledby="goals-title">
         <div className={`wrap ${styles.goalsInner}`}>
           <h2 id="goals-title" className={styles.goalsTitle}>
-            What do you want to achieve?
+            {isHindi ? "आप क्या हासिल करना चाहते हैं?" : "What do you want to achieve?"}
           </h2>
-          <div className={styles.chips} role="group" aria-label="Filter paths by goal">
+          <div className={styles.chips} role="group" aria-label={isHindi ? "लक्ष्य के अनुसार अध्ययन यात्राएँ फ़िल्टर करें" : "Filter paths by goal"}>
             {chips.map((c) => {
               const on = c.id === goal;
               return (
@@ -63,10 +65,10 @@ export function PathsBrowser({ views, between }: { views: PathView[]; between: R
             <h2 id="all-paths-title" className={styles.allTitle}>
               More learning paths
             </h2>
-            <p className={styles.allNote}>New paths are added as courses launch</p>
+            <p className={styles.allNote}>{isHindi ? "नए पाठ्यक्रमों के साथ नई अध्ययन यात्राएँ जोड़ी जाती हैं" : "New paths are added as courses launch"}</p>
           </div>
           <p className="sr-only" aria-live="polite">
-            {shown.length} {shown.length === 1 ? "path" : "paths"} shown
+            {isHindi ? `${shown.length} अध्ययन यात्राएँ दिखाई गईं` : `${shown.length} ${shown.length === 1 ? "path" : "paths"} shown`}
           </p>
           {rest.length > 0 ? (
             <ul className={styles.grid}>
@@ -78,9 +80,9 @@ export function PathsBrowser({ views, between }: { views: PathView[]; between: R
             </ul>
           ) : (
             <p className={styles.empty}>
-              No other paths for this goal yet.{" "}
+              {isHindi ? "इस लक्ष्य के लिए अभी कोई अन्य अध्ययन यात्रा उपलब्ध नहीं है।" : "No other paths for this goal yet."}{" "}
               <button type="button" className={styles.reset} onClick={() => setGoal("all")}>
-                Show all paths
+                {isHindi ? "सभी यात्राएँ दिखाएँ" : "Show all paths"}
               </button>
             </p>
           )}
