@@ -37,7 +37,7 @@ export function Hero({ stats }: { stats: HeroStat[] }) {
               <div key={s.label} className={styles.statGroup}>
                 {i > 0 && <span className={styles.statDivider} aria-hidden="true" />}
                 <div className={styles.stat}>
-                  <dt className={styles.statLabel}>{s.label}</dt>
+                  <dt className={styles.statLabel}>{isHindi ? ({ "Published Courses": "प्रकाशित पाठ्यक्रम", "Live sessions": "लाइव सत्र", "Active City Chapters": "सक्रिय शहर अध्याय" } as Record<string,string>)[s.label] ?? s.label : s.label}</dt>
                   <dd className={styles.statValue}>{s.value}</dd>
                 </div>
               </div>
