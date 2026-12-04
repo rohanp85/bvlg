@@ -8,6 +8,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ButtonLink } from "@/components/ui/Button";
 import { getStream } from "@/content/streams";
 import {
+import { HindiContent } from "@/lib/i18n/server";
   DESIGN_FIXTURE_TESTIMONIALS,
   FEATURED_VIDEO,
   SHARE_LINKS,
@@ -42,6 +43,7 @@ export default async function TestimonialsPage() {
   const featured = FEATURED_VIDEO ? view(FEATURED_VIDEO) : null;
 
   return (
+    <HindiContent>
     <>
       <section className={s.hero} aria-labelledby="t-title">
         <div className={`wrap ${s.heroInner}`}>
@@ -134,5 +136,6 @@ export default async function TestimonialsPage() {
         </div>
       </section>
     </>
+    </HindiContent>
   );
 }
