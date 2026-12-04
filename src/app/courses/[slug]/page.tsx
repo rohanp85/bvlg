@@ -250,7 +250,7 @@ export default async function CoursePage({
           className={styles.next}
         >
           <span className={styles.cardEyebrow}>
-            {isHindi ? "系列 में अगला" : "NEXT IN THE SERIES"}
+            {isHindi ? "श्रृंखला में अगला" : "NEXT IN THE SERIES"}
           </span>
 
           <span className={styles.nextTitle}>
