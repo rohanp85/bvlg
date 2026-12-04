@@ -367,7 +367,21 @@ export function headingsOf(body: BlogBlock[] = []) {
  * dates and CMS identifiers remain unchanged.
  */
 export async function translateBlogPostToHindi(post: BlogPost): Promise<BlogPost> {
-  if (post.language === "hi" || !post.body?.length) return post;
+  if (!post.body?.length) return post;
+  if (post.language === "hi") {
+    const localizedBody = post.body.map((block) => {
+      if (block.type !== "p" || !block.children?.length) return block;
+      return {
+        ...block,
+        children: block.children.map((child) =>
+          child.type === "link"
+            ? { ...child, href: localizeHref(child.href, "hi") }
+            : { ...child },
+        ),
+      };
+    });
+    return { ...post, body: localizedBody };
+  }
 
   const values: string[] = [post.title, post.excerpt];
   const slots: Array<(value: string) => void> = [];
