@@ -20,6 +20,7 @@ import { getStream } from "@/content/streams";
 import { buildCourseView, translateCourseViewToHindi } from "@/lib/course-detail";
 import { getCatalogue, getLmsCourseDetail } from "@/lib/lms";
 import { isRemote } from "@/lib/format";
+import { getLocalizedAlternates } from "@/lib/i18n/server";
 
 import styles from "@/components/course-page/CoursePage.module.css";
 
@@ -77,22 +78,19 @@ export async function generateMetadata({
   }
 
   const { view, lms } = loaded;
+  const isHindi = (await headers()).get("x-site-locale") === "hi";
+  const localizedView = isHindi ? await translateCourseViewToHindi(view) : view;
 
-  const title = view.course.title;
-  const description =
-    lms?.detail.seo.description || view.subtitle;
-
-  const image =
-    lms?.detail.seo.image_url || view.heroImage;
+  const title = localizedView.course.title;
+  const description = isHindi
+    ? localizedView.subtitle
+    : lms?.detail.seo.description || view.subtitle;
+  const image = lms?.detail.seo.image_url || view.heroImage;
 
   return {
     title,
     description,
-
-    alternates: {
-      canonical: `/courses/${slug}`,
-    },
-
+    alternates: await getLocalizedAlternates(`/courses/${slug}`),
     openGraph: {
       title,
       description,
