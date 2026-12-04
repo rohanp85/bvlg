@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { FaqBrowser, FaqBrowserWithParams } from "@/components/faqs/FaqBrowser";
 import { HelpBand } from "@/components/ui/HelpBand";
 import { FAQ_GROUPS, type FaqGroup } from "@/content/faqs";
 import { getCatalogue } from "@/lib/lms";
+import { translateFaqGroupsToHindi } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "FAQs",
@@ -20,7 +22,7 @@ export default async function FaqsPage() {
     .map((c) => `[${c.title}](/courses/${c.slug})`);
   const list = free.length > 1 ? `${free.slice(0, -1).join(", ")} and ${free[free.length - 1]}` : free[0];
 
-  const groups: FaqGroup[] = FAQ_GROUPS.map((g) =>
+  let groups: FaqGroup[] = FAQ_GROUPS.map((g) =>
     g.id === "courses" && list
       ? {
           ...g,
@@ -35,6 +37,11 @@ export default async function FaqsPage() {
         }
       : g,
   );
+
+  const requestHeaders = await headers();
+  if (requestHeaders.get("x-site-locale") === "hi") {
+    groups = await translateFaqGroupsToHindi(groups);
+  }
 
   const faqLd = {
     "@context": "https://schema.org",
