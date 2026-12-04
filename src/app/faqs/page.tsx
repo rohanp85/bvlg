@@ -10,7 +10,10 @@ import { translateFaqGroupsToHindi } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "FAQs",
   description: "Answers about Brahm Varchas courses, learning paths, payments, refunds, your account and workshops for institutions.",
-  alternates: { canonical: "/faqs" },
+  alternates: {
+    canonical: "/faqs",
+    languages: { en: "/faqs", hi: "/hi/faqs", "x-default": "/faqs" },
+  },
 };
 
 /** FAQs (Figma 124:6119). */
@@ -39,7 +42,8 @@ export default async function FaqsPage() {
   );
 
   const requestHeaders = await headers();
-  if (requestHeaders.get("x-site-locale") === "hi") {
+  const isHindi = requestHeaders.get("x-site-locale") === "hi";
+  if (isHindi) {
     groups = await translateFaqGroupsToHindi(groups);
   }
 
@@ -62,12 +66,19 @@ export default async function FaqsPage() {
         <FaqBrowserWithParams groups={groups} />
       </Suspense>
       <HelpBand
-        title="Still have a question?"
-        text="Ask Chetan, our AI assistant, or write to our team."
+        title={isHindi ? "क्या आपका कोई और प्रश्न है?" : "Still have a question?"}
+        text={isHindi ? "हमारे AI सहायक चेतन से पूछें या हमारी टीम को लिखें।" : "Ask Chetan, our AI assistant, or write to our team."}
         lead="large"
-        primary={{ label: "Contact us", href: "/contact", arrow: false }}
+        primary={{
+          label: isHindi ? "संपर्क करें" : "Contact us",
+          href: isHindi ? "/hi/contact" : "/contact",
+          arrow: false,
+        }}
         secondaryFirst
-        secondary={{ label: "Explore courses", href: "/courses" }}
+        secondary={{
+          label: isHindi ? "पाठ्यक्रम देखें" : "Explore courses",
+          href: isHindi ? "/hi/courses" : "/courses",
+        }}
       />
     </>
   );
