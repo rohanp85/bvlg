@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { PRIMARY_NAV } from "@/content/site";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 import {
   STREAMS,
   streamHref,
@@ -109,6 +110,7 @@ function MobileCategoryIcon({
 
 export function Header() {
   const pathname = usePathname() ?? "/";
+  const { t, href, isHindi } = useSiteLocale();
 
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -268,9 +270,9 @@ export function Header() {
         <div className={`wrap ${styles.bar}`}>
           {/* Logo */}
           <Link
-            href="/"
+            href={href("/")}
             className={styles.logo}
-            aria-label="Brahm Varchas — home"
+            aria-label={isHindi ? "ब्रह्मवर्चस — मुख्य पृष्ठ" : "Brahm Varchas — home"}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -305,7 +307,7 @@ export function Header() {
                   }
                 }}
               >
-                Knowledge Streams
+                {t("Knowledge Streams")}
 
                 {megaOpen && (
                   <svg
@@ -338,13 +340,13 @@ export function Header() {
             {PRIMARY_NAV.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={href(item.href)}
                 className={`${styles.navLink} ${
                   isActive(item.href) ? styles.navLinkActive : ""
                 }`}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >
-                {item.label}
+                {t(item.label)}
               </Link>
             ))}
           </nav>
@@ -354,7 +356,7 @@ export function Header() {
             <button
               type="button"
               className={styles.iconBtn}
-              aria-label="Open search"
+              aria-label={t("Open search")}
               aria-expanded={searchOpen}
               onClick={openSearch}
             >
@@ -377,7 +379,7 @@ export function Header() {
             </a>
 
             <ButtonLink
-              href="/membership"
+              href={href("/membership")}
               size="sm"
               className={styles.desktopOnly}
             >
@@ -387,7 +389,7 @@ export function Header() {
             <button
               type="button"
               className={styles.burger}
-              aria-label={drawerOpen ? "Close menu" : "Open menu"}
+              aria-label={drawerOpen ? t("Close menu") : t("Open menu")}
               aria-expanded={drawerOpen}
               aria-controls="mobile-drawer"
               onClick={() => {
