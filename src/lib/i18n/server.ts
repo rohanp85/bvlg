@@ -145,7 +145,7 @@ export async function translateFaqGroupsToHindi(
     ...group,
     items: group.items.map((item) => ({
       ...item,
-      a: item.a.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, (_match, label: string, href: string) => `[${label}](${localizeHref(href, "hi")})`),
+      a: item.a.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label: string, href: string) => `[${label}](${localizeHref(href, "hi")})`),
     })),
   }));
   const source: string[] = [];
