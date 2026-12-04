@@ -30,9 +30,9 @@ export async function translateFaqGroupsToHindi(groups: FaqGroup[]): Promise<Faq
       parts.forEach((part, index) => {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (match) {
-          add(match[1], (value) => { parts[index] = `[${value}](${match[2]})`; });
+          add(match[1], (value) => { parts[index] = `[${value}](${match[2]})`; item.a = parts.join(""); });
         } else {
-          add(part, (value) => { parts[index] = value; });
+          add(part, (value) => { parts[index] = value; item.a = parts.join(""); });
         }
       });
       item.a = parts.join("");
