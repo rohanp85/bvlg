@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import styles from "./CourseLanguageLink.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 type LanguageHrefs = {
   en?: string;
@@ -22,6 +23,7 @@ export function CourseLanguageLink({
   className?: string;
   children: ReactNode;
 }) {
+  const { isHindi } = useSiteLocale();
   const [open, setOpen] = useState(false);
 
   const englishHref = languageHrefs?.en;
@@ -116,20 +118,20 @@ export function CourseLanguageLink({
             <button
               type="button"
               className={styles.clClose}
-              aria-label="Close language selection"
+              aria-label={isHindi ? "भाषा चयन बंद करें" : "Close language selection"}
               onClick={() => setOpen(false)}
             >
               ×
             </button>
 
-            <p className={styles.clEyebrow}>COURSE LANGUAGE</p>
+            <p className={styles.clEyebrow}>{isHindi ? "पाठ्यक्रम की भाषा" : "COURSE LANGUAGE"}</p>
 
             <h2 id="course-language-title">
-              Choose your language
+              {isHindi ? "अपनी भाषा चुनें" : "Choose your language"}
             </h2>
 
             <p className={styles.clDescription}>
-              Select the language in which you want to study this course.
+              {isHindi ? "वह भाषा चुनें जिसमें आप यह पाठ्यक्रम पढ़ना चाहते हैं।" : "Select the language in which you want to study this course."}
             </p>
 
             <div className={styles.clOptions}>
@@ -137,7 +139,7 @@ export function CourseLanguageLink({
                 className={styles.clOption}
                 href={englishHref}
               >
-                <span>English</span>
+                <span>{isHindi ? "अंग्रेज़ी" : "English"}</span>
                 <span aria-hidden="true">→</span>
               </a>
 
@@ -146,7 +148,7 @@ export function CourseLanguageLink({
                 href={hindiHref}
               >
                 <span>
-                  हिन्दी <small>Hindi</small>
+                  {isHindi ? "हिन्दी" : "Hindi"} <small>{isHindi ? "हिन्दी" : "Hindi"}</small>
                 </span>
                 <span aria-hidden="true">→</span>
               </a>
