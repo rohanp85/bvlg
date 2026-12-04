@@ -15,13 +15,18 @@ import {
   type Testimonial,
 } from "@/content/testimonials";
 import { fixturesAllowed, getCatalogue } from "@/lib/lms";
-import { HindiContent } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, HindiContent } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Testimonials",
-  description: "Learners share what changed when Bharat's knowledge became part of their lives.",
-  alternates: { canonical: "/testimonials" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "शिक्षार्थियों के अनुभव" : "Testimonials",
+    description: isHindi
+      ? "जानें कि भारत का ज्ञान शिक्षार्थियों के जीवन में क्या परिवर्तन ला रहा है।"
+      : "Learners share what changed when Bharat's knowledge became part of their lives.",
+    alternates: await getLocalizedAlternates("/testimonials"),
+  };
+}
 
 /** Testimonials (Figma 124:5803). */
 export default async function TestimonialsPage() {
