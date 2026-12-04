@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { CourseSummary } from "@/lib/lms/types";
 import styles from "./StartLearning.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -17,11 +18,11 @@ const FILTERS = [
 type FilterKey = (typeof FILTERS)[number]["key"];
 
 /**
- * Figma 124:627 — "Start Learning". Chips filter client-side (dev notes §3).
+ * Figma 124:627 — "{isHindi ? "सीखना शुरू करें" : "Start Learning"}". Chips filter client-side (dev notes §3).
  * If the LMS cannot supply popularity/new/beginner data the chips are hidden.
  */
 export function StartLearning({ courses, showFilters }: { courses: CourseSummary[]; showFilters: boolean }) {
-  const [filter, setFilter] = useState<FilterKey>("all");
+  const { isHindi, href } = useSiteLocale();\n  const [filter, setFilter] = useState<FilterKey>("all");
   const visible = useMemo(
     () => (filter === "all" ? courses : courses.filter((c) => c.tags.includes(filter))).slice(0, 4),
     [courses, filter],
@@ -31,7 +32,7 @@ export function StartLearning({ courses, showFilters }: { courses: CourseSummary
     <section className={styles.section} aria-labelledby="start-learning-title">
       <div className={`wrap-narrow ${styles.inner}`}>
         <div className={styles.head}>
-          <Eyebrow>FEATURED COURSES</Eyebrow>
+          <Eyebrow>{isHindi ? "चुनिंदा पाठ्यक्रम" : "FEATURED COURSES"}</Eyebrow>
           <div className={styles.headRow}>
             <h2 id="start-learning-title" className={styles.title}>
               Start Learning
@@ -45,7 +46,7 @@ export function StartLearning({ courses, showFilters }: { courses: CourseSummary
         </div>
 
         {showFilters && courses.length > 0 && (
-          <div className={styles.chips} role="group" aria-label="Filter courses">
+          <div className={styles.chips} role="group" aria-label={isHindi ? "पाठ्यक्रम फ़िल्टर करें" : "Filter courses"}>
             {FILTERS.map((f) => (
               <button
                 key={f.key}
@@ -54,7 +55,7 @@ export function StartLearning({ courses, showFilters }: { courses: CourseSummary
                 aria-pressed={filter === f.key}
                 onClick={() => setFilter(f.key)}
               >
-                {f.label}
+                {isHindi ? ({ all: "सभी", popular: "लोकप्रिय", new: "नए", beginner: "शुरुआती" } as const)[f.key] : f.label}
               </button>
             ))}
           </div>
@@ -71,14 +72,14 @@ export function StartLearning({ courses, showFilters }: { courses: CourseSummary
         ) : (
           <p className={styles.empty} role="status">
             {courses.length === 0
-              ? "Courses will appear here shortly."
-              : "No courses match this filter yet."}
+              ? isHindi ? "पाठ्यक्रम जल्द ही यहाँ दिखाई देंगे।" : "Courses will appear here shortly."
+              : isHindi ? "इस फ़िल्टर से मेल खाते पाठ्यक्रम अभी उपलब्ध नहीं हैं।" : "No courses match this filter yet."}
           </p>
         )}
 
         <div className={styles.more}>
-          <ButtonLink href="/courses" variant="secondary">
-            View All Courses
+          <ButtonLink href={href("/courses")} variant="secondary">
+            {isHindi ? "सभी पाठ्यक्रम देखें" : "View All Courses"}
           </ButtonLink>
         </div>
       </div>
