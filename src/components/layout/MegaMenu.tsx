@@ -256,7 +256,7 @@ export function MegaMenu({
             )}
 
             <ButtonLink
-              href={streamHref(active.slug)}
+              href={href(streamHref(active.slug))}
               size="md"
               onClick={onNavigate}
             >
