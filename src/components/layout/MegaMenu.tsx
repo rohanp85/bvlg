@@ -174,7 +174,7 @@ export function MegaMenu({
         <div className={styles.topRow}>
           <p className={styles.eyebrow}>
             <span className={styles.rule} aria-hidden="true" />
-            SIX STREAMS OF KNOWLEDGE
+            {isHindi ? "ज्ञान की छह धाराएँ" : "SIX STREAMS OF KNOWLEDGE"}
           </p>
 
           <Link
@@ -221,9 +221,11 @@ export function MegaMenu({
                     {stream.nameHi}
                   </span>
 
-                  <span className={styles.tileEn}>
-                    {stream.labelEn}
-                  </span>
+                  {!isHindi && (
+                    <span className={styles.tileEn}>
+                      {stream.labelEn}
+                    </span>
+                  )}
                 </Link>
               </li>
             );
@@ -239,7 +241,7 @@ export function MegaMenu({
                 <span lang="hi">{active.nameHi}</span>
 
                 <span className={styles.detailNameEn}>
-                  {`  ·  ${active.shortEn}`}
+                  {!isHindi && `  ·  ${active.shortEn}`}
                 </span>
               </p>
             </div>
@@ -247,11 +249,11 @@ export function MegaMenu({
             {active.detail && (
               <>
                 <p className={styles.detailHeadline}>
-                  {active.detail.headline}
+                  {isHindi ? t(active.detail.headline) : active.detail.headline}
                 </p>
 
                 <p className={styles.detailBody}>
-                  {active.detail.body}
+                  {isHindi ? t(active.detail.body) : active.detail.body}
                 </p>
               </>
             )}
@@ -273,7 +275,7 @@ export function MegaMenu({
                   श्रेणी
                 </span>
 
-                {`  ·  CATEGORIES IN ${active.shortEn.toUpperCase()}`}
+                {isHindi ? " · श्रेणियाँ" : `  ·  CATEGORIES IN ${active.shortEn.toUpperCase()}`}
               </p>
 
               <ul className={styles.catList}>
@@ -298,11 +300,11 @@ export function MegaMenu({
                             {category.nameHi}
                           </span>
 
-                          {`  ${category.nameEn}`}
+                          {!isHindi && `  ${category.nameEn}`}
                         </span>
 
                         <span className={styles.catBlurb}>
-                          {category.blurb}
+                          {isHindi ? t(category.blurb) : category.blurb}
                         </span>
                       </span>
 
