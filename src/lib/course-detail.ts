@@ -442,10 +442,18 @@ export function buildCourseView(
   ).filter((f) => f.value);
 
   // Series navigation and Next in the series.
+  // A series can contain Hindi and English editions. Only show steps
+  // that match the language of the currently opened course.
   const found = findSeriesForCourse(course.slug);
 
   let series: CourseView["series"] = null;
   let next: CourseView["next"] = null;
+
+  const currentLanguageCode =
+    course.languages[0] ?? (language === "Hindi" ? "hi" : "en");
+
+  const hasCurrentLanguage = (item: CatalogCourse) =>
+    item.languages.includes(currentLanguageCode);
 
   const lmsSeries = lms?.detail.series;
 
@@ -456,55 +464,87 @@ export function buildCourseView(
         .map((c) => [c.id, c]),
     );
 
-    const steps = lmsSeries.steps.map((st) =>
+    // Filter the Vacademy series itself, not just the separate related list.
+    const matchingLmsSteps = lmsSeries.steps.filter((st) => {
+      const stepCourse = byId.get(st.course_id);
+      return stepCourse
+        ? hasCurrentLanguage(stepCourse)
+        : st.current;
+    });
+
+    const matchingCourses = matchingLmsSteps.map((st) =>
       byId.get(st.course_id),
     );
 
-    const index = lmsSeries.steps.findIndex((st) => st.current);
+    const index = matchingLmsSteps.findIndex((st) => st.current);
 
-    series = {
-      name: lmsSeries.name,
-      steps: lmsSeries.steps.map((st, i) => ({
-        number: i + 1,
-        label: st.title,
-        href: steps[i] ? `/courses/${steps[i]!.slug}` : null,
-        current: st.current,
-      })),
-    };
-
-    const nextCourse = index >= 0 ? steps[index + 1] : undefined;
-
-    if (nextCourse) {
-      next = {
-        title: nextCourse.title,
-        meta: `${FORMAT_SHORT[nextCourse.format]}  ·  ${coursePrice(nextCourse)}  ·  View`,
-        href: `/courses/${nextCourse.slug}`,
+    if (matchingLmsSteps.length > 1) {
+      series = {
+        name: lmsSeries.name,
+        steps: matchingLmsSteps.map((st, i) => ({
+          number: i + 1,
+          label: st.title,
+          href: matchingCourses[i]
+            ? `/courses/${matchingCourses[i]!.slug}`
+            : null,
+          current: st.current,
+        })),
       };
+
+      const nextCourse =
+        index >= 0 ? matchingCourses[index + 1] : undefined;
+
+      if (nextCourse) {
+        next = {
+          title: nextCourse.title,
+          meta: `${FORMAT_SHORT[nextCourse.format]}  ·  ${coursePrice(nextCourse)}  ·  View`,
+          href: `/courses/${nextCourse.slug}`,
+        };
+      }
     }
   } else if (found) {
-    series = {
-      name: found.series.name,
-      steps: found.series.steps.map((s, i) => ({
-        number: i + 1,
-        label: s.label,
-        href: bySlug.has(s.slug)
-          ? `/courses/${s.slug}`
-          : null,
-        current: i === found.index,
-      })),
-    };
+    // Apply the same language rule to the local/CMS series fallback.
+    // Keep unlisted CMS steps because their language cannot be inferred
+    // from the catalogue; known courses must match the current language.
+    const matchingFallbackSteps = found.series.steps.filter((step) => {
+      if (step.slug === course.slug) return true;
 
-    const nextStep = found.series.steps[found.index + 1];
-    const nextCourse = nextStep
-      ? bySlug.get(nextStep.slug)
-      : undefined;
+      const stepCourse = bySlug.get(step.slug);
+      return !stepCourse || hasCurrentLanguage(stepCourse);
+    });
 
-    if (nextCourse) {
-      next = {
-        title: nextCourse.title,
-        meta: `${FORMAT_SHORT[nextCourse.format]}  ·  ${coursePrice(nextCourse)}  ·  View`,
-        href: `/courses/${nextCourse.slug}`,
+    const currentIndex = matchingFallbackSteps.findIndex(
+      (step) => step.slug === course.slug,
+    );
+
+    if (matchingFallbackSteps.length > 1) {
+      series = {
+        name: found.series.name,
+        steps: matchingFallbackSteps.map((step, i) => ({
+          number: i + 1,
+          label: step.label,
+          href: bySlug.has(step.slug)
+            ? `/courses/${step.slug}`
+            : null,
+          current: step.slug === course.slug,
+        })),
       };
+
+      const nextStep =
+        currentIndex >= 0
+          ? matchingFallbackSteps[currentIndex + 1]
+          : undefined;
+      const nextCourse = nextStep
+        ? bySlug.get(nextStep.slug)
+        : undefined;
+
+      if (nextCourse) {
+        next = {
+          title: nextCourse.title,
+          meta: `${FORMAT_SHORT[nextCourse.format]}  ·  ${coursePrice(nextCourse)}  ·  View`,
+          href: `/courses/${nextCourse.slug}`,
+        };
+      }
     }
   }
 
@@ -611,7 +651,8 @@ export function buildCourseView(
       .filter(
         (c) =>
           c.slug !== course.slug &&
-          c.stream === course.stream,
+          c.stream === course.stream &&
+          hasCurrentLanguage(c),
       )
       .sort(
         (a, b) => a.popularityRank - b.popularityRank,
@@ -619,10 +660,12 @@ export function buildCourseView(
       .map((c) => c.slug);
 
   const related = relatedSlugs
-    .map((s) => bySlug.get(s))
+    .map((slug) => bySlug.get(slug))
     .filter(
       (c): c is CatalogCourse =>
-        Boolean(c) && c!.slug !== course.slug,
+        Boolean(c) &&
+        c!.slug !== course.slug &&
+        hasCurrentLanguage(c!),
     )
     .slice(0, 4);
 

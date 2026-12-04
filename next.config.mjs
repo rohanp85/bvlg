@@ -1,7 +1,6 @@
 
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
@@ -31,8 +30,6 @@ const nextConfig: NextConfig = {
         destination: "/contact",
         permanent: false,
       },
-
-      // Preserve the existing Vedic Parenting redirect.
       {
         source: "/knowledge-streams/virtue-civilisation/vedic-parenting",
         destination:
