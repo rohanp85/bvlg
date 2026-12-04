@@ -13,6 +13,7 @@ import DOMPurify from "isomorphic-dompurify";
 import { Accordion } from "@/components/ui/Accordion";
 import type { CourseTab } from "@/lib/course-detail";
 import styles from "./CoursePage.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const HASH_EVENT = "bv:hash";
 
@@ -50,6 +51,7 @@ export function CourseTabs({
   aboutTitle: string;
   aside: ReactNode;
 }) {
+  const { isHindi } = useSiteLocale();
   const hash = useSyncExternalStore(
     subscribe,
     () => window.location.hash.slice(1),
@@ -88,7 +90,7 @@ export function CourseTabs({
         <div
           className={`wrap ${styles.tabsInner}`}
           role="tablist"
-          aria-label="Course details"
+          aria-label={isHindi ? "पाठ्यक्रम का विवरण" : "Course details"}
         >
           {tabs.map((t, i) => {
             const on = t.id === active.id;
@@ -198,14 +200,14 @@ export function CourseTabs({
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Preview
+                          {isHindi ? "पूर्वावलोकन" : "Preview"}
                         </a>
                       ) : (
                         l.type && <span>{l.type}</span>
                       )}
 
                       {l.minutes !== undefined && (
-                        <span>{l.minutes} min</span>
+                        <span>{isHindi ? `${l.minutes} मिनट` : `${l.minutes} min`}</span>
                       )}
                     </span>
                   </li>
