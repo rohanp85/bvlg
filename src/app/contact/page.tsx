@@ -1,7 +1,6 @@
 "use client";
 
 
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
 import s from "@/components/contact/Contact.module.css";
@@ -10,12 +9,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { CONTACT, SOCIAL_CHIPS } from "@/content/site";
 import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
-export const metadata: Metadata = {
-  title: "Contact us",
-  description:
-    "Questions about a course or a payment? Write to Brahm Varchas, message us on WhatsApp, or send an RP workshop query for your institution.",
-  alternates: { canonical: "/contact" },
-};
+
 
 const ANSWERS = [
   { label: "FAQs", href: "/faqs" },
@@ -43,7 +37,8 @@ const OFFICES = [
 ];
 
 /** Contact Us (Figma 124:5037). */
-export default function ContactPage() {\n  const { isHindi, href } = useSiteLocale();
+export default function ContactPage() {
+  const { isHindi, href } = useSiteLocale();
   const socials = SOCIAL_CHIPS.filter((x) => Boolean(x.href));
 
   const quick = [
