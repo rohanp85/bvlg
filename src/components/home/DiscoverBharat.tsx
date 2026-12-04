@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./DiscoverBharat.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 export interface DiscoverItem {
   title: string;
@@ -11,10 +14,10 @@ export interface DiscoverItem {
 }
 
 /**
- * Figma 124:1074 — "Discover Bharat" mosaic. Each tile links to a blog post or resource
+ * Figma 124:1074 — "{isHindi ? "भारत को जानें" : "Discover Bharat"}" mosaic. Each tile links to a blog post or resource
  * (dev notes: per item). Item data comes from the CMS.
  */
-export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverItem; side: DiscoverItem[]; bottom: DiscoverItem[] }) {
+export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverItem; side: DiscoverItem[]; bottom: DiscoverItem[] }) {\n  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="discover-title">
       <div className={styles.outer}>
@@ -31,13 +34,13 @@ export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverIte
             </div>
 
             <div className={styles.topGrid}>
-              <Link href={feature.href} className={`${styles.tile} ${styles.feature}`} aria-label={feature.title}>
+              <Link href={href(feature.href)} className={`${styles.tile} ${styles.feature}`} aria-label={feature.title}>
                 <Image src={feature.image} alt={feature.alt} fill sizes="(max-width: 1023px) 100vw, 590px" className={styles.img} />
                 <span className={styles.gradFeature} aria-hidden="true" />
               </Link>
               <div className={styles.sideCol}>
                 {side.map((it) => (
-                  <Link key={it.title} href={it.href} className={`${styles.tile} ${styles.side}`}>
+                  <Link key={it.title} href={href(it.href)} className={`${styles.tile} ${styles.side}`}>
                     <Image src={it.image} alt={it.alt} fill sizes="(max-width: 1023px) 100vw, 390px" className={styles.img} />
                     <span className={styles.gradSide} aria-hidden="true" />
                     <span className={styles.caption}>
