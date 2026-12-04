@@ -9,14 +9,18 @@ import { Arrow, ButtonLink } from "@/components/ui/Button";
 import { ABOUT } from "@/content/about";
 import { coursePrice } from "@/lib/format";
 import { getCatalogCourse } from "@/lib/lms";
-import { HindiContent } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, HindiContent } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "About us",
-  description:
-    "Brahm Varchas brings knowledge-rich e-learning rooted in the Indian Knowledge Systems to today's learners. Translate Knowledge. Transform Society.",
-  alternates: { canonical: "/about" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "हमारे बारे में" : "About us",
+    description: isHindi
+      ? "ब्रह्मवर्चस भारतीय ज्ञान परंपराओं पर आधारित ज्ञान-समृद्ध ऑनलाइन शिक्षा को आज के शिक्षार्थियों तक पहुँचाता है।"
+      : "Brahm Varchas brings knowledge-rich e-learning rooted in the Indian Knowledge Systems to today's learners. Translate Knowledge. Transform Society.",
+    alternates: await getLocalizedAlternates("/about"),
+  };
+}
 
 function Eyebrow({ children, ruleAfter = false }: { children: React.ReactNode; ruleAfter?: boolean }) {
   return (
