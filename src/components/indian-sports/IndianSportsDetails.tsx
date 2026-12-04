@@ -5,35 +5,39 @@ import Link from "next/link";
 import type { IndianSport } from "@/content/indian-sports";
 import { IndianSportsGallery } from "./IndianSportsGallery";
 import styles from "./IndianSportsDetails.module.css";
+import { localizeHref } from "@/lib/i18n/dictionary";
 
 interface Props {
   product: IndianSport;
   relatedSports: IndianSport[];
+  isHindi?: boolean;
 }
 
 export function IndianSportsDetails({
   product,
   relatedSports,
+  isHindi = false,
 }: Props) {
+  const href = (path: string) => localizeHref(path, isHindi ? "hi" : "en");
   return (
     <main className={styles.page}>
       {/* Breadcrumb */}
       <div className={`wrap ${styles.breadcrumb}`}>
-        <Link href="/">Home</Link>
+        <Link href={href("/")}>{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
         <span>/</span>
 
-        <Link href="/knowledge-streams">
-          Knowledge Streams
+        <Link href={href("/knowledge-streams")}>
+          {isHindi ? "ज्ञान धाराएँ" : "Knowledge Streams"}
         </Link>
         <span>/</span>
 
-        <Link href="/knowledge-streams/education">
-          Education
+        <Link href={href("/knowledge-streams/education")}>
+          {isHindi ? "शिक्षा" : "Education"}
         </Link>
         <span>/</span>
 
-        <Link href="/knowledge-streams/education/indian-sports">
-          Indian Sports
+        <Link href={href("/knowledge-streams/education/indian-sports")}>
+          {isHindi ? "भारतीय खेल" : "Indian Sports"}
         </Link>
         <span>/</span>
 
@@ -60,7 +64,7 @@ export function IndianSportsDetails({
           {/* Information */}
           <div className={styles.productInfo}>
             <p className={styles.categoryLabel}>
-              INDIAN SPORTS
+              {isHindi ? "भारतीय खेल" : "INDIAN SPORTS"}
             </p>
 
             <h1 className={styles.productTitle}>
@@ -82,18 +86,19 @@ export function IndianSportsDetails({
                 rel="noopener noreferrer"
                 className={styles.buyNow}
               >
-                Buy at Truly Tribal
+                {isHindi ? "Truly Tribal पर खरीदें" : "Buy at Truly Tribal"}
                 <span aria-hidden="true"> ↗</span>
               </a>
             ) : (
               <div className={styles.purchaseUnavailable}>
-                Purchase link coming soon
+                {isHindi ? "खरीद लिंक जल्द उपलब्ध होगा" : "Purchase link coming soon"}
               </div>
             )}
 
             <p className={styles.purchaseNote}>
-              You will be redirected to Truly Tribal
-              for purchase.
+              {isHindi
+                ? "खरीदारी पूरी करने के लिए आपको Truly Tribal की वेबसाइट पर भेजा जाएगा।"
+                : "You will be redirected to Truly Tribal for purchase."}
             </p>
           </div>
         </div>
@@ -104,10 +109,10 @@ export function IndianSportsDetails({
         <div className={`wrap ${styles.descriptionInner}`}>
           <div className={styles.descriptionHeading}>
             <p className={styles.eyebrow}>
-              SPORT DETAILS
+              {isHindi ? "खेल का विवरण" : "SPORT DETAILS"}
             </p>
 
-            <h2>Game Description</h2>
+            <h2>{isHindi ? "खेल का परिचय" : "Game Description"}</h2>
 
             <div
               className={styles.richDescription}
@@ -126,29 +131,30 @@ export function IndianSportsDetails({
             <div className={styles.relatedHeader}>
               <div>
                 <p className={styles.eyebrow}>
-                  MORE TO EXPLORE
+                  {isHindi ? "और देखें" : "MORE TO EXPLORE"}
                 </p>
 
-                <h2>Related Sports</h2>
+                <h2>{isHindi ? "संबंधित खेल" : "Related Sports"}</h2>
 
                 <p>
-                  Explore more traditional Indian
-                  sports and games.
+                  {isHindi
+                    ? "भारत के पारंपरिक खेलों को और जानें।"
+                    : "Explore more traditional Indian sports and games."}
                 </p>
               </div>
 
               <Link
-                href="/knowledge-streams/education/indian-sports"
+                href={href("/knowledge-streams/education/indian-sports")}
                 className={styles.viewAll}
               >
-                View all sports →
+                {isHindi ? "सभी खेल देखें →" : "View all sports →"}
               </Link>
             </div>
 
             <div className={styles.relatedGrid}>
               {relatedSports.slice(0, 3).map((item) => (
                 <Link
-                  href={`/knowledge-streams/education/indian-sports/${item.slug}`}
+                  href={href(`/knowledge-streams/education/indian-sports/${item.slug}`)}
                   key={item.id}
                   className={styles.relatedCard}
                 >
@@ -162,7 +168,7 @@ export function IndianSportsDetails({
                   </div>
 
                   <div className={styles.relatedContent}>
-                    <p>INDIAN SPORTS</p>
+                    <p>{isHindi ? "भारतीय खेल" : "INDIAN SPORTS"}</p>
 
                     <h3>{item.name}</h3>
 
@@ -171,7 +177,7 @@ export function IndianSportsDetails({
                         ₹{item.price.toLocaleString("en-IN")}
                       </strong>
 
-                      <span>Explore →</span>
+                      <span>{isHindi ? "देखें →" : "Explore →"}</span>
                     </div>
                   </div>
                 </Link>
