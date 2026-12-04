@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import styles from "./PrivacyPolicy.module.css";
+import { HindiContent } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -30,6 +31,7 @@ function Section({
 
 export default function PrivacyPolicyPage() {
   return (
+    <HindiContent>
     <main className={styles.page}>
       <div className={`wrap ${styles.container}`}>
         <div className={styles.breadcrumb}>
@@ -1175,5 +1177,6 @@ export default function PrivacyPolicyPage() {
         </article>
       </div>
     </main>
+    </HindiContent>
   );
 }
