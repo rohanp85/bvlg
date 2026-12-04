@@ -14,7 +14,8 @@ interface Card {
 }
 
 /** "Curious yet?" flip cards (Figma 124:2079): tap/click reveals the answer side. */
-export function FlipCards({ cards }: { cards: Card[] }) {\n  const { isHindi, href } = useSiteLocale();
+export function FlipCards({ cards }: { cards: Card[] }) {
+  const { isHindi, href } = useSiteLocale();
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
   const toggle = (i: number) =>
     setOpen((s) => {
