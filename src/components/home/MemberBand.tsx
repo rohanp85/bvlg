@@ -1,5 +1,8 @@
+"use client";
+
 import { ButtonLink } from "@/components/ui/Button";
 import styles from "./MemberBand.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const BENEFITS = [
   { icon: "/figma/icon-book-open.svg", title: "LEARN ANYTIME", text: "Courses and learning paths", width: 236 },
@@ -7,15 +10,15 @@ const BENEFITS = [
   { icon: "/figma/icon-users.svg", title: "JOIN THE COMMUNITY", text: "Be part of a growing learning movement", width: 331 },
 ];
 
-/** Figma 124:1287 — "Become a Brahm Varchas Member" dark band. */
-export function MemberBand() {
+/** Figma 124:1287 — "{isHindi ? "ब्रह्मवर्चस के सदस्य बनें" : "Become a Brahm Varchas Member"}" dark band. */
+export function MemberBand() {\n  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="member-title">
       <div className={styles.inner}>
         <p className={styles.eyebrow}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/figma/dot-green.svg" alt="" width={8} height={8} />
-          JOIN THE JOURNEY
+          {isHindi ? "इस यात्रा से जुड़ें" : "JOIN THE JOURNEY"}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/figma/dot-green.svg" alt="" width={8} height={8} />
         </p>
@@ -42,11 +45,11 @@ export function MemberBand() {
           ))}
         </ul>
         <div className={styles.actions}>
-          <ButtonLink href="/membership" variant="primaryDark">
-            Explore Membership
+          <ButtonLink href={href("/membership")} variant="primaryDark">
+            {isHindi ? "सदस्यता देखें" : "Explore Membership"}
           </ButtonLink>
-          <ButtonLink href="/knowledge-streams" variant="secondaryDark">
-            Explore Knowledge
+          <ButtonLink href={href("/knowledge-streams")} variant="secondaryDark">
+            {isHindi ? "ज्ञान का अन्वेषण करें" : "Explore Knowledge"}
           </ButtonLink>
         </div>
       </div>
