@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { CourseTabs } from "@/components/course-page/CourseTabs";
 import { EnrolForm } from "@/components/course-page/EnrolForm";
 import { EnrolNotice } from "@/components/course-page/EnrolNotice";
@@ -16,7 +17,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Arrow } from "@/components/ui/Button";
 
 import { getStream } from "@/content/streams";
-import { buildCourseView } from "@/lib/course-detail";
+import { buildCourseView, translateCourseViewToHindi } from "@/lib/course-detail";
 import { getCatalogue, getLmsCourseDetail } from "@/lib/lms";
 import { isRemote } from "@/lib/format";
 
@@ -129,7 +130,11 @@ export default async function CoursePage({
     notFound();
   }
 
-  const { view, lms } = loaded;
+  const { lms } = loaded;
+  const requestHeaders = await headers();
+  const view = requestHeaders.get("x-site-locale") === "hi"
+    ? await translateCourseViewToHindi(loaded.view)
+    : loaded.view;
 
   const { course } = view;
 
