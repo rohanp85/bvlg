@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { headers } from "next/headers";
 import localFont from "next/font/local";
 
 import Script from "next/script";
@@ -8,6 +7,7 @@ import Script from "next/script";
 // import { ChetanLauncher } from "@/components/layout/ChetanLauncher";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { LocaleDocument } from "@/components/layout/LocaleDocument";
 import ContentProtection from "@/components/security/ContentProtection";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SITE } from "@/content/site";
@@ -83,15 +83,11 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: LayoutProps<"/">) {
-  const requestHeaders = await headers();
-  const locale = requestHeaders.get("x-site-locale") === "hi" ? "hi" : "en";
-
   return (
-    <html
-      lang={locale}
-      className={`${lato.variable} ${devanagari.variable}`}
-    >
+    <html lang="en" className={`${lato.variable} ${devanagari.variable}`}>
+      <head />
       <body>
+        <LocaleDocument />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
