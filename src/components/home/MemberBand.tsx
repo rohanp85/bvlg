@@ -11,7 +11,8 @@ const BENEFITS = [
 ];
 
 /** Figma 124:1287 — "{isHindi ? "ब्रह्मवर्चस के सदस्य बनें" : "Become a Brahm Varchas Member"}" dark band. */
-export function MemberBand() {\n  const { isHindi, href } = useSiteLocale();
+export function MemberBand() {
+  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="member-title">
       <div className={styles.inner}>
@@ -23,11 +24,10 @@ export function MemberBand() {\n  const { isHindi, href } = useSiteLocale();
           <img src="/figma/dot-green.svg" alt="" width={8} height={8} />
         </p>
         <h2 id="member-title" className={styles.title}>
-          Become a Brahm Varchas Member
+          {isHindi ? "ब्रह्मवर्चस के सदस्य बनें" : "Become a Brahm Varchas Member"}
         </h2>
         <p className={styles.lead}>
-          Unlock unlimited access to courses, learning paths, and knowledge resources. Support authentic Indian Knowledge
-          Systems education.
+          {isHindi ? "पाठ्यक्रमों, अध्ययन यात्राओं और ज्ञान संसाधनों तक असीमित पहुँच पाएँ। भारतीय ज्ञान परंपराओं की प्रामाणिक शिक्षा का समर्थन करें।" : "Unlock unlimited access to courses, learning paths, and knowledge resources. Support authentic Indian Knowledge Systems education."}
         </p>
         <ul className={styles.benefits}>
           {BENEFITS.map((b, i) => (
