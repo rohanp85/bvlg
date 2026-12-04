@@ -199,6 +199,26 @@ export async function translateFaqGroupsToHindi(
   }
 }
 
+export async function getSiteLocale(): Promise<"en" | "hi"> {
+  const requestHeaders = await headers();
+  return requestHeaders.get("x-site-locale") === "hi" ? "hi" : "en";
+}
+
+export async function getLocalizedAlternates(pathname: string) {
+  const englishPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const hindiPath = localizeHref(englishPath, "hi");
+  const locale = await getSiteLocale();
+
+  return {
+    canonical: locale === "hi" ? hindiPath : englishPath,
+    languages: {
+      en: englishPath,
+      hi: hindiPath,
+      "x-default": englishPath,
+    },
+  };
+}
+
 /**
  * Translate visible React text and explicitly allow-listed text props on the
  * server. Structural fields (IDs, slugs, hrefs, prices, media URLs and form
