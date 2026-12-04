@@ -8,7 +8,8 @@ import styles from "./ExploreKnowledge.module.css";
 import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /** Figma 124:777 — six stream cards; the whole card is clickable (dev notes §4). */
-export function ExploreKnowledge({ streams }: { streams: Stream[] }) {\n  const { isHindi, href } = useSiteLocale();
+export function ExploreKnowledge({ streams }: { streams: Stream[] }) {
+  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="explore-knowledge-title">
       <div className={`wrap-narrow ${styles.inner}`}>
@@ -19,9 +20,7 @@ export function ExploreKnowledge({ streams }: { streams: Stream[] }) {\n  const 
               {isHindi ? "ज्ञान का अन्वेषण करें" : "Explore the Knowledge"}
             </h2>
             <p className={styles.lead}>
-              Discover Indian Knowledge Systems through structured <br className={styles.br} />
-              learning across subjects, traditions, sciences, texts, <br className={styles.br} />
-              skills and ways of living.
+              {isHindi ? "विषयों, परंपराओं, विज्ञान, ग्रंथों, कौशल और जीवन-पद्धतियों के सुव्यवस्थित अध्ययन से भारतीय ज्ञान परंपराओं को जानें।" : <>Discover Indian Knowledge Systems through structured <br className={styles.br} /> learning across subjects, traditions, sciences, texts, <br className={styles.br} /> skills and ways of living.</>}
             </p>
           </div>
         </div>
@@ -42,7 +41,7 @@ export function ExploreKnowledge({ streams }: { streams: Stream[] }) {\n  const 
                   <p className={styles.blurb}>{isHindi ? s.nameHi : s.homeBlurb}</p>
                   </div>
                   <span className={styles.explore}>
-                    Explore
+                    {isHindi ? "देखें" : "Explore"}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/figma/icon-arrow-right-ochre.svg" alt="" width={14} height={14} />
                   </span>
