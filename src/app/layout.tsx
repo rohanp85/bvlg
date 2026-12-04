@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import localFont from "next/font/local";
 import Script from "next/script";
-import { headers } from "next/headers";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -72,17 +71,17 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
-  const requestHeaders = await headers();
-  const locale = requestHeaders.get("x-site-locale") === "hi" ? "hi" : "en";
-
   return (
     <html lang={locale} className={`${lato.variable} ${devanagari.variable}`}>
       <body>
+        <Suspense fallback={null}>
+          <LocaleDocument />
+        </Suspense>
         <a href="#main" className="skip-link">
-          {locale === "hi" ? "मुख्य सामग्री पर जाएँ" : "Skip to content"}
+          Skip to content
         </a>
 
         <Suspense fallback={null}>
