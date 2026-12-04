@@ -24,7 +24,8 @@ function getServerSnapshot() {
   return false;
 }
 
-export function EnrolNotice() {\n  const { isHindi, href } = useSiteLocale();
+export function EnrolNotice() {
+  const { isHindi, href } = useSiteLocale();
   const show = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -40,7 +41,7 @@ export function EnrolNotice() {\n  const { isHindi, href } = useSiteLocale();
         href={href("/contact")}
         className={styles.noticeLink}
       >
-        contact us
+        {isHindi ? "संपर्क करें" : "contact us"}
       </Link>{" "}
       and we will help you enrol.
     </p>
