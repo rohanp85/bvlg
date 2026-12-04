@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import styles from "./FeaturedPath.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 export interface PathStage {
   kicker: string;
@@ -20,8 +23,8 @@ export interface FeaturedPathData {
   stages: PathStage[];
 }
 
-/** Figma 124:910 — Featured Learning Path. Stage items link to each step's course page (dev notes §5). */
-export function FeaturedPath({ path }: { path: FeaturedPathData }) {
+/** Figma 124:910 — {isHindi ? "विशेष अध्ययन यात्रा" : "Featured Learning Path"}. Stage items link to each step's course page (dev notes §5). */
+export function FeaturedPath({ path }: { path: FeaturedPathData }) {\n  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="featured-path-title">
       <div className={`wrap ${styles.inner}`}>
@@ -29,7 +32,7 @@ export function FeaturedPath({ path }: { path: FeaturedPathData }) {
           <h2 id="featured-path-title" className={styles.title}>
             Featured Learning Path
           </h2>
-          <p className={styles.lead}>Dive deep into a curated learning sequence designed for transformative growth.</p>
+          <p className={styles.lead}>{isHindi ? "सार्थक विकास के लिए तैयार की गई क्रमबद्ध अध्ययन यात्रा के साथ गहराई से सीखें।" : "Dive deep into a curated learning sequence designed for transformative growth."}</p>
         </div>
 
         <div className={styles.card}>
@@ -57,7 +60,7 @@ export function FeaturedPath({ path }: { path: FeaturedPathData }) {
             <img className={styles.line} src="/figma/path-organic-line.svg" alt="" aria-hidden="true" />
             {path.stages.map((stage, i) => (
               <li key={stage.title} className={styles.stage}>
-                <Link href={stage.href} className={styles.stageLink}>
+                <Link href={href(stage.href)} className={styles.stageLink}>
                   <span className={styles.stageArt}>
                     <Image src={stage.image} alt="" fill sizes="110px" className={styles.stageImg} />
                   </span>
@@ -80,8 +83,8 @@ export function FeaturedPath({ path }: { path: FeaturedPathData }) {
           </ol>
 
           <div className={styles.cta}>
-            <ButtonLink href={path.href} className={styles.ctaBtn}>
-              Explore {path.title}
+            <ButtonLink href={href(path.href)} className={styles.ctaBtn}>
+              {isHindi ? "देखें" : "Explore"} {path.title}
             </ButtonLink>
           </div>
         </div>
