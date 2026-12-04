@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 
 import { Footer } from "@/components/layout/Footer";
+import { LocaleDocument } from "@/components/layout/LocaleDocument";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SITE } from "@/content/site";
@@ -75,7 +76,7 @@ export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
   return (
-    <html lang={locale} className={`${lato.variable} ${devanagari.variable}`}>
+    <html lang="en" className={`${lato.variable} ${devanagari.variable}`}>
       <body>
         <Suspense fallback={null}>
           <LocaleDocument />
