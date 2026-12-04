@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import styles from "./About.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /**
  * "What we believe" accordion (Figma 124:2015): one item open at a time, aria-expanded on each
@@ -9,6 +10,7 @@ import styles from "./About.module.css";
  * shown as a static row (no control that does nothing).
  */
 export function Beliefs({ items }: { items: Array<{ title: string; text: string; more?: string }> }) {
+  const { isHindi } = useSiteLocale();
   const first = items.findIndex((i) => i.more);
   const [open, setOpen] = useState<number | null>(first >= 0 ? first : null);
   const base = useId();
@@ -34,6 +36,7 @@ export function Beliefs({ items }: { items: Array<{ title: string; text: string;
                   <button
                     type="button"
                     className={styles.beliefRow}
+                    aria-label={isHindi ? `${it.title} ${isOpen ? "कम दिखाएँ" : "और पढ़ें"}` : `${it.title} ${isOpen ? "Show less" : "Read more"}`}
                     aria-expanded={isOpen}
                     aria-controls={`${base}-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
