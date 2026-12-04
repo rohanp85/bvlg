@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { StreamIcon } from "@/components/layout/StreamIcon";
@@ -5,6 +7,7 @@ import { getStream } from "@/content/streams";
 import { isRemote } from "@/lib/format";
 import type { BlogPost } from "@/lib/blog/types";
 import styles from "./Blogs.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
@@ -20,19 +23,20 @@ export function byline(p: BlogPost): string {
  * `showStream` adds the stream row used in "Keep reading" (Figma 218:1527).
  */
 export function BlogCard({ post, showStream = false, tall = false }: { post: BlogPost; showStream?: boolean; tall?: boolean }) {
+  const { isHindi, href } = useSiteLocale();
   const stream = showStream && post.stream ? getStream(post.stream) : null;
-  const title = post.href ? <Link href={post.href}>{post.title}</Link> : post.title;
+  const title = post.href ? <Link href={href(post.href)}>{post.title}</Link> : post.title;
   return (
     <article className={`${styles.card} ${tall ? styles.cardTall : ""}`}>
       <div className={styles.thumb}>
         <Image src={post.thumbnail} unoptimized={isRemote(post.thumbnail)} alt="" fill sizes="200px" />
-        <span className={styles.pill}>{post.language === "hi" ? "Hindi" : "English"}</span>
+        <span className={styles.pill}>{post.language === "hi" ? (isHindi ? "हिन्दी" : "Hindi") : (isHindi ? "अंग्रेज़ी" : "English")}</span>
       </div>
       <div className={styles.cardBody}>
         {stream && (
           <p className={styles.streamRow}>
             <StreamIcon stream={stream} size={22.4} />
-            {stream.labelEn}
+            {isHindi ? stream.nameHi : stream.labelEn}
           </p>
         )}
         <h3 className={styles.cardTitle} lang={post.titleIsHindi ? "hi" : undefined}>
@@ -45,8 +49,8 @@ export function BlogCard({ post, showStream = false, tall = false }: { post: Blo
         <p className={styles.cardMeta}>
           <span>{byline(post)}</span>
           {post.href && (
-            <Link href={post.href} className={styles.read} aria-label={`Read: ${post.title}`}>
-              Read →
+            <Link href={href(post.href)} className={styles.read} aria-label={`${isHindi ? "पढ़ें" : "Read"}: ${post.title}`}>
+              {isHindi ? "पढ़ें" : "Read"} →
             </Link>
           )}
         </p>
