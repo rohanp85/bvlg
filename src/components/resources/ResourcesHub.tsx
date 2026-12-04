@@ -18,6 +18,7 @@ import type { SanityLiveSession } from "@/lib/live-sessions";
 
 import { ResourceCard } from "./ResourceCard";
 import styles from "./Resources.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 export interface ResourcesData {
   films: CatalogCourse[];
@@ -90,6 +91,7 @@ export function ResourcesHub({
   data: ResourcesData;
   q: string;
 }) {
+  const { isHindi, href } = useSiteLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [text, setText] = useState(q);
@@ -208,21 +210,21 @@ export function ResourcesHub({
         </div>
 
         <div className={`wrap ${styles.heroInner}`}>
-          <nav aria-label="Breadcrumb" className={styles.crumbs}>
-            <Link href="/">Home</Link>
+          <nav aria-label={isHindi ? "नेविगेशन क्रम" : "Breadcrumb"} className={styles.crumbs}>
+            <Link href={href("/")}>{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Resources</span>
+            <span aria-current="page">{isHindi ? "संसाधन" : "Resources"}</span>
           </nav>
 
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>FREE RESOURCES</p>
+            <p className={styles.eyebrow}>{isHindi ? "निःशुल्क संसाधन" : "FREE RESOURCES"}</p>
 
             <h1 id="resources-title" className={styles.h1}>
               Resources
             </h1>
 
             <p className={styles.lead}>
-              Explore Knowledge Videos, Blogs, Podcasts, Articles - Essays and e-Books.
+              {isHindi ? "ज्ञानवर्धक वीडियो, ब्लॉग, पॉडकास्ट, लेख-निबंध और ई-पुस्तकों का अन्वेषण करें।" : "Explore Knowledge Videos, Blogs, Podcasts, Articles - Essays and e-Books."}
             </p>
           </div>
 
@@ -240,14 +242,14 @@ export function ResourcesHub({
             />
 
             <label htmlFor="resources-q" className="sr-only">
-              Search resources
+              {isHindi ? "संसाधन खोजें" : "Search resources"}
             </label>
 
             <input
               id="resources-q"
               type="search"
               className={styles.searchInput}
-              placeholder="Search videos, blogs, podcasts, essays and e-Books"
+              placeholder={isHindi ? "वीडियो, ब्लॉग, पॉडकास्ट, निबंध और ई-पुस्तकें खोजें" : "Search videos, blogs, podcasts, essays and e-Books"}
               value={text}
               onChange={(event) => setText(event.target.value)}
             />
@@ -260,9 +262,9 @@ export function ResourcesHub({
           <div
             className={styles.jumps}
             role="navigation"
-            aria-label="Jump to a section"
+            aria-label={isHindi ? "अनुभाग पर जाएँ" : "Jump to a section"}
           >
-            <span className={styles.jumpLabel}>Jump to:</span>
+            <span className={styles.jumpLabel}>{isHindi ? "यहाँ जाएँ:" : "Jump to:"}</span>
 
             {JUMPS.filter(([id]) => visible[id]).map(([id, label]) => (
               <a
@@ -285,18 +287,18 @@ export function ResourcesHub({
         <p className={`wrap ${styles.searchNote}`} role="status">
           {nothing ? (
             <>
-              Nothing matches “{q}”.{" "}
+              {isHindi ? `“${q}” से मेल नहीं मिला।` : `Nothing matches “${q}”.`}{" "}
               <Link
                 href={pathname}
                 scroll={false}
                 onClick={() => setText("")}
               >
-                Clear the search
+                {isHindi ? "खोज हटाएँ" : "Clear the search"}
               </Link>
             </>
           ) : (
             <>
-              Showing resources that match “{q}”.{" "}
+              {isHindi ? `“${q}” से मेल खाते संसाधन दिखाए जा रहे हैं।` : `Showing resources that match “${q}”.`}{" "}
               <Link
                 href={pathname}
                 scroll={false}
@@ -315,11 +317,11 @@ export function ResourcesHub({
           id="films-videos"
           tone="white"
           eyebrow="VIDEO"
-          title="Knowledge Videos"
-          text="Free to watch, in Hindi and English."
+          title={isHindi ? "ज्ञानवर्धक वीडियो" : "Knowledge Videos"}
+          text={isHindi ? "हिन्दी और अंग्रेज़ी में निःशुल्क देखें।" : "Free to watch, in Hindi and English."}
           link={{
             href: YOUTUBE_CHANNEL_URL,
-            label: "See all",
+            label: isHindi ? "सभी देखें" : "See all",
             external: true,
           }}
         >
@@ -401,9 +403,9 @@ export function ResourcesHub({
               BLOGS · <span lang="hi">उपयोजित लेखन</span>
             </>
           }
-          title="Blogs"
-          text="Reflections from the Brahm Varchas team."
-          link={{ href: "/blogs", label: "Read all blogs" }}
+          title={isHindi ? "ब्लॉग" : "Blogs"}
+          text={isHindi ? "ब्रह्मवर्चस टीम के विचार और अनुभव।" : "Reflections from the Brahm Varchas team."}
+          link={{ href: "/blogs", label: isHindi ? "सभी ब्लॉग पढ़ें" : "Read all blogs" }}
         >
           <ul className={styles.grid2}>
             {blogs.map((post) => (
@@ -418,8 +420,8 @@ export function ResourcesHub({
   id="podcasts"
   tone="white"
   eyebrow="OPEN INTERACTIONS"
-  title="Brahm Varchas in Conversation"
-  text="Purva Paksha and detailed discussions on Bhartiya knowledge systems and methods"
+  title={isHindi ? "संवाद में ब्रह्मवर्चस" : "Brahm Varchas in Conversation"}
+  text={isHindi ? "भारतीय ज्ञान प्रणालियों और पद्धतियों पर पूर्वपक्ष एवं विस्तृत चर्चाएँ" : "Purva Paksha and detailed discussions on Bhartiya knowledge systems and methods"}
 >
   {visiblePodcasts.length > 0 ? (
     <ul className={styles.grid4}>
@@ -511,11 +513,11 @@ export function ResourcesHub({
           id="articles-essays"
           tone="white"
           eyebrow="ARTICLE - ESSAYS"
-          title="Article - Essays"
-          text="Free essays from our courses and learning paths."
+          title={isHindi ? "लेख और निबंध" : "Article - Essays"}
+          text={isHindi ? "हमारे पाठ्यक्रमों और अध्ययन यात्राओं से निःशुल्क निबंध।" : "Free essays from our courses and learning paths."}
           link={{
             href: "/courses?format=articles-essays&price=free",
-            label: "See all",
+            label: isHindi ? "सभी देखें" : "See all",
           }}
         >
           <ul className={styles.grid4}>
@@ -555,7 +557,7 @@ export function ResourcesHub({
           id="e-library"
           tone="cream"
           eyebrow="E-LIBRARY"
-          title="e-Books"
+          title={isHindi ? "ई-पुस्तकें" : "e-Books"}
           text={
             [
               {
@@ -590,8 +592,8 @@ export function ResourcesHub({
           id="live-sessions"
           tone="cream"
           eyebrow="LIVE SESSIONS"
-          title="Learn live with our teachers"
-          text="Workshops and learning intensives. Dates are announced on each session page."
+          title={isHindi ? "हमारे शिक्षकों के साथ लाइव सीखें" : "Learn live with our teachers"}
+          text={isHindi ? "कार्यशालाएँ और गहन शिक्षण सत्र। तिथियाँ प्रत्येक सत्र के पृष्ठ पर घोषित की जाती हैं।" : "Workshops and learning intensives. Dates are announced on each session page."}
          
         >
           {live.length > 0 ? (
@@ -627,20 +629,20 @@ export function ResourcesHub({
       >
         <div className={`wrap ${styles.bridgeInner}`}>
           <div className={styles.bridgeCopy}>
-            <p className={styles.bridgeEyebrow}>READY TO GO DEEPER?</p>
+            <p className={styles.bridgeEyebrow}>{isHindi ? "और गहराई से जानने के लिए तैयार हैं?" : "READY TO GO DEEPER?"}</p>
 
             <h2 id="bridge-title" className={styles.bridgeTitle}>
               Follow a learning path.
             </h2>
 
             <p className={styles.bridgeText}>
-              Courses in the right order, most beginning with a free step.
+              {isHindi ? "सही क्रम में पाठ्यक्रम, जिनमें अधिकांश की शुरुआत निःशुल्क चरण से होती है।" : "Courses in the right order, most beginning with a free step."}
             </p>
           </div>
 
           <div className={styles.bridgeBtns}>
             <ButtonLink
-              href="/learning-paths"
+              href={href("/learning-paths")}
               variant="primaryDark"
               size="lg"
             >
@@ -648,7 +650,7 @@ export function ResourcesHub({
             </ButtonLink>
 
             <ButtonLink
-              href="/courses"
+              href={href("/courses")}
               variant="secondaryDark"
               size="lg"
             >
