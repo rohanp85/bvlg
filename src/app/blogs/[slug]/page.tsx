@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { PostToc } from "@/components/blog-post/PostToc";
 import { ReadingProgress } from "@/components/blog-post/ReadingProgress";
 import { ShareRail } from "@/components/blog-post/ShareRail";
@@ -12,6 +13,7 @@ import { BLOG_SIDEBAR_CTA } from "@/content/blog-sidebar";
 import {
   getBlogPost,
   getBlogPosts,
+  translateBlogPostToHindi,
   headingsOf,
   newestFirst,
   readMinutes,
@@ -190,9 +192,14 @@ export default async function BlogPostPage({
   params,
 }: PageProps<"/blogs/[slug]">) {
   const { slug } = await params;
-  const post = await getBlogPost(slug);
+  let post = await getBlogPost(slug);
 
   if (!post) notFound();
+
+  const requestHeaders = await headers();
+  if (requestHeaders.get("x-site-locale") === "hi") {
+    post = await translateBlogPostToHindi(post);
+  }
 
   const { posts } = await getBlogPosts();
 
