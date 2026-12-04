@@ -12,6 +12,7 @@ import {
 
 import { ButtonLink, Arrow } from "@/components/ui/Button";
 import { StreamIcon } from "@/components/layout/StreamIcon";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 import styles from "./KnowledgeStreamsPage.module.css";
 
@@ -123,6 +124,7 @@ export default function KnowledgeStreamsPage({
    *
    * The main /knowledge-streams listing defaults to Education.
    */
+  const { isHindi, href, t } = useSiteLocale();
   const active =
     STREAMS.find((stream) => stream.slug === selectedStreamSlug) ??
     (selectedStreamSlug
@@ -144,7 +146,7 @@ export default function KnowledgeStreamsPage({
         <div className={styles.topRow}>
           <p className={styles.eyebrow}>
             <span className={styles.rule} aria-hidden="true" />
-            SIX STREAMS OF KNOWLEDGE
+{isHindi ? "ज्ञान की छह धाराएँ" : "SIX STREAMS OF KNOWLEDGE"}
           </p>
         </div>
 
@@ -156,7 +158,7 @@ export default function KnowledgeStreamsPage({
             return (
               <Link
                 key={stream.slug}
-                href={getPublicStreamHref(stream.slug)}
+                href={href(getPublicStreamHref(stream.slug))}
                 className={`${styles.streamTile} ${
                   isActive ? styles.streamTileActive : ""
                 }`}
@@ -194,11 +196,11 @@ export default function KnowledgeStreamsPage({
             {active.detail && (
               <>
                 <h1 className={styles.headline}>
-                  {active.detail.headline}
+                  {isHindi ? t(active.detail.headline) : active.detail.headline}
                 </h1>
 
                 <p className={styles.body}>
-                  {active.detail.body}
+                  {isHindi ? t(active.detail.body) : active.detail.body}
                 </p>
               </>
             )}
@@ -217,8 +219,7 @@ export default function KnowledgeStreamsPage({
               <span lang="hi" className={styles.devanagari}>
                 श्रेणी
               </span>
-              {" · CATEGORIES IN "}
-              {active.shortEn.toUpperCase()}
+              {isHindi ? " · " + active.shortEn + " की श्रेणियाँ" : " · CATEGORIES IN " + active.shortEn.toUpperCase()}
             </p>
 
             {categories.length > 0 ? (
@@ -226,7 +227,7 @@ export default function KnowledgeStreamsPage({
                 {categories.map((category) => (
                   <li key={category.slug}>
                     <Link
-                      href={categoryHref(active.slug, category.slug)}
+                      href={href(categoryHref(active.slug, category.slug))}
                       className={styles.categoryRow}
                     >
                       <CategoryIcon streamKey={streamKey} />
@@ -260,7 +261,7 @@ export default function KnowledgeStreamsPage({
               </ul>
             ) : (
               <p className={styles.emptyMessage}>
-                Explore this stream to discover its learning content.
+                {isHindi ? "इस ज्ञान धारा की अध्ययन सामग्री देखने के लिए आगे बढ़ें।" : "Explore this stream to discover its learning content."}
               </p>
             )}
           </div>
