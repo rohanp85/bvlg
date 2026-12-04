@@ -33,7 +33,7 @@ export function LanguageToggle({
         tone === "footer" ? styles.footer : ""
       }`}
       role="group"
-      aria-label="Language"
+      aria-label={isHindi ? "भाषा चुनें" : "Language"}
     >
       <Link
         href={hiPath}
