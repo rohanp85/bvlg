@@ -325,12 +325,9 @@ export function RajaswalaParicharya() {
               </h1>
 
               <p className={styles.heroLead}>
-                Rajaswala Paricharya is a structured learning and
-                application program that brings the key to a woman&apos;s
-                lifelong holistic health, the Ayurvedic understanding
-                of period care, into contemporary life: through
-                individual learning, institutional workshops, expert
-                guidance and age-appropriate educational resources.
+                {isHindi
+                  ? "रजस्वला परिचर्या एक सुव्यवस्थित शिक्षण एवं अनुप्रयोग कार्यक्रम है, जो मासिक धर्म की आयुर्वेदिक समझ को आधुनिक जीवन से जोड़कर महिलाओं के आजीवन समग्र स्वास्थ्य में सहायता करता है। इसमें व्यक्तिगत अध्ययन, संस्थागत कार्यशालाएँ, विशेषज्ञ मार्गदर्शन और आयु-अनुकूल शैक्षिक संसाधन शामिल हैं।"
+                  : "Rajaswala Paricharya is a structured learning and application program that brings the key to a woman’s lifelong holistic health, the Ayurvedic understanding of period care, into contemporary life: through individual learning, institutional workshops, expert guidance and age-appropriate educational resources."}
               </p>
 
               <div className={styles.heroHighlights}>
@@ -453,12 +450,9 @@ export function RajaswalaParicharya() {
           </div>
 
           <p className={styles.routeNote}>
-            Institutions: schools, colleges, universities,
-            corporations and other organisations considering
-            workshops or longer-term integration. Parents and
-            educators: a suitable resource to help girls aged 10
-            to 16 understand period care and emotional well-being,
-            including the RP comics.
+            {isHindi
+              ? "संस्थाओं के लिए: कार्यशालाओं या दीर्घकालिक एकीकरण पर विचार कर रहे स्कूल, कॉलेज, विश्वविद्यालय, कॉर्पोरेट और अन्य संगठन। अभिभावकों एवं शिक्षकों के लिए: 10 से 16 वर्ष की बालिकाओं को मासिक धर्म की देखभाल और भावनात्मक स्वास्थ्य समझाने हेतु RP कॉमिक्स सहित उपयुक्त संसाधन।"
+              : "Institutions: schools, colleges, universities, corporations and other organisations considering workshops or longer-term integration. Parents and educators: a suitable resource to help girls aged 10 to 16 understand period care and emotional well-being, including the RP comics."}
           </p>
         </div>
       </section>
@@ -479,8 +473,7 @@ export function RajaswalaParicharya() {
             </div>
 
             <p>
-              Why the RP program matters for companies,
-              universities and schools.
+{t("Why the RP program matters for companies, universities and schools.")}
             </p>
           </div>
 
@@ -529,18 +522,13 @@ export function RajaswalaParicharya() {
 
             <div>
               <h2>
-                Did you know that Ayurveda has a dedicated
-                shastric text for maintaining health for a woman?
+{t("Did you know that Ayurveda has a dedicated shastric text for maintaining health for a woman?")}
               </h2>
 
               <p>
-                Rajaswala Paricharya is Ayurveda&apos;s guidance for
-                caring for a woman&apos;s health during her period.
-                Understanding and applying these principles can
-                help you make informed choices about period care,
-                support your lifelong well-being, and avoid
-                unnecessary treatments and expenses where
-                possible.
+{isHindi
+                  ? "रजस्वला परिचर्या मासिक धर्म के दौरान महिलाओं के स्वास्थ्य की देखभाल के लिए आयुर्वेदिक मार्गदर्शन है। इन सिद्धांतों को समझकर और अपनाकर आप मासिक धर्म की देखभाल के बारे में सोच-समझकर निर्णय ले सकती हैं और अपने दीर्घकालिक स्वास्थ्य का समर्थन कर सकती हैं।"
+                  : "Rajaswala Paricharya is Ayurveda’s guidance for caring for a woman’s health during her period. Understanding and applying these principles can help you make informed choices about period care, support your lifelong well-being, and avoid unnecessary treatments and expenses where possible."}
               </p>
             </div>
           </div>
@@ -633,24 +621,21 @@ export function RajaswalaParicharya() {
                 <li>
                   <Check size={14} />
                   <span>
-                    Healthy menstrual blood is like lac dye
-                    or rabbit blood
+{t("Healthy menstrual blood is like lac dye or rabbit blood")}
                   </span>
                 </li>
 
                 <li>
                   <Check size={14} />
                   <span>
-                    No cramps or discomfort in the body during
-                    periods
+{t("No cramps or discomfort in the body during periods")}
                   </span>
                 </li>
 
                 <li>
                   <Check size={14} />
                   <span>
-                    The body feels light and energetic when
-                    periods end
+{t("The body feels light and energetic when periods end")}
                   </span>
                 </li>
               </ul>
