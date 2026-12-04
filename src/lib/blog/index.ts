@@ -360,3 +360,76 @@ export function headingsOf(body: BlogBlock[] = []) {
       block.type === "h2",
   );
 }
+
+/**
+ * Translate only reader-facing blog copy. Slugs, links, image URLs, block IDs,
+ * dates and CMS identifiers remain unchanged.
+ */
+export async function translateBlogPostToHindi(post: BlogPost): Promise<BlogPost> {
+  if (post.language === "hi" || !post.body?.length) return post;
+
+  const values: string[] = [post.title, post.excerpt];
+  const slots: Array<(value: string) => void> = [];
+  const translated: string[] = [];
+
+  const add = (value: string, apply: (next: string) => void) => {
+    if (!value.trim()) return;
+    values.push(value);
+    slots.push(apply);
+  };
+
+  const body = post.body.map((block) => {
+    switch (block.type) {
+      case "p": {
+        if (block.children?.length) {
+          const children = block.children.map((child) => ({ ...child }));
+          children.forEach((child, index) => add(child.text, (next) => { children[index].text = next; }));
+          return { ...block, children, text: "" };
+        }
+        let text = block.text;
+        add(block.text, (next) => { text = next; });
+        return { ...block, get text() { return text; } };
+      }
+      case "h2":
+      case "pullquote": {
+        let text = block.text;
+        add(block.text, (next) => { text = next; });
+        return { ...block, get text() { return text; } };
+      }
+      case "verse": {
+        const lines = [...block.lines];
+        lines.forEach((line, index) => add(line, (next) => { lines[index] = next; }));
+        let source = block.source;
+        if (source) add(source, (next) => { source = next; });
+        return { ...block, lines, get source() { return source; } };
+      }
+      case "list": {
+        const items = [...block.items];
+        items.forEach((item, index) => add(item, (next) => { items[index] = next; }));
+        return { ...block, items };
+      }
+      case "figure": {
+        let caption = block.caption;
+        let alt = block.alt;
+        if (caption) add(caption, (next) => { caption = next; });
+        if (alt) add(alt, (next) => { alt = next; });
+        return { ...block, get caption() { return caption; }, get alt() { return alt; } };
+      }
+    }
+  });
+
+  try {
+    const { translateTexts } = await import("@/lib/google-translate");
+    const output: string[] = [];
+    for (let offset = 0; offset < values.length; offset += 100) {
+      output.push(...await translateTexts(values.slice(offset, offset + 100), { targetLanguage: "hi", sourceLanguage: "en" }));
+    }
+    const title = output[0] ?? post.title;
+    const excerpt = output[1] ?? post.excerpt;
+    output.slice(2).forEach((value, index) => slots[index]?.(value));
+    return { ...post, title, excerpt, body: body as BlogBlock[] };
+  } catch (error) {
+    console.warn("[blog] Hindi translation unavailable; showing source content.", error);
+    return post;
+  }
+}
