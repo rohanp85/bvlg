@@ -881,6 +881,13 @@ export async function translateCourseViewToHindi(view: CourseView): Promise<Cour
     };
   } catch (error) {
     console.warn("[course] Hindi translation unavailable; showing source content.", error);
-    return { ...view, series, next };
+    const fallbackTabs = view.tabs.map((tab) => ({
+      ...tab,
+      html: tab.html?.replace(
+        /\bhref=(["'])(\/(?!\/)[^"']*)\1/gi,
+        (_match, quote: string, href: string) => `href=${quote}${localizeHref(href, "hi")}${quote}`,
+      ),
+    }));
+    return { ...view, series, next, tabs: fallbackTabs };
   }
 }
