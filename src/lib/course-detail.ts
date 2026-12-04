@@ -848,7 +848,7 @@ export async function translateCourseViewToHindi(view: CourseView): Promise<Cour
         return {
           ...tab,
           html: translatedHtml.replace(
-            /\\bhref=(["'])(\\/(?!\\/)[^"']*)\\1/gi,
+            /\bhref=(["'])(\/(?!\/)[^"']*)\1/gi,
             (_match, quote: string, href: string) => `href=${quote}${localizeHref(href, "hi")}${quote}`,
           ),
         };
@@ -857,7 +857,7 @@ export async function translateCourseViewToHindi(view: CourseView): Promise<Cour
         return {
           ...tab,
           html: tab.html?.replace(
-            /\\bhref=(["'])(\\/(?!\\/)[^"']*)\\1/gi,
+            /\bhref=(["'])(\/(?!\/)[^"']*)\1/gi,
             (_match, quote: string, href: string) => `href=${quote}${localizeHref(href, "hi")}${quote}`,
           ),
         };
