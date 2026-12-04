@@ -8,6 +8,7 @@ import type { PathView } from "@/lib/paths";
 import { useAge } from "./AgeContext";
 import styles from "./PathPage.module.css";
 import { CourseLanguageLink } from "@/components/paths/CourseLanguageLink";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 type JourneyContent = NonNullable<PathPageContent["journey"]>;
 
@@ -21,6 +22,7 @@ export function Journey({
   journey: JourneyContent;
   ages?: PathPageContent["ages"];
 }) {
+  const { isHindi } = useSiteLocale();
   const { age } = useAge();
   const target = ages?.options.find((o) => o.id === age)?.step ?? 0;
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -29,7 +31,7 @@ export function Journey({
     <section className={styles.journey} aria-labelledby="journey-title">
       <div className={`wrap ${styles.journeyInner}`}>
         <header className={styles.centerHead}>
-          <Eyebrow rule={false}>The journey</Eyebrow>
+          <Eyebrow rule={false}>{isHindi ? "अध्ययन यात्रा" : "The journey"}</Eyebrow>
           <h2 id="journey-title" className={styles.h2}>
             {journey.title}
           </h2>
@@ -45,7 +47,7 @@ export function Journey({
             return (
               <li key={s.number} id={`step-${s.number}`} className={styles.stage}>
                 <div className={styles.stageLabel}>
-                  <span className={styles.stageNum}>Step {pad(s.number)}</span>
+                  <span className={styles.stageNum}>{isHindi ? `चरण ${pad(s.number)}` : `Step ${pad(s.number)}`}</span>
                   <span className={styles.stageName}>{s.hasShort ? s.short : s.format || "Coming soon"}</span>
                 </div>
                 <div className={styles.spine} aria-hidden="true">
@@ -70,7 +72,7 @@ export function Journey({
                     <div className={styles.stepFoot}>
                       <p className={styles.stepPriceRow}>
                         <span className={`${styles.stepPrice} ${s.free ? styles.stepPriceFree : ""}`}>
-                          {s.comingSoon ? "Coming soon" : formatInr(s.priceInr ?? 0)}
+                          {s.comingSoon ? (isHindi ? "जल्द आ रहा है" : "Coming soon") : formatInr(s.priceInr ?? 0)}
                         </span>
                         <span className={styles.stepMeta}>{meta}</span>
                       </p>
@@ -81,10 +83,10 @@ export function Journey({
                           variant={primary ? "primary" : "secondary"}
                           className={styles.stepLanguageButton}
                         >
-                          {s.free ? "Start free" : "Enrol in this step"} <Arrow />
+                          {s.free ? (isHindi ? "निःशुल्क शुरू करें" : "Start free") : (isHindi ? "इस चरण में नामांकन करें" : "Enrol in this step")} <Arrow />
                         </CourseLanguageLink>
                       ) : (
-                        <span className={styles.stepSoon}>{s.comingSoon ? "Coming soon" : "Opening soon"}</span>
+                        <span className={styles.stepSoon}>{s.comingSoon ? (isHindi ? "जल्द आ रहा है" : "Coming soon") : (isHindi ? "जल्द शुरू होगा" : "Opening soon")}</span>
                       )}
                     </div>
                   </div>
