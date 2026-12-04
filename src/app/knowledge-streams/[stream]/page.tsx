@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 
 import KnowledgeStreamsPage from "@/components/knowledge-streams/KnowledgeStreamsPage";
 import { STREAMS, type StreamSlug } from "@/content/streams";
+import { translateTexts } from "@/lib/google-translate";
+import { getLocalizedAlternates, getSiteLocale } from "@/lib/i18n/server";
 
 export const instant = false;
 
@@ -59,15 +61,29 @@ export async function generateMetadata({
     };
   }
 
+  const isHindi = (await getSiteLocale()) === "hi";
+  let title = `${selectedStream.shortEn} | Brahm Varchas Shiksha`;
+  let description =
+    selectedStream.detail?.body ??
+    selectedStream.homeBlurb ??
+    `Explore ${selectedStream.shortEn} at Brahm Varchas Shiksha.`;
+
+  if (isHindi) {
+    try {
+      [title, description] = await translateTexts([title, description], {
+        sourceLanguage: "en",
+        targetLanguage: "hi",
+      });
+    } catch (error) {
+      console.warn("[knowledge-stream] Hindi metadata translation unavailable.", error);
+      title = `${selectedStream.nameHi} | ब्रह्मवर्चस शिक्षा`;
+    }
+  }
+
   return {
-    title: `${selectedStream.shortEn} | Brahm Varchas Shiksha`,
-    description:
-      selectedStream.detail?.body ??
-      selectedStream.homeBlurb ??
-      `Explore ${selectedStream.shortEn} at Brahm Varchas Shiksha.`,
-    alternates: {
-      canonical: `/knowledge-streams/${urlSlug}`,
-    },
+    title,
+    description,
+    alternates: await getLocalizedAlternates(`/knowledge-streams/${urlSlug}`),
   };
 }
 
