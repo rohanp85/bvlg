@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import styles from "./TermsOfUse.module.css";
+import { HindiContent } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -28,6 +29,7 @@ function Section({ id, title, children }: SectionProps) {
 
 export default function TermsOfUsePage() {
   return (
+    <HindiContent>
     <main className={styles.page}>
       <div className={`wrap ${styles.container}`}>
         <div className={styles.breadcrumb}>
@@ -745,5 +747,6 @@ export default function TermsOfUsePage() {
         </article>
       </div>
     </main>
+    </HindiContent>
   );
 }
