@@ -11,13 +11,33 @@ import { HelpBand } from "@/components/ui/HelpBand";
 import { getCatalogue } from "@/lib/lms";
 import { buildAllPathViews } from "@/lib/paths";
 
-import { HindiContent } from "@/lib/i18n/server";
-export const metadata: Metadata = {
-  title: "Learning paths",
-  description:
-    "A learning path is a set of courses in the right order, leading to one clear outcome. Begin at step one, often for free, in English or Hindi.",
-  alternates: { canonical: "/learning-paths" },
-};
+import { getLocalizedAlternates, getSiteLocale, HindiContent } from "@/lib/i18n/server";
+import { translateTexts } from "@/lib/google-translate";
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  let title = "Learning paths";
+  let description =
+    "A learning path is a set of courses in the right order, leading to one clear outcome. Begin at step one, often for free, in English or Hindi.";
+
+  if (isHindi) {
+    try {
+      [title, description] = await translateTexts([title, description], {
+        sourceLanguage: "en",
+        targetLanguage: "hi",
+      });
+    } catch (error) {
+      console.warn("[learning-paths] Hindi metadata translation unavailable.", error);
+      title = "अध्ययन यात्राएँ";
+      description = "सही क्रम में चुने गए पाठ्यक्रमों के माध्यम से एक स्पष्ट लक्ष्य तक पहुँचें।";
+    }
+  }
+
+  return {
+    title,
+    description,
+    alternates: await getLocalizedAlternates("/learning-paths"),
+  };
+}
 
 const HOW = [
   {
