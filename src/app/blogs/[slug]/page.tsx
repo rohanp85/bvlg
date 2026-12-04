@@ -80,6 +80,15 @@ const LANG = {
   hi: "हिन्दी",
 } as const;
 
+const STREAM_LABELS_HI: Record<string, string> = {
+  "scriptures-texts": "शास्त्र एवं ग्रंथ",
+  "orbiting-bharat": "भारत की परिक्रमा",
+  education: "शिक्षा",
+  "health-ayurveda": "स्वास्थ्य एवं आयुर्वेद",
+  "virtue-civilisation": "सद्गुण एवं सभ्यता",
+  "skills-craft": "कौशल एवं शिल्प",
+};
+
 const STREAM_LABELS: Record<string, string> = {
   "scriptures-texts": "Scriptures & Texts",
   "orbiting-bharat": "Orbiting Bharat",
@@ -227,6 +236,20 @@ export default async function BlogPostPage({
     : undefined;
 
   const other = post.language === "en" ? "hi" : "en";
+  let authorRole = BLOG_AUTHOR.role;
+  let authorBio = BLOG_AUTHOR.bio;
+  let sidebarEyebrow = BLOG_SIDEBAR_CTA?.eyebrow ?? "";
+  let sidebarButton = BLOG_SIDEBAR_CTA?.button ?? "";
+  if (isHindi) {
+    try {
+      [authorRole, authorBio, sidebarEyebrow, sidebarButton] = await translateTexts(
+        [authorRole, authorBio, sidebarEyebrow, sidebarButton],
+        { sourceLanguage: "en", targetLanguage: "hi" },
+      );
+    } catch (error) {
+      console.warn("[blog] Hindi author/CTA copy translation unavailable.", error);
+    }
+  }
   const headings = headingsOf(post.body).map((heading) => ({
     id: heading.id,
     text: heading.text,
@@ -275,7 +298,7 @@ export default async function BlogPostPage({
         className={styles.head}
         lang={post.language === "hi" ? "hi" : undefined}
       >
-        <nav aria-label="Breadcrumb" className={styles.crumbs}>
+        <nav aria-label={isHindi ? "ब्रेडक्रम्ब" : "Breadcrumb"} className={styles.crumbs}>
           <Link href={localHref("/")}>{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
           <span aria-hidden="true">/</span>
          
@@ -391,7 +414,7 @@ export default async function BlogPostPage({
                     width={8}
                     height={8}
                   />
-                  {BLOG_SIDEBAR_CTA!.eyebrow}
+                  {sidebarEyebrow}
                 </p>
 
                 <p
@@ -403,9 +426,9 @@ export default async function BlogPostPage({
 
                 <p className={styles.ctaMeta}>
                   {[
-                    "Live session",
+                    (isHindi ? "लाइव सत्र" : "Live session"),
                     languagesLabel(ctaCourse.languages),
-                    "Dates TBA",
+                    (isHindi ? "तिथियाँ शीघ्र घोषित होंगी" : "Dates TBA"),
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -415,7 +438,7 @@ export default async function BlogPostPage({
                   href={localHref(`/courses/${ctaCourse.slug}`)}
                   className={styles.ctaBtn}
                 >
-                  {BLOG_SIDEBAR_CTA!.button}&nbsp; →
+                  {sidebarButton}&nbsp; →
                 </Link>
               </div>
             )}
@@ -441,11 +464,11 @@ export default async function BlogPostPage({
     <div className={styles.authorName}>
       <p className={styles.name}>{BLOG_AUTHOR.name}</p>
 
-      <p className={styles.role}>{BLOG_AUTHOR.role}</p>
+      <p className={styles.role}>{authorRole}</p>
     </div>
   </div>
 
-  <p className={styles.bio}>{BLOG_AUTHOR.bio}</p>
+  <p className={styles.bio}>{authorBio}</p>
 
   <Link
     href={localHref(`/blogs?author=${encodeURIComponent(BLOG_AUTHOR.name)}`)}
@@ -471,7 +494,7 @@ export default async function BlogPostPage({
                 {minutes && (
                   <div>
                     <dt>{isHindi ? "पढ़ने का समय" : "Read time"}</dt>
-                    <dd>{minutes} min</dd>
+                    <dd>{isHindi ? `${minutes} मिनट` : `${minutes} min`}</dd>
                   </div>
                 )}
 
@@ -502,7 +525,7 @@ export default async function BlogPostPage({
   <dt>{isHindi ? "ज्ञान धारा" : "Knowledge Stream"}</dt>
   <dd>
     {post.stream
-      ? STREAM_LABELS[post.stream] ?? post.stream
+      ? (isHindi ? STREAM_LABELS_HI[post.stream] ?? STREAM_LABELS[post.stream] : STREAM_LABELS[post.stream]) ?? post.stream
       : "—"}
   </dd>
 </div>
@@ -541,7 +564,7 @@ export default async function BlogPostPage({
           <div className={`wrap ${styles.relatedInner}`}>
             <div className={styles.relatedHead}>
               <h2 id="related-title" className={styles.relatedTitle}>
-                Keep reading
+                {isHindi ? "आगे पढ़ें" : "Keep reading"}
               </h2>
 
               <Link href={localHref("/blogs")} className={styles.allLink}>
