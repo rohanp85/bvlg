@@ -14,6 +14,7 @@ import { headers } from "next/headers";
 const TRANSLATABLE_PROP_KEYS = new Set([
   "title",
   "titleText",
+  "titleEn",
   "titleLine",
   "titleAccent",
   "summary",
