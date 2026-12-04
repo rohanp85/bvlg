@@ -220,7 +220,7 @@ export function ResourcesHub({
             <p className={styles.eyebrow}>{isHindi ? "निःशुल्क संसाधन" : "FREE RESOURCES"}</p>
 
             <h1 id="resources-title" className={styles.h1}>
-              Resources
+              {isHindi ? "संसाधन" : "Resources"}
             </h1>
 
             <p className={styles.lead}>
@@ -255,7 +255,7 @@ export function ResourcesHub({
             />
 
             <button type="submit" className={styles.searchBtn}>
-              Search
+              {isHindi ? "खोजें" : "Search"}
             </button>
           </form>
 
@@ -276,7 +276,14 @@ export function ResourcesHub({
                   jumpTo(id);
                 }}
               >
-                {label}
+                {isHindi ? ({
+                  "Knowledge Videos": "ज्ञानवर्धक वीडियो",
+                  Blogs: "लेख",
+                  Podcasts: "पॉडकास्ट",
+                  "Article - Essays": "लेख और निबंध",
+                  "e-Books": "ई-पुस्तकें",
+                  "Live sessions": "लाइव सत्र",
+                }[label] ?? label) : label}
               </a>
             ))}
           </div>
@@ -304,7 +311,7 @@ export function ResourcesHub({
                 scroll={false}
                 onClick={() => setText("")}
               >
-                Clear
+                {isHindi ? "खोज हटाएँ" : "Clear"}
               </Link>
             </>
           )}
@@ -336,7 +343,7 @@ export function ResourcesHub({
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.youtubeThumbnailLink}
-                    aria-label={`Watch ${video.title} on YouTube`}
+                    aria-label={isHindi ? `YouTube पर ${video.title} देखें` : `Watch ${video.title} on YouTube`}
                   >
                     <Image
                       src={video.thumbnail}
@@ -373,7 +380,7 @@ export function ResourcesHub({
 
                     <div className={styles.youtubeFooter}>
                       <span className={styles.youtubeType}>
-                        Video
+                        {isHindi ? "वीडियो" : "Video"}
                       </span>
 
                       <Link
@@ -382,7 +389,7 @@ export function ResourcesHub({
                         rel="noopener noreferrer"
                         className={styles.youtubeWatchLink}
                       >
-                        Watch free →
+                        {isHindi ? "निःशुल्क देखें →" : "Watch free →"}
                       </Link>
                     </div>
                   </div>
@@ -432,7 +439,7 @@ export function ResourcesHub({
             target="_blank"
             rel="noopener noreferrer"
             className={styles.youtubeThumbnailLink}
-            aria-label={`Listen to ${podcast.title}`}
+            aria-label={isHindi ? `${podcast.title} सुनें` : `Listen to ${podcast.title}`}
           >
             {podcast.thumbnail ? (
               <Image
@@ -471,7 +478,7 @@ export function ResourcesHub({
             </h3>
 
             <div className={styles.youtubeFooter}>
-              <span className={styles.youtubeType}>Podcast</span>
+              <span className={styles.youtubeType}>{isHindi ? "पॉडकास्ट" : "Podcast"}</span>
 
               <Link
                 href={podcast.youtubeUrl}
@@ -489,8 +496,8 @@ export function ResourcesHub({
   ) : (
     <p className={styles.lead}>
       {needle
-        ? "No podcasts match your search."
-        : "Podcasts will be available here soon."}
+        ? (isHindi ? "आपकी खोज से कोई पॉडकास्ट मेल नहीं खाता।" : "No podcasts match your search.")
+        : (isHindi ? "पॉडकास्ट जल्द यहाँ उपलब्ध होंगे।" : "Podcasts will be available here soon.")}
     </p>
   )}
 
@@ -503,7 +510,7 @@ export function ResourcesHub({
           setPodcastCount((count) => count + LIMIT.podcasts)
         }
       >
-        Load more
+        {isHindi ? "और पॉडकास्ट दिखाएँ" : "Load more"}
       </button>
     </div>
   )}
@@ -537,15 +544,16 @@ export function ResourcesHub({
                 </p>
 
                 <p className={styles.panelText}>
-                  These essays sit alongside two free short films in a free
-                  learning path.
+                  {isHindi
+                    ? "ये निबंध एक निःशुल्क अध्ययन यात्रा में दो निःशुल्क लघु फिल्मों के साथ शामिल हैं।"
+                    : "These essays sit alongside two free short films in a free learning path."}
                 </p>
 
                 <Link
                   href={data.essayPath.href}
                   className={styles.rowLink}
                 >
-                  View the path&nbsp; →
+                  {isHindi ? "अध्ययन यात्रा देखें" : "View the path"}&nbsp; →
                 </Link>
               </li>
             )}
@@ -561,12 +569,12 @@ export function ResourcesHub({
           text={
             [
               {
-                "English & Hindi": "In Hindi and English",
-                Hindi: "In Hindi",
-                English: "In English",
+                "English & Hindi": isHindi ? "हिंदी और अंग्रेज़ी में" : "In Hindi and English",
+                Hindi: isHindi ? "हिंदी में" : "In Hindi",
+                English: isHindi ? "अंग्रेज़ी में" : "In English",
               }[ebookLangs] ?? "",
               Number.isFinite(ebookFrom)
-                ? `from ${formatInr(ebookFrom)}`
+                ? (isHindi ? `${formatInr(ebookFrom)} से` : `from ${formatInr(ebookFrom)}`)
                 : "",
             ]
               .filter(Boolean)
@@ -610,7 +618,7 @@ export function ResourcesHub({
                   <span className={styles.liveMeta}>{[(isHindi ? "लाइव सत्र" : "Live session"), session.language].filter(Boolean).join(" · ")}</span>
                 </span>
                 <span className={styles.livePrice}>{session.priceInr === 0 ? (isHindi ? "निःशुल्क" : "Free") : formatInr(session.priceInr)}</span>
-                <ButtonLink href={session.detailsUrl} variant="secondary" size="md" aria-label={`View details: ${session.title}`}>
+                <ButtonLink href={href(session.detailsUrl)} variant="secondary" size="md" aria-label={isHindi ? `${session.title} का विवरण देखें` : `View details: ${session.title}`}>
                   {isHindi ? "विवरण देखें" : "View details"}&nbsp; <Arrow />
                 </ButtonLink>
               </li>
@@ -618,7 +626,9 @@ export function ResourcesHub({
             </ul>
           ) : (
             <p className={styles.lead}>
-              {needle ? "No live sessions match your search." : "New live sessions will be announced here soon."}
+              {needle
+                ? (isHindi ? "आपकी खोज से कोई लाइव सत्र मेल नहीं खाता।" : "No live sessions match your search.")
+                : (isHindi ? "नए लाइव सत्रों की घोषणा यहाँ की जाएगी।" : "New live sessions will be announced here soon.")}
             </p>
           )}
         </Row>
@@ -632,7 +642,7 @@ export function ResourcesHub({
             <p className={styles.bridgeEyebrow}>{isHindi ? "और गहराई से जानने के लिए तैयार हैं?" : "READY TO GO DEEPER?"}</p>
 
             <h2 id="bridge-title" className={styles.bridgeTitle}>
-              Follow a learning path.
+              {isHindi ? "एक अध्ययन यात्रा चुनें।" : "Follow a learning path."}
             </h2>
 
             <p className={styles.bridgeText}>
