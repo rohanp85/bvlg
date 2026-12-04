@@ -23,7 +23,8 @@ import { getCatalogue } from "@/lib/lms";
 import { buildPathView } from "@/lib/paths";
 
 import { CourseLanguageLink } from "@/components/paths/CourseLanguageLink";
-import { HindiContent } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, HindiContent } from "@/lib/i18n/server";
+import { translateTexts } from "@/lib/google-translate";
 
 export const instant = false;
 
@@ -36,11 +37,29 @@ export async function generateMetadata({ params }: PageProps<"/learning-paths/[s
   const { slug } = await params;
   const path = getPath(slug);
   if (!path) return { title: "Learning path not found", robots: { index: false } };
+
+  let title = `${path.titleText} | Learning path`;
+  let description = PATH_PAGES[slug]?.hero?.lead ?? path.summary;
+  if (await getSiteLocale() === "hi") {
+    try {
+      [title, description] = await translateTexts([title, description], {
+        sourceLanguage: "en",
+        targetLanguage: "hi",
+      });
+    } catch (error) {
+      console.warn("[learning-path] Hindi metadata translation unavailable.", error);
+    }
+  }
+
   return {
-    title: `${path.titleText} | Learning path`,
-    description: PATH_PAGES[slug]?.hero?.lead ?? path.summary,
-    alternates: { canonical: `/learning-paths/${slug}` },
-    openGraph: { images: [PATH_PAGES[slug]?.hero?.image ?? path.image] },
+    title,
+    description,
+    alternates: await getLocalizedAlternates(`/learning-paths/${slug}`),
+    openGraph: {
+      title,
+      description,
+      images: [PATH_PAGES[slug]?.hero?.image ?? path.image],
+    },
   };
 }
 
