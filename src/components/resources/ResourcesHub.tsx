@@ -540,7 +540,7 @@ export function ResourcesHub({
 
                 <p className={styles.panelTitle}>
                   <span lang="hi">{data.essayPath.titleHi}</span>
-                  {` · ${data.essayPath.titleEn}`}
+                  {!isHindi && ` · ${data.essayPath.titleEn}`}
                 </p>
 
                 <p className={styles.panelText}>
@@ -550,7 +550,7 @@ export function ResourcesHub({
                 </p>
 
                 <Link
-                  href={data.essayPath.href}
+                  href={href(data.essayPath.href)}
                   className={styles.rowLink}
                 >
                   {isHindi ? "अध्ययन यात्रा देखें" : "View the path"}&nbsp; →
