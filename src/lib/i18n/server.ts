@@ -18,6 +18,9 @@ const TRANSLATABLE_PROP_KEYS = new Set([
   "titleAccent",
   "summary",
   "description",
+  "excerpt",
+  "formatLabel",
+  "formatName",
   "text",
   "lead",
   "eyebrow",
@@ -196,6 +199,36 @@ export async function translateFaqGroupsToHindi(
   } catch (error) {
     console.warn("[faq] Hindi translation unavailable; showing source content.", error);
     return result;
+  }
+}
+
+/**
+ * Translate a plain data model before passing it to a Client Component.
+ * Only allow-listed reader-facing fields are translated; IDs, slugs, dates,
+ * prices, URLs and API values remain unchanged. Internal href fields are
+ * prefixed with /hi. On API failure, the original copy is retained safely.
+ */
+export async function translateStructuredDataToHindi<T>(value: T): Promise<T> {
+  const texts = new Set<string>();
+  collectTranslatableValue(value, "", texts);
+  const source = [...texts];
+  if (!source.length) {
+    return translatePropValue(value, "", new Map()) as T;
+  }
+
+  try {
+    const output: string[] = [];
+    for (let offset = 0; offset < source.length; offset += 100) {
+      output.push(...await translateTexts(source.slice(offset, offset + 100), {
+        sourceLanguage: "en",
+        targetLanguage: "hi",
+      }));
+    }
+    const translated = new Map(source.map((text, index) => [text, output[index] ?? text]));
+    return translatePropValue(value, "", translated) as T;
+  } catch (error) {
+    console.warn("[i18n] Structured Hindi translation unavailable; keeping source copy.", error);
+    return translatePropValue(value, "", new Map()) as T;
   }
 }
 
