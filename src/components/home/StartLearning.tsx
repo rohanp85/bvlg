@@ -22,7 +22,8 @@ type FilterKey = (typeof FILTERS)[number]["key"];
  * If the LMS cannot supply popularity/new/beginner data the chips are hidden.
  */
 export function StartLearning({ courses, showFilters }: { courses: CourseSummary[]; showFilters: boolean }) {
-  const { isHindi, href } = useSiteLocale();\n  const [filter, setFilter] = useState<FilterKey>("all");
+  const { isHindi, href } = useSiteLocale();
+  const [filter, setFilter] = useState<FilterKey>("all");
   const visible = useMemo(
     () => (filter === "all" ? courses : courses.filter((c) => c.tags.includes(filter))).slice(0, 4),
     [courses, filter],
@@ -35,12 +36,10 @@ export function StartLearning({ courses, showFilters }: { courses: CourseSummary
           <Eyebrow>{isHindi ? "चुनिंदा पाठ्यक्रम" : "FEATURED COURSES"}</Eyebrow>
           <div className={styles.headRow}>
             <h2 id="start-learning-title" className={styles.title}>
-              Start Learning
+              {isHindi ? "सीखना शुरू करें" : "Start Learning"}
             </h2>
             <p className={styles.lead}>
-              Explore courses designed to help you discover, <br className={styles.br} />
-              understand and apply knowledge from Indian <br className={styles.br} />
-              Knowledge Systems.
+              {isHindi ? "भारतीय ज्ञान परंपराओं के ज्ञान को जानने, समझने और जीवन में अपनाने के लिए बनाए गए पाठ्यक्रम देखें।" : <>Explore courses designed to help you discover, <br className={styles.br} /> understand and apply knowledge from Indian <br className={styles.br} /> Knowledge Systems.</>}
             </p>
           </div>
         </div>
