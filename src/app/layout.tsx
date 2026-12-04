@@ -87,7 +87,9 @@ export default function RootLayout({
     <html lang="en" className={`${lato.variable} ${devanagari.variable}`}>
       <head />
       <body>
-        <Suspense fallback={null}>\n          <LocaleDocument />\n        </Suspense>
+        <Suspense fallback={null}>
+          <LocaleDocument />
+        </Suspense>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
