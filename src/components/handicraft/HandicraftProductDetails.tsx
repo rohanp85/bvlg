@@ -5,30 +5,34 @@ import Link from "next/link";
 import type { HandicraftProduct } from "@/content/handicraft-products";
 import { HandicraftProductGallery } from "./HandicraftProductGallery";
 import styles from "./HandicraftProductDetails.module.css";
+import { localizeHref } from "@/lib/i18n/dictionary";
 
 interface Props {
     product: HandicraftProduct;
     relatedProducts: HandicraftProduct[];
+    isHindi?: boolean;
 }
 
 export function HandicraftProductDetails({
     product,
     relatedProducts,
+    isHindi = false,
 }: Props) {
+    const href = (path: string) => localizeHref(path, isHindi ? "hi" : "en");
     return (
         <main className={styles.page}>
             {/* Breadcrumb */}
             <div className={`wrap ${styles.breadcrumb}`}>
-                <Link href="/">Home</Link>
+                <Link href={href("/")}>{isHindi ? "मुख्य पृष्ठ" : "Home"}</Link>
                 <span>/</span>
-                <Link href="/knowledge-streams">Knowledge Streams</Link>
+                <Link href={href("/knowledge-streams")}>{isHindi ? "ज्ञान धाराएँ" : "Knowledge Streams"}</Link>
                 <span>/</span>
-                <Link href="/knowledge-streams/skills-craft">
-                    Skills & Craft
+                <Link href={href("/knowledge-streams/skills-craft")}>
+                    {isHindi ? "कौशल एवं शिल्प" : "Skills & Craft"}
                 </Link>
                 <span>/</span>
-                <Link href="/knowledge-streams/skills-craft/handicraft">
-                    Handicrafts
+                <Link href={href("/knowledge-streams/skills-craft/handicraft")}>
+                    {isHindi ? "हस्तशिल्प" : "Handicrafts"}
                 </Link>
                 <span>/</span>
                 <span className={styles.currentBreadcrumb}>
@@ -54,7 +58,7 @@ export function HandicraftProductDetails({
                     {/* Right: Product Information */}
                     <div className={styles.productInfo}>
                         <p className={styles.categoryLabel}>
-                            HANDICRAFTS
+                            {isHindi ? "हस्तशिल्प" : "HANDICRAFTS"}
                         </p>
 
                         <h1 className={styles.productTitle}>
@@ -78,17 +82,17 @@ export function HandicraftProductDetails({
                                 rel="noopener noreferrer"
                                 className={styles.buyNow}
                             >
-                                Buy at Truly Tribal
+                                {isHindi ? "Truly Tribal पर खरीदें" : "Buy at Truly Tribal"}
                                 <span aria-hidden="true"> ↗</span>
                             </a>
                         ) : (
                             <div className={styles.purchaseUnavailable}>
-                                Purchase link coming soon
+                                {isHindi ? "खरीद लिंक जल्द उपलब्ध होगा" : "Purchase link coming soon"}
                             </div>
                         )}
 
                         <p className={styles.purchaseNote}>
-                            You will be redirected to Truly Tribal for purchase.
+                            {isHindi ? "खरीदारी पूरी करने के लिए आपको Truly Tribal की वेबसाइट पर भेजा जाएगा।" : "You will be redirected to Truly Tribal for purchase."}
                         </p>
 
                         {/* <div className={styles.trustPoints}>
@@ -113,8 +117,8 @@ export function HandicraftProductDetails({
 <section className={styles.descriptionSection}>
   <div className={`wrap ${styles.descriptionInner}`}>
     <div className={styles.descriptionHeading}>
-      <p className={styles.eyebrow}>PRODUCT DETAILS</p>
-      <h2>Product Description</h2>
+      <p className={styles.eyebrow}>{isHindi ? "उत्पाद विवरण" : "PRODUCT DETAILS"}</p>
+      <h2>{isHindi ? "उत्पाद परिचय" : "Product Description"}</h2>
 
       <div
         className={styles.richDescription}
@@ -132,11 +136,12 @@ export function HandicraftProductDetails({
                     <div className={`wrap ${styles.relatedInner}`}>
                         <div className={styles.relatedHeader}>
                             <div>
-                                <p className={styles.eyebrow}>MORE TO EXPLORE</p>
-                                <h2>Related Products</h2>
+                                <p className={styles.eyebrow}>{isHindi ? "और देखें" : "MORE TO EXPLORE"}</p>
+                                <h2>{isHindi ? "संबंधित उत्पाद" : "Related Products"}</h2>
                                 <p>
-                                    Explore more traditional games, toys and
-                                    handcrafted products.
+                                    {isHindi
+                                      ? "भारत के पारंपरिक खेलों, खिलौनों और हस्तनिर्मित उत्पादों को जानें।"
+                                      : "Explore more traditional games, toys and handcrafted products."}
                                 </p>
                             </div>
 
@@ -151,7 +156,7 @@ export function HandicraftProductDetails({
                         <div className={styles.relatedGrid}>
                             {relatedProducts.slice(0, 3).map((item) => (
                                 <Link
-                                    href={`/knowledge-streams/skills-craft/handicraft/${item.slug}`}
+                                    href={href(`/knowledge-streams/skills-craft/handicraft/${item.slug}`)}
                                     key={item.id}
                                     className={styles.relatedCard}
                                 >
@@ -165,13 +170,13 @@ export function HandicraftProductDetails({
                                     </div>
 
                                     <div className={styles.relatedContent}>
-                                        <p>HANDICRAFTS</p>
+                                        <p>{isHindi ? "हस्तशिल्प" : "HANDICRAFTS"}</p>
                                         <h3>{item.name}</h3>
                                         <div>
                                             <strong>
                                                 ₹{item.price.toLocaleString("en-IN")}
                                             </strong>
-                                            <span>Explore →</span>
+                                            <span>{isHindi ? "देखें →" : "Explore →"}</span>
                                         </div>
                                     </div>
                                 </Link>
