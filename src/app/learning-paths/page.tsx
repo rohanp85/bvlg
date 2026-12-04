@@ -11,6 +11,7 @@ import { HelpBand } from "@/components/ui/HelpBand";
 import { getCatalogue } from "@/lib/lms";
 import { buildAllPathViews } from "@/lib/paths";
 
+import { HindiContent } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "Learning paths",
   description:
@@ -47,6 +48,7 @@ export default async function LearningPathsPage() {
   };
 
   return (
+    <HindiContent>
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
 
@@ -146,5 +148,6 @@ export default async function LearningPathsPage() {
         lead="large"
       />
     </>
+    </HindiContent>
   );
 }
