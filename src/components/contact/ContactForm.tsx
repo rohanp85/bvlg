@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 import { Button } from "@/components/ui/Button";
 import { CONTACT_TOPICS, validateContact, validateContactField, type ContactInput } from "@/lib/forms/validate";
 import { Field } from "./Field";
@@ -10,8 +11,8 @@ import { useForm } from "./useForm";
 
 const INITIAL: ContactInput = { name: "", email: "", phone: "", language: "en", topic: "", message: "", consent: false };
 
-/** "Send us a message" (Figma 124:5104). Success message replaces the form (dev notes). */
-export function ContactForm() {
+/** "{isHindi ? "हमें संदेश भेजें" : "Send us a message"}" (Figma 124:5104). Success message replaces the form (dev notes). */
+export function ContactForm() {\n  const { isHindi, href } = useSiteLocale();
   const f = useForm(INITIAL, validateContactField, validateContact);
   const honey = useRef<HTMLInputElement>(null);
   const err = (k: keyof ContactInput) => f.errors[k];
@@ -20,9 +21,9 @@ export function ContactForm() {
   if (f.status.kind === "sent") {
     return (
       <div className={styles.card} role="status">
-        <h2 className={styles.cardTitle}>Thank you, your message is on its way.</h2>
+        <h2 className={styles.cardTitle}>{isHindi ? "आपका संदेश भेज दिया गया है, धन्यवाद।" : "Thank you, your message is on its way."}</h2>
         <p className={styles.success}>
-          We read every message and usually reply within two working days, to {f.values.email.trim()}.
+          {isHindi ? "हम हर संदेश पढ़ते हैं और सामान्यतः दो कार्यदिवसों के भीतर उत्तर देते हैं," : "We read every message and usually reply within two working days, to"} {f.values.email.trim()}.
         </p>
       </div>
     );
@@ -39,16 +40,16 @@ export function ContactForm() {
       }}
     >
       <h2 id="contact-form-title" className={styles.cardTitle}>
-        Send us a message
+        {isHindi ? "हमें संदेश भेजें" : "Send us a message"}
       </h2>
-      <p className={styles.hint}>Fields marked * are required.</p>
+      <p className={styles.hint}>{isHindi ? "* से चिह्नित फ़ील्ड भरना आवश्यक है।" : "Fields marked * are required."}</p>
       <div className={styles.row}>
-        <Field id="f-name" label="Full name" required error={err("name")}>
+        <Field id="f-name" label="{isHindi ? "पूरा नाम" : "Full name"}" required error={err("name")}>
           <input
             id="f-name"
             className={styles.input}
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="{isHindi ? "आपका नाम" : "Your name"}"
             value={f.values.name}
             aria-invalid={Boolean(err("name"))}
             aria-describedby={describedBy("name")}
@@ -56,7 +57,7 @@ export function ContactForm() {
             onBlur={() => f.blur("name")}
           />
         </Field>
-        <Field id="f-email" label="Email address" required error={err("email")}>
+        <Field id="f-email" label="{isHindi ? "ईमेल पता" : "Email address"}" required error={err("email")}>
           <input
             id="f-email"
             type="email"
@@ -72,7 +73,7 @@ export function ContactForm() {
         </Field>
       </div>
       <div className={styles.row}>
-        <Field id="f-phone" label="Phone" required error={err("phone")}>
+        <Field id="f-phone" label="{isHindi ? "फ़ोन" : "Phone"}" required error={err("phone")}>
           <input
             id="f-phone"
             type="tel"
@@ -86,7 +87,7 @@ export function ContactForm() {
             onBlur={() => f.blur("phone")}
           />
         </Field>
-        <Field id="f-language" label="Preferred language" as="fieldset">
+        <Field id="f-language" label="{isHindi ? "पसंदीदा भाषा" : "Preferred language"}" as="fieldset">
           <div className={styles.radios}>
             {[
               { v: "en", label: "English" },
@@ -106,7 +107,7 @@ export function ContactForm() {
           </div>
         </Field>
       </div>
-      <Field id="f-topic" label="What is this about?" required error={err("topic")} as="fieldset">
+      <Field id="f-topic" label="{isHindi ? "आपका संदेश किस विषय में है?" : "What is this about?"}" required error={err("topic")} as="fieldset">
         <div className={styles.chips} role="radiogroup" aria-describedby={describedBy("topic")}>
           {CONTACT_TOPICS.map((t, i) => (
             <label key={t} className={`${styles.chip} ${f.values.topic === t ? styles.chipOn : ""}`}>
@@ -124,11 +125,11 @@ export function ContactForm() {
           ))}
         </div>
       </Field>
-      <Field id="f-message" label="Message" required error={err("message")}>
+      <Field id="f-message" label="{isHindi ? "संदेश" : "Message"}" required error={err("message")}>
         <textarea
           id="f-message"
           className={`${styles.input} ${styles.textarea}`}
-          placeholder="Tell us how we can help…"
+          placeholder="{isHindi ? "बताएँ कि हम आपकी कैसे सहायता कर सकते हैं…" : "Tell us how we can help…"}"
           value={f.values.message}
           aria-invalid={Boolean(err("message"))}
           aria-describedby={describedBy("message")}
@@ -138,7 +139,7 @@ export function ContactForm() {
       </Field>
       <div className={styles.honey} aria-hidden="true">
         <label>
-          Website
+          {isHindi ? "वेबसाइट" : "Website"}
           <input ref={honey} name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
@@ -154,10 +155,10 @@ export function ContactForm() {
           />
           <span>
             I agree to the{" "}
-            <Link href="/privacy-policy" className={styles.inlineLink}>
-              Privacy Policy
+            <Link href={href("/privacy-policy")} className={styles.inlineLink}>
+              {isHindi ? "गोपनीयता नीति" : "Privacy Policy"}
             </Link>{" "}
-            and to being contacted about my request.
+           {isHindi ? " तथा अपने अनुरोध के संबंध में संपर्क किए जाने के लिए सहमत हूँ।" : " and to being contacted about my request."}
           </span>
         </label>
         {err("consent") && (
@@ -172,7 +173,7 @@ export function ContactForm() {
         </p>
       )}
       <Button type="submit" className={styles.submit} disabled={f.status.kind === "sending"}>
-        {f.status.kind === "sending" ? "Sending…" : "Send message"}
+        {f.status.kind === "sending" ? "{isHindi ? "भेजा जा रहा है…" : "Sending…"}" : "{isHindi ? "संदेश भेजें" : "Send message"}"}
       </Button>
     </form>
   );
