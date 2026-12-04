@@ -15,14 +15,16 @@ import {
   getCourseCategories,
 } from "@/lib/lms";
 
-export const metadata: Metadata = {
-  title: "All courses",
-  description:
-    "E-learning courses, E-books, live sessions, videos and short films across six knowledge streams, in English and Hindi.",
-  alternates: {
-    languages: { en: "/courses", hi: "/hi/courses", "x-default": "/courses" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "सभी पाठ्यक्रम" : "All courses",
+    description: isHindi
+      ? "छह ज्ञान धाराओं में ऑनलाइन पाठ्यक्रम, ई-पुस्तकें, लाइव सत्र, वीडियो और लघु फिल्में।"
+      : "E-learning courses, E-books, live sessions, videos and short films across six knowledge streams, in English and Hindi.",
+    alternates: await getLocalizedAlternates("/courses"),
+  };
+}
 
 /** Figma "Courses – All Courses page" (1:36). */
 export default async function CoursesPage() {
