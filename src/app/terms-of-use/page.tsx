@@ -3,17 +3,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import styles from "./TermsOfUse.module.css";
-import { HindiContent } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, HindiContent } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description:
-    "Read the Terms of Use for Brahmvarchas, including access and registration, permitted use, intellectual property, payments and refunds, code of conduct, liability and governing law.",
-  alternates: {
-    canonical: "/terms-of-use",
-    languages: { en: "/terms-of-use", hi: "/hi/terms-of-use", "x-default": "/terms-of-use" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "उपयोग की शर्तें" : "Terms of Use",
+    description: isHindi
+      ? "ब्रह्मवर्चस प्लेटफ़ॉर्म, पाठ्यक्रमों और सेवाओं के उपयोग से संबंधित नियम एवं शर्तें पढ़ें।"
+      : "Read the Terms of Use for Brahmvarchas, including access and registration, permitted use, intellectual property, payments and refunds, code of conduct, liability and governing law.",
+    alternates: await getLocalizedAlternates("/terms-of-use"),
+  };
+}
 
 type SectionProps = {
   id: string;
