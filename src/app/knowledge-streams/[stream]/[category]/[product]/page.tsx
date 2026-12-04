@@ -17,7 +17,7 @@ type ProductCopy = HandicraftProduct | IndianSport;
 
 function localizeProductHtmlLinks(html: string): string {
   return html.replace(
-    /\\bhref=(["'])(\\/(?!\\/)[^"']*)\\1/gi,
+    /\bhref=(["'])(\/(?!\/)[^"']*)\1/gi,
     (_match, quote: string, href: string) => `href=${quote}${localizeHref(href, "hi")}${quote}`,
   );
 }
