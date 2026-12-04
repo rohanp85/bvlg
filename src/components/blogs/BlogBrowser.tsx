@@ -57,7 +57,7 @@ function toSearch(q: Query): string {
   return s ? `?${s}` : "";
 }
 
-function meta(p: BlogPost): string {
+function meta(p: BlogPost, isHindi: boolean): string {
   return [
     isHindi ? `${p.author} द्वारा` : `By ${p.author}`,
     formatPostDate(p.date),
@@ -331,7 +331,7 @@ export function BlogBrowser({
 
                 <p className={styles.featuredExcerpt}>{featured.excerpt}</p>
 
-                <p className={styles.meta}>{meta(featured)}</p>
+                <p className={styles.meta}>{meta(featured, isHindi)}</p>
 
                 {featured.href && (
                   <ButtonLink
