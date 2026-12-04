@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import styles from "./CoursePage.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 function subscribe(callback: () => void) {
   window.addEventListener("popstate", callback);
@@ -23,7 +24,7 @@ function getServerSnapshot() {
   return false;
 }
 
-export function EnrolNotice() {
+export function EnrolNotice() {\n  const { isHindi, href } = useSiteLocale();
   const show = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -34,9 +35,9 @@ export function EnrolNotice() {
 
   return (
     <p className={styles.notice} role="status">
-      Online enrolment for this course opens soon. Please{" "}
+      {isHindi ? "इस पाठ्यक्रम के लिए ऑनलाइन नामांकन जल्द शुरू होगा। कृपया " : "Online enrolment for this course opens soon. Please "}
       <Link
-        href="/contact"
+        href={href("/contact")}
         className={styles.noticeLink}
       >
         contact us
