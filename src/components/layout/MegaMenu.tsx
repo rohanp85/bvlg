@@ -168,7 +168,7 @@ export function MegaMenu({
       id={id}
       className={styles.panel}
       role="region"
-      aria-label="Knowledge Streams"
+      aria-label={isHindi ? "ज्ञान धाराएँ" : "Knowledge Streams"}
     >
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.topRow}>
@@ -280,10 +280,10 @@ export function MegaMenu({
                 {liveCategories.map((category) => (
                   <li key={category.slug}>
                     <Link
-                      href={categoryHref(
+                      href={href(categoryHref(
                         active.slug,
                         category.slug
-                      )}
+                      ))}
                       className={styles.catRow}
                       onClick={onNavigate}
                     >
