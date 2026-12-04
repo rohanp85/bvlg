@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "Free films, videos, essays, blogs and podcasts from Brahm Varchas, with E-books and live sessions to go deeper.",
   alternates: {
-    canonical: "/resources",
+    languages: { en: "/resources", hi: "/hi/resources", "x-default": "/resources" },
   },
 };
 
