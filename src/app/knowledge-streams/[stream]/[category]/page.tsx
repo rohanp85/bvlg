@@ -16,6 +16,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CATEGORY_PAGES } from "@/content/category-pages";
 import { getPath } from "@/content/paths";
 import {
+import { HindiContent } from "@/lib/i18n/server";
   STREAMS,
   categoryHref,
   streamHref,
@@ -121,6 +122,7 @@ export default async function CategoryPage({
     category.slug === "indian-sports";
 
   return (
+    <HindiContent>
     <>
       {/* Category Hero */}
       <section
@@ -379,5 +381,6 @@ export default async function CategoryPage({
         screen="/figma/app-screen-path.png"
       />
     </>
+    </HindiContent>
   );
 }
