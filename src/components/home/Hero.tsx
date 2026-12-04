@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./Hero.module.css";
+import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 export interface HeroStat {
   value: string;
@@ -9,12 +12,12 @@ export interface HeroStat {
 }
 
 /** Figma 124:482 — Home hero. Stats are static CMS values (dev notes §1). */
-export function Hero({ stats }: { stats: HeroStat[] }) {
+export function Hero({ stats }: { stats: HeroStat[] }) {\n  const { isHindi, t, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="home-hero-title">
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.copy}>
-          <Eyebrow>INDIAN KNOWLEDGE SYSTEMS</Eyebrow>
+          <Eyebrow>{isHindi ? "भारतीय ज्ञान परंपराएँ" : "INDIAN KNOWLEDGE SYSTEMS"}</Eyebrow>
           <h1 id="home-hero-title" className={styles.title}>
             {/* Line breaks are authored in Figma (four separate lines). */}
             Knowledge that <br className={styles.br} />
@@ -27,7 +30,7 @@ export function Hero({ stats }: { stats: HeroStat[] }) {
             Bharat.
           </p>
           <div className={styles.ctas}>
-            <ButtonLink href="/courses">Explore Courses</ButtonLink>
+            <ButtonLink href={href("/courses")}>{isHindi ? "पाठ्यक्रम देखें" : "Explore Courses"}</ButtonLink>
             {/* <ButtonLink href="/knowledge-streams" variant="secondary">
               Explore Knowledge
             </ButtonLink> */}
