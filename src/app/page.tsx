@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 
 import { AppBanner } from "@/components/home/AppBanner";
 import { BeginPillars } from "@/components/home/BeginPillars";
@@ -21,6 +22,14 @@ import {
 import { SITE } from "@/content/site";
 import { HOME_STREAM_ORDER, getStream } from "@/content/streams";
 import { getHomeFeaturedCourses } from "@/lib/lms";
+
+export const metadata: Metadata = {
+  title: "Brahm Varchas — Indian Knowledge Systems, made for today",
+  description: SITE.description,
+  alternates: {
+    languages: { en: "/", hi: "/hi", "x-default": "/" },
+  },
+};
 
 export default async function HomePage() {
   const featured = await getHomeFeaturedCourses();
