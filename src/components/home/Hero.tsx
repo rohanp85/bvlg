@@ -12,7 +12,8 @@ export interface HeroStat {
 }
 
 /** Figma 124:482 — Home hero. Stats are static CMS values (dev notes §1). */
-export function Hero({ stats }: { stats: HeroStat[] }) {\n  const { isHindi, t, href } = useSiteLocale();
+export function Hero({ stats }: { stats: HeroStat[] }) {
+  const { isHindi, t, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="home-hero-title">
       <div className={`wrap ${styles.inner}`}>
@@ -20,14 +21,10 @@ export function Hero({ stats }: { stats: HeroStat[] }) {\n  const { isHindi, t, 
           <Eyebrow>{isHindi ? "भारतीय ज्ञान परंपराएँ" : "INDIAN KNOWLEDGE SYSTEMS"}</Eyebrow>
           <h1 id="home-hero-title" className={styles.title}>
             {/* Line breaks are authored in Figma (four separate lines). */}
-            Knowledge that <br className={styles.br} />
-            connects <br className={styles.br} />
-            Bharatiya thought with <br className={styles.br} />
-            <span className={styles.accent}>contemporary life.</span>
+            {isHindi ? <>ऐसा ज्ञान जो <br className={styles.br} /> भारतीय चिंतन को <br className={styles.br} /> समकालीन जीवन से <br className={styles.br} /> <span className={styles.accent}>जोड़ता है।</span></> : <>Knowledge that <br className={styles.br} /> connects <br className={styles.br} /> Bharatiya thought with <br className={styles.br} /> <span className={styles.accent}>contemporary life.</span></>}
           </h1>
           <p className={styles.lead}>
-            Explore structured learning across education, health, civilisation, texts, skills and the many dimensions of
-            Bharat.
+            {isHindi ? "शिक्षा, स्वास्थ्य, सभ्यता, ग्रंथों, कौशल और भारत के विविध आयामों में सुव्यवस्थित अध्ययन का अनुभव करें।" : "Explore structured learning across education, health, civilisation, texts, skills and the many dimensions of Bharat."}
           </p>
           <div className={styles.ctas}>
             <ButtonLink href={href("/courses")}>{isHindi ? "पाठ्यक्रम देखें" : "Explore Courses"}</ButtonLink>
