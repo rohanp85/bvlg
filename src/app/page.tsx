@@ -22,14 +22,18 @@ import {
 import { SITE } from "@/content/site";
 import { HOME_STREAM_ORDER, getStream } from "@/content/streams";
 import { getHomeFeaturedCourses } from "@/lib/lms";
+import { getLocalizedAlternates, getSiteLocale } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Brahm Varchas — Indian Knowledge Systems, made for today",
-  description: SITE.description,
-  alternates: {
-    languages: { en: "/", hi: "/hi", "x-default": "/" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "ब्रह्मवर्चस — आज के लिए भारतीय ज्ञान परंपराएँ" : "Brahm Varchas — Indian Knowledge Systems, made for today",
+    description: isHindi
+      ? "भारतीय ज्ञान परंपराओं पर आधारित पाठ्यक्रमों, अध्ययन यात्राओं और ज्ञान संसाधनों का अन्वेषण करें।"
+      : SITE.description,
+    alternates: await getLocalizedAlternates("/"),
+  };
+}
 
 export default async function HomePage() {
   const featured = await getHomeFeaturedCourses();
