@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import styles from "./RefundPolicy.module.css";
-import { HindiContent } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, HindiContent } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Refund Policy",
-  description:
-    "Read the Refund Policy for courses.brahmvarchas.org, including our policy for digital products and how to contact us for assistance.",
-  alternates: {
-    canonical: "/refund-policy",
-    languages: { en: "/refund-policy", hi: "/hi/refund-policy", "x-default": "/refund-policy" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await getSiteLocale()) === "hi";
+  return {
+    title: isHindi ? "धनवापसी नीति" : "Refund Policy",
+    description: isHindi
+      ? "डिजिटल उत्पादों की धनवापसी और सहायता के लिए संपर्क करने की जानकारी पढ़ें।"
+      : "Read the Refund Policy for courses.brahmvarchas.org, including our policy for digital products and how to contact us for assistance.",
+    alternates: await getLocalizedAlternates("/refund-policy"),
+  };
+}
 
 export default function RefundPolicyPage() {
   return (
