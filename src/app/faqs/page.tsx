@@ -7,14 +7,19 @@ import { FAQ_GROUPS, type FaqGroup } from "@/content/faqs";
 import { getCatalogue } from "@/lib/lms";
 import { translateFaqGroupsToHindi } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "FAQs",
-  description: "Answers about Brahm Varchas courses, learning paths, payments, refunds, your account and workshops for institutions.",
-  alternates: {
-    canonical: "/faqs",
-    languages: { en: "/faqs", hi: "/hi/faqs", "x-default": "/faqs" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isHindi = (await headers()).get("x-site-locale") === "hi";
+  return {
+    title: isHindi ? "अक्सर पूछे जाने वाले प्रश्न" : "FAQs",
+    description: isHindi
+      ? "ब्रह्मवर्चस के पाठ्यक्रमों, अध्ययन यात्राओं, भुगतान, धनवापसी, खाते और कार्यशालाओं से जुड़े प्रश्नों के उत्तर।"
+      : "Answers about Brahm Varchas courses, learning paths, payments, refunds, your account and workshops for institutions.",
+    alternates: {
+      canonical: isHindi ? "/hi/faqs" : "/faqs",
+      languages: { en: "/faqs", hi: "/hi/faqs", "x-default": "/faqs" },
+    },
+  };
+}
 
 /** FAQs (Figma 124:6119). */
 export default async function FaqsPage() {
