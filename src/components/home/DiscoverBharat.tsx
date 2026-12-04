@@ -17,7 +17,8 @@ export interface DiscoverItem {
  * Figma 124:1074 — "{isHindi ? "भारत को जानें" : "Discover Bharat"}" mosaic. Each tile links to a blog post or resource
  * (dev notes: per item). Item data comes from the CMS.
  */
-export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverItem; side: DiscoverItem[]; bottom: DiscoverItem[] }) {\n  const { isHindi, href } = useSiteLocale();
+export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverItem; side: DiscoverItem[]; bottom: DiscoverItem[] }) {
+  const { isHindi, href } = useSiteLocale();
   return (
     <section className={styles.section} aria-labelledby="discover-title">
       <div className={styles.outer}>
@@ -25,11 +26,10 @@ export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverIte
           <div className={styles.inner}>
             <div className={styles.head}>
               <h2 id="discover-title" className={styles.title}>
-                Discover Bharat
+                {isHindi ? "भारत को जानें" : "Discover Bharat"}
               </h2>
               <p className={styles.lead}>
-                Explore the architecture, texts, sciences, traditions, people and <br className={styles.br} />
-                stories that shaped Bharat.
+                {isHindi ? "भारत को आकार देने वाली स्थापत्य कला, ग्रंथों, विज्ञान, परंपराओं, व्यक्तित्वों और कहानियों को जानें।" : <>Explore the architecture, texts, sciences, traditions, people and <br className={styles.br} /> stories that shaped Bharat.</>}
               </p>
             </div>
 
@@ -54,7 +54,7 @@ export function DiscoverBharat({ feature, side, bottom }: { feature: DiscoverIte
 
             <div className={styles.bottomRow}>
               {bottom.map((it) => (
-                <Link key={it.title} href={it.href} className={`${styles.tile} ${styles.small}`}>
+                <Link key={it.title} href={href(it.href)} className={`${styles.tile} ${styles.small}`}>
                   <Image src={it.image} alt={it.alt} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 233px" className={styles.img} />
                   <span className={styles.gradSmall} aria-hidden="true" />
                   <span className={styles.caption}>
