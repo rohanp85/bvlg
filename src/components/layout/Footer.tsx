@@ -6,7 +6,8 @@ import styles from "./Footer.module.css";
 import { useSiteLocale } from "@/lib/i18n/use-site-locale";
 
 /** Figma 124:1323 "Footer" — identical on every page. */
-export function Footer() {\n  const { t, href, isHindi } = useSiteLocale();
+export function Footer() {
+  const { t, href, isHindi } = useSiteLocale();
   const socials = SOCIAL_LINKS.filter((s) => Boolean(s.href));
   // dev notes §4: show the Subscribe form only when the email platform (LMS) is connected.
   const newsletterEnabled = Boolean(process.env.NEWSLETTER_SIGNUP_URL);
