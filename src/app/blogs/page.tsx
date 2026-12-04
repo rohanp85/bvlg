@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BlogBrowser, BlogBrowserWithParams } from "@/components/blogs/BlogBrowser";
 import { cardOf, getBlogPosts, readMinutes } from "@/lib/blog";
-import { getLocalizedAlternates, getSiteLocale } from "@/lib/i18n/server";
+import { getLocalizedAlternates, getSiteLocale, translateStructuredDataToHindi } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const isHindi = (await getSiteLocale()) === "hi";
@@ -19,7 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BlogsPage() {
   const { posts: all } = await getBlogPosts();
   // The listing needs card fields only; the body stays on the server.
-  const posts = all.map((p) => ({ ...cardOf(p), readMinutes: readMinutes(p) }));
+  let posts = all.map((p) => ({ ...cardOf(p), readMinutes: readMinutes(p) }));
+  if (await getSiteLocale() === "hi") {
+    posts = await translateStructuredDataToHindi(posts);
+  }
   return (
     <Suspense
       fallback={
