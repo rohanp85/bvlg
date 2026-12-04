@@ -55,3 +55,58 @@ export async function translateFaqGroupsToHindi(groups: FaqGroup[]): Promise<Faq
     return groups;
   }
 }
+
+
+import { cloneElement, isValidElement, type ReactNode } from "react";
+import { headers } from "next/headers";
+
+async function translateTextNodes(node: ReactNode, translated: Map<string, string>): Promise<ReactNode> {
+  if (typeof node === "string") {
+    return translated.get(node) ?? node;
+  }
+  if (Array.isArray(node)) {
+    return Promise.all(node.map((child) => translateTextNodes(child, translated)));
+  }
+  if (!isValidElement(node)) return node;
+
+  const element = node as React.ReactElement<{ children?: ReactNode; dangerouslySetInnerHTML?: unknown }>;
+  if (element.props.dangerouslySetInnerHTML) return element;
+  const children = await translateTextNodes(element.props.children, translated);
+  return cloneElement(element, undefined, children);
+}
+
+/** Wrap server-rendered page content; only visible text nodes are translated. */
+export async function HindiContent({ children }: { children: ReactNode }) {
+  const requestHeaders = await headers();
+  if (requestHeaders.get("x-site-locale") !== "hi") return children;
+
+  const texts = new Set<string>();
+  const collect = (node: ReactNode): void => {
+    if (typeof node === "string") {
+      if (node.trim()) texts.add(node);
+    } else if (Array.isArray(node)) {
+      node.forEach(collect);
+    } else if (isValidElement(node)) {
+      const element = node as React.ReactElement<{ children?: ReactNode; dangerouslySetInnerHTML?: unknown }>;
+      if (!element.props.dangerouslySetInnerHTML) collect(element.props.children);
+    }
+  };
+  collect(children);
+
+  const source = [...texts];
+  if (!source.length) return children;
+  try {
+    const output: string[] = [];
+    for (let offset = 0; offset < source.length; offset += 100) {
+      output.push(...await translateTexts(source.slice(offset, offset + 100), {
+        sourceLanguage: "en",
+        targetLanguage: "hi",
+      }));
+    }
+    const map = new Map(source.map((value, index) => [value, output[index] ?? value]));
+    return await translateTextNodes(children, map);
+  } catch (error) {
+    console.warn("[i18n] Hindi page translation unavailable; showing source content.", error);
+    return children;
+  }
+}
